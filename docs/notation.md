@@ -76,3 +76,5 @@ Two kinds of statement about sets must not be confused:
 ## Dictionary from older reports
 
 F(x) = ∅·x; A(y) = y·∅; step_m(S) = S·m; conj(u) = uᵀ (in the code's coordinates (λ, ν = μ′) conj conjugates both entries, which is uᵀ in display coordinates); −reverse(y) = ȳ; "word", "letter", "slack" unchanged.
+
+Also: "interface state" (older cards and reports) = hole pattern; CF(s, l) (agents/universal) = ∩ ∅·x over beginnings of slack s with last letter l; "carried into" / "carries" (older cards) = covers or meets, so say which; Central(s) = C(s). Cards: the machine is explained on card `interface`, this notation on card `notation`.

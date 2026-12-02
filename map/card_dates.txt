@@ -7,6 +7,7 @@ blockinv 2026-11-23T15:35Z disproved 2026-11-23T15:35Z -
 blocktypes 2026-11-23T17:46Z empirical 2026-11-23T17:46Z -
 boundedframes 2026-11-23T09:09Z open 2026-11-23T09:09Z -
 bridge 2026-11-23T18:50Z empirical 2026-11-23T18:50Z -
+bridgecover 2026-12-02T20:10Z disproved 2026-12-02T20:10Z -
 cap 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
 carry 2026-11-23T00:42Z open 2026-11-23T00:42Z -
 centralonly 2026-11-23T21:05Z disproved 2026-11-23T21:05Z -
@@ -23,6 +24,7 @@ cutcore 2026-11-23T15:35Z empirical 2026-11-23T15:35Z -
 cutgame 2026-11-23T15:35Z disproved 2026-11-23T15:35Z -
 decomp 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
 delta 2026-11-23T00:42Z open 2026-11-23T00:42Z -
+dimweight 2026-12-02T20:10Z empirical 2026-12-02T20:10Z -
 directsum 2026-11-23T00:42Z proved 2026-11-23T00:42Z -
 edgepeel 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
 exchange 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
@@ -64,6 +66,7 @@ lookahead 2026-11-23T14:54Z disproved 2026-11-23T14:54Z -
 lrpos 2026-11-23T17:24Z disproved 2026-11-23T17:24Z -
 ly 2026-11-23T00:42Z proved 2026-11-23T00:42Z -
 majdim 2026-11-23T16:40Z empirical 2026-11-23T16:40Z -
+majred 2026-12-02T20:10Z proved 2026-12-02T20:10Z -
 maxupset 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
 meet 2026-11-23T12:51Z disproved 2026-11-23T12:51Z -
 meminv 2026-11-23T16:46Z empirical 2026-11-23T16:46Z -
@@ -78,6 +81,7 @@ nonneg 2026-11-23T16:13Z disproved 2026-11-23T16:13Z -
 nonsym 2026-11-23T00:42Z open 2026-11-23T00:42Z -
 nordh8 2026-11-23T00:42Z open 2026-11-23T00:42Z -
 norun3 2026-11-23T20:26Z disproved 2026-11-23T20:26Z -
+notation 2026-12-02T20:10Z proved 2026-12-02T20:10Z -
 notight 2026-11-23T00:42Z open 2026-11-23T00:42Z -
 nygraded 2026-11-23T21:12Z disproved 2026-11-23T21:12Z -
 oddbridge 2026-11-23T20:11Z disproved 2026-11-23T20:11Z -
@@ -148,6 +152,7 @@ upone 2026-11-23T18:19Z proved 2026-11-23T18:50Z empirical
 vexillary 2026-11-24T00:36Z disproved 2026-11-24T00:36Z -
 weighted 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
 youngtail 2026-11-23T20:26Z disproved 2026-11-23T20:26Z -
+zerodim 2026-12-02T20:10Z empirical 2026-12-02T20:10Z -
 zeromix 2026-11-23T17:30Z empirical 2026-11-23T17:30Z -
 zeros 2026-11-23T14:54Z disproved 2026-11-23T14:54Z -
 zigzag 2026-11-23T13:35Z disproved 2026-11-23T13:35Z -

@@ -106,6 +106,7 @@ body.graph main iframe{width:100%;height:100%;border:0;display:block}
 .pbody.frame{padding:0;overflow:hidden;display:flex;flex-direction:column}.pbody iframe{flex:1;width:100%;border:0;display:block;background:var(--bg)}
 .labbar{padding:8px 12px;border-bottom:1px solid var(--line)}.labbar button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px}
 .lead{font-size:16px}
+.tl{color:var(--run);border-bottom:1px dotted color-mix(in srgb,var(--run) 60%,transparent);cursor:pointer}.tl:hover{border-bottom-style:solid}
 a.term{color:var(--run);text-decoration:none;border-bottom:1px dotted color-mix(in srgb,var(--run) 60%,transparent);cursor:pointer}a.term:hover{border-bottom-style:solid}
 .inl{border:0;background:none;padding:0;color:var(--ink2);text-decoration:underline dotted;font:inherit}
 .gl dt{font-weight:600;margin-top:14px}.gl dd{margin:2px 0 0}.gl dd .sub{display:block;margin-top:2px}
@@ -241,9 +242,17 @@ TERMS.forEach(t => t.forms.forEach(f => FORM[f.toLowerCase()] = t.id));
 const TRE = new RegExp("(?<![\\w\\-])(" + Object.keys(FORM).sort((a, b) => b.length - a.length).map(f => esc(f).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?![\\w\\-])", "gi");
 let LK = null;   // the page being written: { seen: terms already linked, self: the card whose own terms are not linked }
 const linkCtx = (self = null, seen = []) => { LK = { seen: new Set(seen), self }; };
-const link = h => !LK || !TERMS.length ? h : h.replace(TRE, m => { const id = FORM[m.toLowerCase()], t = termById[id];
+const linkTerms = h => !LK || !TERMS.length ? h : h.replace(TRE, m => { const id = FORM[m.toLowerCase()], t = termById[id];
   if (LK.seen.has(id) || (LK.self && t.card === LK.self)) return m; LK.seen.add(id);
   return `<a class="term" data-term="${id}" href="#">${m}</a>`; });
+// A card title quoted in a text ('Title' or a prefix of it ending in …) links to that card.
+const QRE = /(?<=^|[\s(])'([^']{8,200}?)'(?![A-Za-z])/g;
+const titleCard = q => { const p = q.replace(/…$/, "").trim(); if (p.length < 10) return null;
+  const exact = G.nodes.filter(n => n.title === p), hits = exact.length ? exact : G.nodes.filter(n => n.title.startsWith(p)); return hits.length === 1 ? hits[0] : null; };
+const link = h => { let out = "", last = 0;
+  for (const m of h.matchAll(QRE)) { const c = titleCard(m[1]); if (!c) continue;
+    out += linkTerms(h.slice(last, m.index)) + `'<span class="tl" role="link" tabindex="0" data-card="${c.id}">${m[1]}</span>'`; last = m.index + m[0].length; }
+  return out + linkTerms(h.slice(last)); };
 const T = (id, text) => `<a class="term" data-term="${id}" href="#">${text}</a>`;   // a fixed link in a page's own text
 
 // ---------- shared pieces ----------
