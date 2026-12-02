@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary x-rays: the hole-pattern machine</title>
+<style>
+  :root { --bg:#fbfaf7; --ink:#1d1d1f; --ink2:#6b6b70; --grid:#d9d6cf; --chip:#efece6; --hl:#c2410c; --hl2:#0f766e; --card:#ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#17171a; --ink:#ececee; --ink2:#9a9aa2; --grid:#3a3a40; --chip:#26262b; --hl:#fb923c; --hl2:#2dd4bf; --card:#1f1f23; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:16px 12px 32px; }
+  h2 { font-size:16px; font-weight:600; margin:22px 4px 6px; }
+  p { margin:6px 4px; } p.lead, .note { color:var(--ink2); font-size:14px; }
+  b { font-weight:600; }
+  .row { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:8px 4px; }
+  button.t { border:1px solid var(--grid); background:var(--chip); color:var(--ink); border-radius:8px; padding:5px 11px; font:inherit; font-size:14px; cursor:pointer; }
+  button.t.on { border-color:var(--hl2); color:var(--hl2); }
+  button.arrow, button.dice { border:0; background:var(--chip); color:var(--ink); width:32px; height:32px; border-radius:50%; font-size:16px; cursor:pointer; flex:none; }
+  svg { display:block; width:100%; height:auto; }
+  #info { font-size:14px; min-height:44px; margin:4px 4px 0; }
+  .word { font-variant-numeric:tabular-nums; font-weight:600; letter-spacing:.03em; word-spacing:.15em; }
+  .stp { border:1px solid var(--grid); border-radius:10px; padding:8px 10px; margin:6px 0; background:var(--card); }
+  .stp h3 { margin:0 0 4px; font-size:13px; font-weight:600; color:var(--ink2); }
+  .chip { display:inline-block; font-size:13px; padding:1px 8px; border-radius:999px; margin:2px 3px 2px 0; border:1px solid var(--grid); font-variant-numeric:tabular-nums; }
+  .chip.g { border-color:var(--hl2); color:var(--hl2); }
+  .chip.x { border-style:dashed; color:var(--ink2); }
+  .warn { color:var(--hl); font-size:13px; }
+  .ok { color:var(--hl2); font-size:13px; }
+  .key { color:var(--ink2); font-size:12px; margin:6px 4px; }
+</style>
+</head>
+<body>
+<main>
+<p class="lead">Place the stones in order of diagonal, smallest first, with rows and columns numbered from the bottom-left corner. After k stones, all that matters for the future is the <b>hole pattern</b>: which rows and columns below the edge of the k×k corner square are still empty, drawn as two Young diagrams, <b>rows | columns</b>. Its number of boxes is always the slack. Each stone's letter (its shift) tells you which arrows you may follow next. The graph of patterns and arrows is the same for every arrangement and every n; an arrangement is a tape fed into it.</p>
+
+<h2>1. The graph (slack ≤ 3)</h2>
+<div class="row"><button class="t on" id="mOut">Moves out</button><button class="t" id="mIn">Moves in</button><button class="t" id="mG">Show G</button></div>
+<svg id="g" viewBox="0 0 400 410" role="img" aria-label="Graph of the 18 hole patterns with slack at most 3 and the 85 one-stone moves between them"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g id="eg"></g><g id="lg"></g><g id="ng"></g></svg>
+<div id="info"></div>
+<p class="key">Rows of the picture are slack 0, 1, 2, 3 (slack 3 takes two rows). An arrow's letter is the change in slack: <span style="color:var(--hl2)">up</span>, <span style="color:var(--ink2)">level (0)</span>, <span style="color:var(--hl)">down</span>. Dashed circles are not <i>central</i>; "Show G" marks the family G(s), which at slack ≤ 3 is exactly the central patterns. The legal tapes add one rule: each letter is at most 1 below the one before.</p>
+
+<h2>2. Feed in a word</h2>
+<div class="row"><button class="arrow" id="wp" aria-label="Previous word">‹</button><span class="word" id="wv"></span><button class="arrow" id="wn" aria-label="Next word">›</button><button class="dice" id="wr" aria-label="Random word">⚄</button></div>
+<p class="note" id="wnote"></p>
+<div id="steps"></div>
+<p class="note">Each box is the <b>reachable set</b> after that letter: every pattern some walk can be in. Teal patterns are in G(slack). For words with no letter above 1 the proof guarantees all of G is reachable at every step, so at the end G(0) = {− | −} is reached and the arrangement has a solution. Single walks can still die (try the third word), but the set never loses G. A letter 2 breaks this: right after it some patterns of G are not reachable, and it takes a few gentle letters for them to come back (second and fourth words).</p>
+
+<h2>3. Bounded slack: the situation graph</h2>
+<p>For arbitrary letters there is no fixed family G. Instead the computer tracks the exact reachable set, which depends on the history. If the slack never exceeds a bound B there are finitely many patterns, so finitely many <b>situations</b> (reachable set, slack, last letter). The search builds every situation any legal tape can lead to and checks that none has an empty reachable set. Any tape, of any length, only walks among these situations, so one finite check covers every n. For B = 1 there are five:</p>
+<svg viewBox="0 0 680 360" role="img" aria-label="The five situations for slack at most 1">
+<g transform="translate(0,26)">
+<g text-anchor="middle">
+<rect x="10" y="140" width="150" height="62" rx="8" fill="var(--card)" stroke="var(--grid)"/><text x="85" y="166" font-size="22" fill="var(--ink)">Start</text><text x="85" y="191" font-size="19" fill="var(--ink2)">− | −</text>
+<rect x="210" y="20" width="200" height="62" rx="8" fill="var(--card)" stroke="var(--hl2)" stroke-width="2"/><text x="310" y="46" font-size="22" fill="var(--ink)">slack 0, last 0</text><text x="310" y="71" font-size="19" fill="var(--ink2)">− | −</text>
+<rect x="210" y="140" width="200" height="62" rx="8" fill="var(--card)" stroke="var(--grid)"/><text x="310" y="166" font-size="22" fill="var(--ink)">slack 1, last +1</text><text x="310" y="191" font-size="19" fill="var(--ink2)">1 | −,  − | 1</text>
+<rect x="460" y="140" width="200" height="62" rx="8" fill="var(--card)" stroke="var(--grid)"/><text x="560" y="166" font-size="22" fill="var(--ink)">slack 1, last 0</text><text x="560" y="191" font-size="19" fill="var(--ink2)">1 | −,  − | 1</text>
+<rect x="460" y="262" width="200" height="62" rx="8" fill="var(--card)" stroke="var(--hl2)" stroke-width="2"/><text x="560" y="288" font-size="22" fill="var(--ink)">slack 0, last −1</text><text x="560" y="313" font-size="19" fill="var(--ink2)">− | −</text>
+</g>
+<g fill="none" stroke="var(--ink2)" stroke-width="2" marker-end="url(#ah)">
+<path d="M160 171 L206 171"/><path d="M85 140 L85 51 L206 51"/><path d="M330 20 C330 -6 372 -6 372 17"/><path d="M310 82 L310 136"/><path d="M410 171 L456 171"/><path d="M570 140 C570 110 610 110 610 137"/><path d="M560 202 L560 258"/><path d="M660 293 L674 293 L674 51 L414 51"/><path d="M460 280 L360 280 L360 206"/>
+</g>
+<g font-size="19" fill="var(--ink2)"><text x="183" y="162" text-anchor="middle">+1</text><text x="93" y="104">0</text><text x="384" y="6">0</text><text x="318" y="116">+1</text><text x="433" y="162" text-anchor="middle">0</text><text x="620" y="118">0</text><text x="568" y="236">−1</text><text x="664" y="244" text-anchor="end">0</text><text x="368" y="250">+1</text></g>
+</g>
+</svg>
+<p class="note">Every box has a nonempty reachable set, and the boxes outlined in teal (slack 0) contain − | −. So every legal tape with slack ≤ 1 (these are exactly P_n and its tight-cut pieces) has a solution, for every n. The loop on "slack 1, last 0" is where the length goes. The same check with slack ≤ 16 has 22,358 situations; later searches reach slack 24.</p>
+</main>
+<script>
+// hole-pattern machine core (rows diagram | columns diagram), bead rule
+function beadsOf(l,D){const b=[];for(let i=1;i<=D;i++)b.push((l[i-1]||0)-i);return b}
+function partOf(bs){bs=[...bs].sort((a,b)=>b-a);const l=[];bs.forEach((b,i)=>{const v=b+i+1;if(v>0)l.push(v)});return l}
+function step(u,e){const[la,mu]=u;const D=Math.max(la.length,mu.length)+Math.abs(e)+4;
+  const R=new Set(beadsOf(la,D)),C=new Set(beadsOf(mu,D));const out=new Map();
+  for(let p=-D;p<=e+D;p++){const q=e-p;if(q<-D)continue;if(R.has(p)||C.has(q))continue;
+    const R2=[...R,p].map(x=>x-1),C2=[...C,q].map(x=>x-1);const v=[partOf(R2),partOf(C2)];out.set(key(v),v)}
+  return [...out.values()]}
+function key(u){return u[0].join(",")+"|"+u[1].join(",")}
+function nameOf(u){const f=l=>l.length?l.join(""):"−";return f(u[0])+" | "+f(u[1])}
+function charge(l){const D=l.length+6+(l.length%2);const S=new Set(beadsOf(l,D));let a=0;
+  for(const x of S)if(x>=0&&x%2===0)a++;for(let x=-D;x<0;x++)if(x%2===0&&!S.has(x))a--;return a}
+function slackOf(u){return u[0].reduce((a,b)=>a+b,0)+u[1].reduce((a,b)=>a+b,0)}
+function central(u){return charge(u[0])+charge(u[1])===slackOf(u)%2}
+const $=id=>document.getElementById(id);
+const P={"-|-":[200,36],"1|-":[130,112],"-|1":[270,112],"11|-":[40,196],"2|-":[120,196],"1|1":[200,196],"-|2":[280,196],"-|11":[360,196],"111|-":[35,286],"21|-":[100,286],"3|-":[165,286],"-|3":[235,286],"-|21":[300,286],"-|111":[365,286],"11|1":[95,366],"2|1":[165,366],"1|2":[235,366],"1|11":[305,366]};
+const parse=s=>s.split("|").map(t=>t==="-"?[]:t.split("").map(Number));
+const short=u=>(u[0].join("")||"-")+"|"+(u[1].join("")||"-");
+const pretty=s=>s.replace(/-/g,"−").replace("|"," | ");
+const ST=Object.keys(P).map(parse);
+const E=[];for(const u of ST)for(let e=-3;e<=3;e++)for(const v of step(u,e)){const k=short(v);if(P[k])E.push([short(u),k,e])}
+const R=17;let sel=null,mode="out",showG=false;
+const col=e=>e>0?"var(--hl2)":e<0?"var(--hl)":"var(--ink2)";
+const sgn=e=>e>0?"+"+e:e<0?"−"+(-e):"0";
+function geo(a,b){if(a===b){const[x,y]=P[a];return{d:`M${x-8} ${y-R+2} C${x-26} ${y-48} ${x+26} ${y-48} ${x+8} ${y-R+2}`,lx:x,ly:y-44}}
+ const[x1,y1]=P[a],[x2,y2]=P[b];const dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d;
+ const k=(y1===y2?0.32:0.12)*d,mx=(x1+x2)/2-uy*k,my=(y1+y2)/2+ux*k,sx=x1+ux*R,sy=y1+uy*R;
+ const vx=x2-mx,vy=y2-my,vd=Math.hypot(vx,vy),ex=x2-vx/vd*(R+3),ey=y2-vy/vd*(R+3);
+ return{d:`M${sx} ${sy} Q${mx} ${my} ${ex} ${ey}`,lx:(sx+2*mx+ex)/4,ly:(sy+2*my+ey)/4}}
+function drawGraph(){let eg="",lg="";
+ for(const[a,b,e]of E){const g=geo(a,b),on=sel&&(mode==="out"?a===sel:b===sel);
+  eg+=`<path d="${g.d}" fill="none" stroke="${col(e)}" stroke-width="${on?2:1}" opacity="${sel?(on?1:0.06):0.3}" marker-end="url(#ah)"/>`;
+  if(on)lg+=`<rect x="${g.lx-12}" y="${g.ly-8}" width="24" height="16" rx="4" fill="var(--bg)" stroke="${col(e)}" stroke-width="0.6"/><text x="${g.lx}" y="${g.ly}" text-anchor="middle" dominant-baseline="central" font-size="11" fill="${col(e)}">${sgn(e)}</text>`}
+ $("eg").innerHTML=eg;$("lg").innerHTML=lg;let ng="";
+ for(const[n,[x,y]]of Object.entries(P)){const u=parse(n),c=central(u),s=n===sel,g=showG&&c;
+  ng+=`<g class="nd" data-n="${n}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${R}" fill="${s?"var(--chip)":"var(--card)"}" stroke="${g||s?"var(--hl2)":"var(--ink2)"}" stroke-width="${g||s?1.8:0.8}" ${c?"":'stroke-dasharray="3 2"'}/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--ink)">${n.replace(/-/g,"−")}</text></g>`}
+ $("ng").innerHTML=ng;document.querySelectorAll(".nd").forEach(g=>g.onclick=()=>{sel=sel===g.dataset.n?null:g.dataset.n;drawGraph()});
+ if(!sel){$("info").textContent="All 85 moves are drawn faintly. Tap a pattern to see where it can go (or, with Moves in, where it can come from).";return}
+ const L=E.filter(([a,b])=>mode==="out"?a===sel:b===sel),by={};for(const[a,b,e]of L)(by[e]=by[e]||[]).push(pretty(mode==="out"?b:a));
+ const ks=Object.keys(by).map(Number).sort((x,y)=>y-x);
+ $("info").innerHTML=`<b>${pretty(sel)}</b> ${mode==="out"?"moves to":"is reached from"}: `+(ks.length?ks.map(e=>`letter ${sgn(e)}: ${by[e].join(", ")}`).join("; "):"nothing inside slack ≤ 3")+"."}
+function setMode(m){mode=m;$("mOut").classList.toggle("on",m==="out");$("mIn").classList.toggle("on",m==="in");drawGraph()}
+$("mOut").onclick=()=>setMode("out");$("mIn").onclick=()=>setMode("in");$("mG").onclick=()=>{showG=!showG;$("mG").classList.toggle("on",showG);drawGraph()};
+// ---- words ----
+const PRE=[[[1,0,0,-1],"P₄: the two walks are its two solutions."],[[2,1,0,-1,-2],"The centre for n = 5: a high stone first. After the 2, the central patterns 11 | − and − | 11 are unreachable."],[[1,1,1,0,-1,-2],"Before the last letter, 2 | − and − | 2 are reachable but have no −2 move: those walks die. The set still reaches − | −."],[[2,1,0,0,-1,-2],"After a high stone G comes back slowly: four patterns of G(3) are missing after the 1, two after the first 0, none after the second 0."],[[1,0,1,-1,0,-1],"Letters −1, 0, 1 only: G(slack) is reachable after every letter."]];
+let wi=0,cur=null;
+function randWord(){for(;;){const w=[];let s=0;const L=4+Math.floor(Math.random()*6);
+  for(let k=0;k<L;k++){const lo=Math.max(k?w[k-1]-1:0,-s,-2),hi=Math.min(2,3-s);if(hi<lo)break;const e=lo+Math.floor(Math.random()*(hi-lo+1));w.push(e);s+=e}
+  if(w.length===L&&s===0&&w.some(e=>e))return w}}
+function runWord(w,note){cur=w;$("wv").textContent=w.map(sgn).join(" ");$("wnote").textContent=note||"";
+ let F=[[[],[]]],s=0,html=`<div class="stp"><h3>start, slack 0</h3><span class="chip g">− | −</span></div>`;
+ for(const e of w){const M=new Map();for(const u of F)for(const v of step(u,e))M.set(short(v),v);F=[...M.values()];s+=e;
+  const names=F.map(short).sort(),inG=names.filter(n=>central(parse(n)));
+  const allG=ST.filter(u=>slackOf(u)===s&&central(u)).map(short),miss=allG.filter(n=>!names.includes(n));
+  html+=`<div class="stp"><h3>letter ${sgn(e)}, slack ${s}: ${F.length} reachable</h3>`+names.map(n=>`<span class="chip ${central(parse(n))?"g":"x"}">${pretty(n)}</span>`).join("")+
+   (s<=3?(miss.length?`<div class="warn">patterns of G(${s}) not reachable: ${miss.map(pretty).join(", ")}</div>`:`<div class="ok">all of G(${s}) reachable</div>`):"")+`</div>`}
+ $("steps").innerHTML=html}
+$("wp").onclick=()=>{wi=(wi+PRE.length-1)%PRE.length;runWord(...PRE[wi])};
+$("wn").onclick=()=>{wi=(wi+1)%PRE.length;runWord(...PRE[wi])};
+$("wr").onclick=()=>runWord(randWord(),"A random legal word with letters between −2 and 2 and slack ≤ 3.");
+drawGraph();runWord(...PRE[0]);
+</script></body></html>

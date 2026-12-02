@@ -246,4 +246,10 @@ TERMS = [
          text="A board with every stone on its diagonal except one, which is one diagonal short."),
     dict(id="leapfrog", name="leapfrog path", card="leapfrog", forms=["leapfrog path", "leapfrog paths"],
          text="Starting from a near-solution, alternately swap the short stone's row with the next row and its column with the next column. The path never branches, and its two ends are solutions."),
+    dict(id="reachset", name="reachable set", card="interface", forms=["reachable set", "reachable sets"],
+         text="For a beginning x of a word: every hole pattern that some walk following x's letters can be in. The arrangement has a solution exactly when the empty pattern is in the reachable set of the whole word."),
+    dict(id="stepcond", name="step condition", card="l1", forms=["step condition"],
+         text="For a family G(s) chosen in advance: for every slack s and every allowed letter e, every pattern of G(s + e) has an arrow labelled e coming in from some pattern of G(s). It makes all of G(slack) reachable after every beginning."),
+    dict(id="situation", name="situation", card="slack16", forms=["situation", "situations"],
+         text="In the bounded-slack search: the reachable set together with the slack and the last letter. With the slack bounded there are finitely many, and the search checks that none has an empty reachable set."),
 ]
