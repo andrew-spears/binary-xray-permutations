@@ -4,6 +4,7 @@
    - `README.md`
    - `docs/claims-map-guide.md` (the principles; mandatory)
    - `docs/state.md`
+   - `docs/notation.md` (the standard notation for hole patterns, words and the machine; use it in new cards and reports)
    - `map/graph.json`
 2. Before starting a line of work, find its node in `map/graph.json`. Check its status, its evidence, and its red children: specific attempts that already failed, with counterexamples. Don't redo a red child without a new idea.
 3. Report each task as **HIT** or **NOTHING**, using the format in `docs/delegation-queue.md`. A HIT states a precise claim, its exact range, and a recheck command that runs in under 10 minutes.
