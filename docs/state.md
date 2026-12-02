@@ -57,6 +57,12 @@ Example π = 2 4 1 3: diagonals {−2,−1,1,2}, s = (1,1,2,2).
 - **Each diagonal at most twice** (Devin 2026-11-23, agents/interface/twice.cpp, slack_dfa2.cpp): multisets d_1 ≤ … ≤ d_n with the Landau sums and no value used more than twice always have a permutation: exhaustive n ≤ 15 (174,292,169 multisets at n = 15), and all n with slack ≤ 12. With triples Landau fails at n = 6 ({−2³, 2³}); failures for n = 6…10: 1, 6, 32, 145, 634, all with a value used ≥ 3 times. Answers the side question in §5 Saturation: no gap with multiplicities ≤ 2 for n ≤ 15. Map: twice, thrice.
 
 ## 4. Open lines
+**Current frontier (2026-12-02).** The active route is the hole-pattern machine (docs/notation.md; dashboard route of the cards interface, notation, l1, upone, nocross, bridge, majred, cutcore). Proved: every valid word with no high letter before a low letter is solvable (Theorems 0, 0′; ~92% of D at n = 10, 76% at n = 13); computer: every word with slack ≤ 24. Three live threads for the rest, in order of promise:
+1. **Weights at the cut 1|0** (majred, dimweight, zerodim, fallrepair): the conjecture follows from a_s(1) + a_s(0) > 1 for one transpose-invariant weight per slack. Plain dim passes to s = 24 but ∅·1ˢ ⊆ C(s) and the dim-share of C(s) < ½ from s = 32, so use central-supported weights (core2·dim passes to 24). Per-letter repair is not uniform (fallrepair). Needed: a lemma bounding the weight after a falling run, or a weight for which steps are monotone.
+2. **Universal cut states** (cutcore): one pattern in every ∅·x ending in 1 and every y·∅ starting with 0; exists for s ≤ 24; no formula. Examples: (− | 333) at 9, (− | 4332) at 12; (21 | 3), (3 | 21) only at 6.
+3. **BRIDGE** (bridge): G(s₁)·m ∩ G(s₂)ᵀ ≠ ∅; tested n ≤ 13; covering form false (bridgecover); shortcuts oddbridge, linebridge, transfer false. Needed: what survives a steep stretch.
+The older lines below are paused unless a new idea connects them to these.
+
 - 4.1 Rainbow matching / flows: plain flow can't enforce one edge per offset (only gives fractional). Look for structure forcing integrality; transversal / rainbow-matching literature.
 - 4.2 Ejection chains: deterministic chain rule for minimal moves that terminates. Must allow chain length to grow (see §5 repair radius).
 - 4.3 Insertion after removal (paused): standard removal rule fails 9 of 21 at n = 7.

@@ -80,13 +80,31 @@ New since round 1:
 - Both ends of the move order have explicit witnesses: P_n (fewest 3-cycles without a tight cut) and the centre C_n (most 3-cycles; F1 for n even, Skolem / hooked Skolem for n odd). Map: pn, centre.
 - Near P_n, witnesses are P pieces stacked with short slides. A grammar of "stack with slide ≤ 2, plus widen points into blocks" covers everything up to 12 moves past P_n (n ≤ 9) but fails near the centre, first at C_6 (map: qn, ptwo, grammar). We don't want more operations bolted onto it.
 
-### T7. One construction for both ends — OPEN
+### T7. One construction for both ends — PAUSED (no lead; superseded by the machine route)
 Find a single, motivated family of permutations (or a construction with one parameter) that gives P_n's witness at one end and C_n's at the other, and see how far it reaches in between. Lead: both witnesses are two interleaved step-2 staircases (F1 = 2 4 6 … 1 3 5, ascending; P_n descending plus two corner points). Report which no-tight-cut D (n ≤ 12) the family covers, as a function of the layer.
 
 ### T8. Free exploration — OPEN
 Try anything not in state.md §5. Some directions we have not looked at: interleavings of two witnesses (columns of one piece alternate with another's); witnesses with a large symmetry group beyond involutions and half-turns; LLL / entropy compression; algebraic constructions mod n or mod 2n folded back (state §4.10); the matroid or polytope structure of the set of valid D; the literature on graceful labellings, Langford pairings and "perfect Skolem sets" beyond Nordh. Small exhaustive data first, then a precise claim.
 
-### T9. Describe the alive sets of the interface machine — OPEN
+### T9. Describe the alive sets of the interface machine — OPEN (partly done: not dominance-closed, not boxes; cards alivedom, alivebox)
 Background: map cards interface, slackB, alivedom, alivebox; code agents/basket/alive.py (builds every distinct alive set for slack ≤ B; pickles alive4/6/8.pkl are in the repo), shape.py, twosided.py.
 Known: alive sets are always symmetric under swapping rows and columns. They are not closed up or down under dominance, not intervals in the interleaved diagram, not boxes, and not determined by widths, heights and sizes (slack 8: μ = 422 alive, 431 dead with λ = ∅). Devin's invariant search showed the needed history grows with B.
 Wanted: any exact description of the alive set as a function of the prefix that could support an induction over B, e.g. in terms of the last few shifts plus a statistic of (λ, μ) (contents, hook lengths, 2-quotients, Littlewood–Richardson / Schur-function coefficients, since the problem is a coefficient of m_δ²). Report a LEAD with the exact range checked, or NOTHING.
+
+## Round 3 (2026-12-02): where things stand and what to do next
+
+Read docs/notation.md first (the standard notation: g →ʷ h, S·w, w·T, gᵀ, w̄, meets vs covers), then the "Current frontier" paragraph at the top of state.md §4, then the dashboard cards it names. Everything below uses that notation.
+
+**Picture.** A word is a tape for one universal nondeterministic machine on hole patterns. Gentle beginnings and endings are proved (G(s) ⊆ ∅·x for letters ≤ 1; G(s)ᵀ ⊆ y·∅ for letters ≥ −1). What is missing is always the same thing seen from three sides: what survives a steep stretch.
+
+### T10. A weight that works at the cut 1|0 — HIGH
+Goal: one transpose-invariant weight ω_s per slack with a_s(1) + a_s(0) > 1 (majred). Plain dim is likely to fail for large s (state.md 'Weight repair along falls': a_s(1) ≤ dim-share of C(s) < ½ from s = 32). Try central-supported weights (core2·dim and relatives), check them as far as the machine allows (agents/repair/repair.js computes reachable sets by situation; agents/weights has C++ tools to s = 24), and look for a step that is monotone for that weight (zerodim says the letter 0 never loses dim-weight; is there a weight for which falling letters never lose and rising letters lose a bounded amount that the fall must repay?). Report a LEAD with exact ranges, or NOTHING.
+
+### T11. A formula for universal cut states — HIGH
+cutcore: for every s ≤ 24 some pattern lies in every ∅·x (x ending in 1) and every y·∅ (y starting with 0). Find a rule producing one for every s (shapes: rectangles and near-rectangles in one diagram, small hooks in the other), check it to s = 24, and try to prove reachability by a step-condition argument like the one for G (which is a covering statement for a family; here a family indexed by the slack that is covered by every beginning ending in 1 would do).
+
+### T12. What survives a steep stretch — MEDIUM
+For BRIDGE: describe G(s₁)·m for steep m (start with m = k k … k (k−1) … 1 0, the pyramids, which are the worst cases for the 0-side weight), e.g. which patterns of G(s₂) are missing and how they come back along the fall. A description of the missing set as a function of (slack, recent run) would feed T10 and T11 too.
+
+### T13. Free choice — open
+If you find a direction more promising than T10–T12 (including ones outside the machine route, see state.md §4.18 'at most twice', §4.19 chain reflection), say why in one paragraph and pursue it. Check the red cards (status disproved) of the route first; don't repeat one without a new idea.
