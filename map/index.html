@@ -104,6 +104,7 @@ body.graph main iframe{width:100%;height:100%;border:0;display:block}
 .pbtn{float:right;border:0;background:none;font-size:28px;line-height:1;width:44px;height:44px;margin:-10px -12px 0 0;color:var(--ink2)}
 .pbody{flex:1;overflow-y:auto;padding:10px 16px 48px;min-height:0;overscroll-behavior:contain}
 .pbody.frame{padding:0;overflow:hidden;display:flex;flex-direction:column}.pbody iframe{flex:1;width:100%;border:0;display:block;background:var(--bg)}
+.pbody iframe.fig{flex:none;width:100%;border:0;display:block;margin:10px 0 14px;background:transparent}
 .labbar{padding:8px 12px;border-bottom:1px solid var(--line)}.labbar button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px}
 .lead{font-size:16px}
 .tl{color:var(--run);border-bottom:1px dotted color-mix(in srgb,var(--run) 60%,transparent);cursor:pointer}.tl:hover{border-bottom-style:solid}
@@ -256,11 +257,19 @@ const link = h => { let out = "", last = 0;
 const T = (id, text) => `<a class="term" data-term="${id}" href="#">${text}</a>`;   // a fixed link in a page's own text
 
 // ---------- shared pieces ----------
-const claimOf = n => { const t = n.intuition || "", i = t.lastIndexOf(" Claim: "); return i < 0 ? { body: t, claim: "" } : { body: t.slice(0, i), claim: t[i + 8].toUpperCase() + t.slice(i + 9) }; };
+// The claim is the text after the last " Claim: "; figure markers (card.js) stay in the body and never reach the claim box.
+const claimOf = n => { const t = n.intuition || "", i = t.lastIndexOf(" Claim: "); if (i < 0) return { body: t, claim: "" };
+  const c = stripFigs(t.slice(i + 8)); return { body: t.slice(0, i), claim: c ? c[0].toUpperCase() + c.slice(1) : "" }; };
 // Card texts are single long strings: break them into paragraphs of a few sentences for reading on a phone.
-function paras(t, cls = "") { const out = []; let cur = "";
-  for (const x of String(t).replace(/([.!?])\s+(?=[A-Z('‘])/g, "$1\n").split("\n")) { if (cur && cur.length + x.length > 420) { out.push(cur); cur = x; } else cur += (cur ? " " : "") + x; }
-  if (cur) out.push(cur); return out.map(x => `<p${cls}>${link(esc(x))}</p>`).join(""); }
+// A figure marker [[fig:labs/figs.html#NAME HEIGHT]] becomes an inline figure at that spot; "\n\n" forces a paragraph break.
+function textParas(t, cls) { const out = [];
+  for (const block of t.split(/\n\s*\n/)) { let cur = "";
+    for (const x of block.trim().replace(/([.!?])\s+(?=[A-Z('‘])/g, "$1\n").split("\n")) { if (cur && cur.length + x.length > 420) { out.push(cur); cur = x; } else cur += (cur ? " " : "") + x; }
+    if (cur.trim()) out.push(cur); }
+  return out.map(x => `<p${cls}>${link(esc(x))}</p>`).join(""); }
+let CUR_CARD = null;   // the card whose text is being written (for [[lab]])
+const labBtn = () => { const n = CUR_CARD && byId[CUR_CARD]; return n && n.vis ? `<p><button class="btn" data-card="${n.id}" data-lab="1">▶ Open the lab: ${esc(n.vis.title || "Lab")}</button></p>` : ""; };
+function paras(t, cls = "") { return figParts(t).map(p => p.src ? figFrame(p.src, p.h) : p.lab ? labBtn() : textParas(p.text, cls)).join(""); }
 const clip = (t, k) => t.length <= k ? t : t.slice(0, t.lastIndexOf(" ", k)) + " …";
 const dated = n => n.since > T0 ? day(n.since) : "";
 function nodeRow(n, extra = []) { return `<button class="row" data-card="${n.id}"><span class="dot s-${n.status}"></span><span>${esc(n.title)}${n.vis ? ' <span class="chip">lab</span>' : ""}<small>${[STATUS[n.status], ...extra].filter(Boolean).map(esc).join(" · ")}</small></span></button>`; }
@@ -362,7 +371,7 @@ function cards(arg) {   // a shortcut from another tab (#/cards/<status>, #/card
    <label class="chip" style="flex:none;padding:8px 12px"><input type="checkbox" id="lab"${LAB ? " checked" : ""}> with a lab</label></div><div id="list"></div>`;
 }
 function fillCards() { const q = Q.toLowerCase().trim();
-  const ns = G.nodes.filter(n => (!ST || n.status === ST) && (!RT || n.route === RT) && (!LAB || n.vis) && (!q || (n.title + " " + (n.intuition || "") + " " + n.statement + " " + n.id).toLowerCase().includes(q)));
+  const ns = G.nodes.filter(n => (!ST || n.status === ST) && (!RT || n.route === RT) && (!LAB || n.vis) && (!q || (n.title + " " + stripFigs(n.intuition) + " " + n.statement + " " + n.id).toLowerCase().includes(q)));
   let body;
   if (SORT === "route") body = G.routes.map(r => { const l = ns.filter(n => n.route === r.id).sort((a, b) => ORDER[a.status] - ORDER[b.status]); return l.length ? `<p class="day">${esc(r.name)} (${l.length})</p>` + l.map(n => nodeRow(n, [dated(n)])).join("") : ""; }).join("");
   else if (SORT === "new") { const dt = ns.filter(n => n.since > T0).sort((a, b) => b.since.localeCompare(a.since)), old = ns.filter(n => n.since <= T0);
@@ -385,7 +394,7 @@ function pathTo(id) { const prev = { [id]: null }, q = [id];   // shortest chain
   if (!("conj" in prev) || id === "conj") return ""; const path = []; let joint = false; for (let v = "conj"; v !== id; v = prev[v][0]) { path.unshift(v); joint ||= prev[v][1]; }
   const st = byId[id].status, lead = st === "proved" ? "On a route to" : (st === "disproved" ? "Would have given" : "Would give") + (joint ? ", with other cards," : "");
   return `<div class="crumbs"><span>${lead}</span>` + path.map((v, i) => (i ? "<span>→</span>" : "") + `<button data-card="${v}">${esc(byId[v].title)}</button>`).join("") + `</div>`; }
-function explain(n) { linkCtx(n.id); const outs = G.edges.filter(e => froms(e).includes(n.id)), ins = G.edges.filter(e => e.to === n.id), { body, claim } = claimOf(n);
+function explain(n) { linkCtx(n.id); CUR_CARD = n.id; const outs = G.edges.filter(e => froms(e).includes(n.id)), ins = G.edges.filter(e => e.to === n.id), { body, claim } = claimOf(n);
   return pathTo(n.id) + paras(body || n.statement, ' class="lead"') + (n.pics || []).map(picHTML).join("") +
     (claim ? `<div class="claim s-${n.status}"><b>The claim (${STATUS[n.status].toLowerCase()})</b>${link(esc(claim))}</div>` : "") +
     (n.proof ? `<h3>Proof sketch</h3>${paras(n.proof)}` : "") + (n.evidence ? `<h3>${n.status === "proved" ? "Proof and checks" : n.status === "disproved" ? "Counterexample" : "Evidence"}</h3>${paras(n.evidence)}` : "") +
@@ -449,7 +458,8 @@ document.addEventListener("click", e => { const t = e.target;
   const lb = t.closest(".labable[data-lab]"); if (lb && S.contains(lb)) { const body = $("pbody"), keep = body.innerHTML; body.className = "pbody frame";
     body.innerHTML = `<div class="labbar"><button data-labback>← Back to the card</button></div>` + labFrame("labs/views.html", "Four equivalent views", "p=" + lb.dataset.lab);
     body.querySelector("[data-labback]").onclick = () => { body.className = "pbody"; body.innerHTML = keep; }; return; }
-  const c = t.closest("[data-card]"); if (c) { labNext = !!c.dataset.lab; return sheet(c.dataset.card); }
+  const c = t.closest("[data-card]"); if (c) { if (c.dataset.lab && c.dataset.card === curSheet && S.contains(c)) return S.querySelector('.tab[data-tab="v"]')?.click();
+    labNext = !!c.dataset.lab; return sheet(c.dataset.card); }
   const f = t.closest("[data-fam]"); if (f) return sheet("f." + f.dataset.fam);
   if (t.closest("[data-close]")) return sheet("");
   const at = t.closest("[data-atlas]"); if (at) { AF = at.dataset.atlas; nav("#/families"); atlas(); return setTimeout(() => $("atlas").scrollIntoView(), 0); }

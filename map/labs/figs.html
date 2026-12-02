@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary x-rays: small figures of the hole-pattern machine</title>
+<style>
+  /* One small figure per page, chosen by the hash (#arrow, #walk, #images, #cut, #meets-covers, #mirror).
+     Shown inline in card texts with the marker [[fig:labs/figs.html#NAME HEIGHT]]; the page posts its height to the parent. */
+  :root { color-scheme:light dark; --bg:#fbfaf7; --ink:#1d1d1f; --ink2:#6b6b70; --grid:#d9d6cf; --chip:#efece6; --hl:#c2410c; --hl2:#0f766e; --card:#ffffff; --box:#f6e7d3; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#17171a; --ink:#ececee; --ink2:#9a9aa2; --grid:#3a3a40; --chip:#26262b; --hl:#fb923c; --hl2:#2dd4bf; --card:#1f1f23; --box:#6b5434; }
+  }
+  * { box-sizing:border-box; }
+  html, body { background:transparent; }
+  body { margin:0; color:var(--ink); font:15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  #fig { max-width:560px; margin:0 auto; padding:6px 2px 8px; }
+  .row { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:6px 0; }
+  button.t { border:1px solid var(--grid); background:var(--chip); color:var(--ink); border-radius:8px; padding:5px 10px; font:inherit; font-size:14px; cursor:pointer; min-height:34px; }
+  button.t.on { border-color:var(--hl2); color:var(--hl2); font-weight:600; }
+  button.t:disabled { opacity:.35; cursor:not-allowed; }
+  button.arrow, button.dice { border:0; background:var(--chip); color:var(--ink); width:34px; height:34px; border-radius:50%; font-size:17px; cursor:pointer; flex:none; }
+  button:focus-visible { outline:2px solid var(--hl2); outline-offset:2px; }
+  svg { display:block; width:100%; height:auto; }
+  .cap { color:var(--ink2); font-size:13px; margin:4px 0 0; }
+  .info { font-size:14px; margin:4px 0; }
+  .small { font-size:13px; color:var(--ink2); }
+  .word { font-variant-numeric:tabular-nums; font-weight:600; letter-spacing:.03em; word-spacing:.15em; }
+  .chip { display:inline-block; font-size:13px; padding:1px 8px; border-radius:999px; margin:2px 3px 2px 0; border:1px solid var(--grid); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .chip.both { border-color:var(--hl2); color:var(--hl2); font-weight:600; background:color-mix(in srgb, var(--hl2) 10%, transparent); }
+  .lbl { font-size:13px; color:var(--ink2); margin:8px 0 2px; }
+  .ok { color:var(--hl2); font-size:13px; }
+  .bad { color:var(--hl); font-size:13px; font-weight:600; }
+  .key i { display:inline-block; width:12px; height:12px; border-radius:50%; vertical-align:-2px; margin:0 4px 0 10px; }
+  .key i:first-child { margin-left:0; }
+</style>
+</head>
+<body>
+<main id="fig"></main>
+<script>
+// FIGURES: arrow walk images cut meets-covers mirror
+// CORE BEGIN: the hole-pattern machine (bead rule), the same code as labs/machine.html, plus sets, walks and the two symmetries.
+// A pattern is [rows diagram, columns diagram], each a partition as an array of row lengths.
+function beadsOf(l,D){const b=[];for(let i=1;i<=D;i++)b.push((l[i-1]||0)-i);return b}
+function partOf(bs){bs=[...bs].sort((a,b)=>b-a);const l=[];bs.forEach((b,i)=>{const v=b+i+1;if(v>0)l.push(v)});return l}
+function step(u,e){const[la,mu]=u;const D=Math.max(la.length,mu.length)+Math.abs(e)+4;
+  const R=new Set(beadsOf(la,D)),C=new Set(beadsOf(mu,D));const out=new Map();
+  for(let p=-D;p<=e+D;p++){const q=e-p;if(q<-D)continue;if(R.has(p)||C.has(q))continue;
+    const R2=[...R,p].map(x=>x-1),C2=[...C,q].map(x=>x-1);const v=[partOf(R2),partOf(C2)];out.set(key(v),v)}
+  return [...out.values()]}
+// the same step, keeping the bead positions p (rows line) and q (columns line) of each arrow
+function arrowsOf(u,e){const[la,mu]=u;const D=Math.max(la.length,mu.length)+Math.abs(e)+4;
+  const R=new Set(beadsOf(la,D)),C=new Set(beadsOf(mu,D));const out=[];
+  for(let p=-D;p<=e+D;p++){const q=e-p;if(q<-D)continue;if(R.has(p)||C.has(q))continue;
+    out.push({g:u,e,p,q,h:[partOf([...R,p].map(x=>x-1)),partOf([...C,q].map(x=>x-1))]})}
+  return out}
+function key(u){return u[0].join(",")+"|"+u[1].join(",")}
+function nameOf(u){const f=l=>l.length?l.join(""):"−";return f(u[0])+" | "+f(u[1])}
+const size=l=>l.reduce((a,b)=>a+b,0);
+function slackOf(u){return size(u[0])+size(u[1])}
+function charge(l){const D=l.length+6+(l.length%2);const S=new Set(beadsOf(l,D));let a=0;
+  for(const x of S)if(x>=0&&x%2===0)a++;for(let x=-D;x<0;x++)if(x%2===0&&!S.has(x))a--;return a}
+function central(u){return charge(u[0])+charge(u[1])===slackOf(u)%2}
+function parts(n,mx=n){if(n===0)return[[]];const out=[];for(let k=Math.min(n,mx);k>=1;k--)for(const r of parts(n-k,k))out.push([k,...r]);return out}
+function patterns(s){const out=[];for(let k=0;k<=s;k++)for(const a of parts(k))for(const b of parts(s-k))out.push([a,b]);return out}
+const conj=l=>{const c=[];for(let j=0;j<(l[0]||0);j++)c.push(l.filter(x=>x>j).length);return c};
+const tr=u=>[conj(u[0]),conj(u[1])];          // gᵀ: transpose both diagrams
+const sw=u=>[u[1],u[0]];                       // g*: swap rows and columns
+const rev=w=>w.slice().reverse().map(e=>-e);   // w̄: reverse the word and negate every letter
+const EMPTY=[[],[]];
+const uniq=L=>{const m=new Map();for(const u of L)m.set(key(u),u);return[...m.values()].sort((a,b)=>key(a)<key(b)?-1:1)};
+function fwd(S,w){let F=uniq(S);for(const e of w)F=uniq(F.flatMap(u=>step(u,e)));return F}             // S·w
+function bwd(T,w,s){let cur=new Set(T.map(key));                                                       // w·T, T of slack s, directly
+  for(let i=w.length-1;i>=0;i--){s-=w[i];if(s<0)return[];const P=patterns(s).filter(g=>step(g,w[i]).some(h=>cur.has(key(h))));cur=new Set(P.map(key))}
+  return uniq(patterns(s).filter(g=>cur.has(key(g))))}
+function walks(w,from=EMPTY,to=EMPTY){const out=[];(function rec(path){const k=path.length-1;
+  if(k===w.length){if(key(path[k])===key(to))out.push(path.slice());return}
+  for(const h of step(path[k],w[k])){path.push(h);rec(path);path.pop()}})([from]);return out}
+const isArrow=(g,e,h)=>step(g,e).some(v=>key(v)===key(h));
+// CORE END
+const $=id=>document.getElementById(id);
+const sgn=e=>e>0?"+"+e:e<0?"−"+(-e):"0";
+const NAME=((window.LAB_HASH||location.hash||"#arrow").slice(1).split("&")[0])||"arrow";
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const chips=(L,both=new Set())=>L.length?L.map(u=>`<span class="chip${both.has(key(u))?" both":""}">${nameOf(u)}</span>`).join(""):`<span class="small">empty</span>`;
+const SVG=(w,h,body,label)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>${body}</svg>`;
+
+// ---- drawing a pattern: two small Young diagrams (English convention), rows | columns ----
+const ydW=(l,c)=>l.length?l[0]*c:c, ydH=(l,c)=>Math.max(1,l.length)*c;
+function yd(l,x,y,c){if(!l.length)return `<text x="${x+c/2}" y="${y+c*.78}" text-anchor="middle" font-size="${c*1.1}" fill="var(--ink2)">−</text>`;
+  let s="";l.forEach((r,i)=>{for(let j=0;j<r;j++)s+=`<rect x="${x+j*c}" y="${y+i*c}" width="${c}" height="${c}" fill="var(--box)" stroke="var(--ink)" stroke-width=".9"/>`});return s}
+const patW=(u,c)=>ydW(u[0],c)+ydW(u[1],c)+c*1.4, patH=(u,c)=>Math.max(ydH(u[0],c),ydH(u[1],c));
+function pat(u,cx,y,c,name=true,pre=""){const w=patW(u,c),x0=cx-w/2,h=patH(u,c),bx=x0+ydW(u[0],c)+c*.7;
+  let s=yd(u[0],x0,y,c)+`<line x1="${bx}" y1="${y-2}" x2="${bx}" y2="${y+h+2}" stroke="var(--ink2)" stroke-width="1.2"/>`+yd(u[1],bx+c*.7,y,c);
+  if(name)s+=`<text x="${cx}" y="${y+h+Math.max(c,9)+6}" text-anchor="middle" font-size="11" fill="var(--ink2)">${pre?pre+" = ":""}${nameOf(u)}</text>`;return s}
+function harrow(x1,x2,y,label,color="var(--ink2)"){return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${color}" stroke-width="1.5" marker-end="url(#ah)"/>`+
+  (label!==""?`<text x="${(x1+x2)/2}" y="${y-6}" text-anchor="middle" font-size="13" font-weight="600" fill="${color}">${label}</text>`:"")}
+
+// ================= #arrow: one arrow and its bead rule =================
+function figArrow(root){
+  const L=[];for(let s=0;s<=3;s++)for(const g of patterns(s))for(let e=-2;e<=2;e++)if(s+e>=0&&step(g,e).length)L.push([g,e]);
+  let g=[[1],[]],list=[],i=0;
+  const pick=(u,e)=>{g=u;list=[];for(let f=-2;f<=2;f++)if(slackOf(u)+f>=0)list.push(...arrowsOf(u,f));i=Math.max(0,list.findIndex(a=>a.e===e))};
+  pick(g,1);
+  root.innerHTML=`<div id="pic"></div><div class="row"><button class="arrow" id="pv" aria-label="Previous arrow">‹</button><button class="arrow" id="nx" aria-label="Next arrow">›</button><button class="dice" id="dc" aria-label="Random pattern and letter">⚄</button><span class="info" id="inf"></span></div>
+   <p class="cap">New beads at p and q, p + q = e (rings); then all slide left.</p>`;
+  function draw(){const a=list[i],{e,p,q,h}=a,DD=14,col=e>0?"var(--hl2)":e<0?"var(--hl)":"var(--ink2)";
+    const Rg=new Set(beadsOf(g[0],DD)),Cg=new Set(beadsOf(g[1],DD)),Rh=new Set(beadsOf(h[0],DD)),Ch=new Set(beadsOf(h[1],DD));
+    // layout: pattern on the left, its two bead lines to the right; g on top, h below
+    const lo=-4,hi=Math.max(4,p,q),n=hi-lo+1,x0=146,x1=350,sp=(x1-x0)/(n-1),X=x=>x0+(x-lo)*sp;
+    const c=Math.min(13,92/Math.max(patW(g,1),patW(h,1)));
+    const line=(y,set,ring,newB,lab)=>{let t=`<text x="${x0-12}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--ink2)">${lab}</text><line x1="${x0-5}" y1="${y}" x2="${x1+5}" y2="${y}" stroke="var(--grid)" stroke-width="1"/>`;
+      for(let x=lo;x<=hi;x++){const f=set.has(x),r=x===ring,nb=x===newB;
+        t+=`<circle cx="${X(x)}" cy="${y}" r="${f||r?5.5:2}" fill="${f?(nb?"var(--hl)":"var(--ink)"):r?"none":"var(--grid)"}" stroke="${r?"var(--hl)":"none"}" stroke-width="${r?2.2:0}"/>`}return t};
+    const edge=(y1,y2)=>`<line x1="${(X(-1)+X(0))/2}" y1="${y1}" x2="${(X(-1)+X(0))/2}" y2="${y2}" stroke="var(--ink2)" stroke-width="1" stroke-dasharray="3 2"/>`;
+    const axis=y=>{let t="";for(let x=lo;x<=hi;x++)t+=`<text x="${X(x)}" y="${y}" text-anchor="middle" font-size="9.5" fill="var(--ink2)">${x<0?"−"+(-x):x}</text>`;return t};
+    const block=(u,y,R,C,ring1,ring2,nb1,nb2,lab)=>{const ph=patH(u,c);
+      return `<text x="4" y="${y+4}" font-size="12" font-weight="600" fill="var(--ink)">${lab}</text>`+pat(u,58,y+20-ph/2,c)+edge(y-12,y+38)+line(y,R,ring1,nb1,"rows")+line(y+24,C,ring2,nb2,"cols")+axis(y+48)};
+    const y1=18,y2=y1+108;
+    let s=block(g,y1,Rg,Cg,p,q,null,null,"g")+block(h,y2,Rh,Ch,null,null,p-1,q-1,"h");
+    s+=`<line x1="58" y1="${y1+60}" x2="58" y2="${y2-14}" stroke="${col}" stroke-width="1.6" marker-end="url(#ah)"/><text x="68" y="${(y1+y2)/2+8}" font-size="13" font-weight="600" fill="${col}">e = ${sgn(e)}</text>`;
+    s+=`<text x="${(x0+x1)/2}" y="${(y1+y2)/2+14}" text-anchor="middle" font-size="11" fill="var(--ink2)">add the rings, then slide left</text>`;
+    $("pic").innerHTML=SVG(360,y2+54,s,`Arrow ${nameOf(g)} to ${nameOf(h)} with letter ${e}`);
+    $("inf").innerHTML=`p = ${sgn(p)}, q = ${sgn(q)} <span class="small">· arrow ${i+1} of ${list.length} out of ${nameOf(g)}</span>`;post()}
+  $("pv").onclick=()=>{i=(i+list.length-1)%list.length;draw()};$("nx").onclick=()=>{i=(i+1)%list.length;draw()};
+  $("dc").onclick=()=>{const[u,e]=rnd(L);pick(u,e);const same=list.map((a,k)=>k).filter(k=>list[k].e===e);i=rnd(same);draw()};
+  draw()}
+
+// ================= #walk: the word 1 0 0 −1 and its walks =================
+function figWalk(root){const w=[1,0,0,-1],WS=walks(w).sort((a,b)=>key(a[1])<key(b[1])?-1:1);let other=false;   // the walk through 1 | − first
+  root.innerHTML=`<div id="pic"></div><div class="row"><button class="t" id="tg">Show the other walk</button><span class="small" id="inf"></span></div><p class="cap">g →ʷ h: some walk following w.</p>`;
+  function draw(){const c=10,xs=[24,101,178,255,332],tape=34;let s="",y=tape+30;
+    w.forEach((e,k)=>{const x=(xs[k]+xs[k+1])/2;s+=`<rect x="${x-17}" y="4" width="34" height="24" rx="4" fill="var(--card)" stroke="var(--ink2)"/><text x="${x}" y="21" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">${sgn(e)}</text>`});
+    s+=`<text x="2" y="20" font-size="11" fill="var(--ink2)">w</text>`;
+    const rows=other?WS:[WS[0]];
+    rows.forEach((path,r)=>{const col=r?"var(--hl2)":"var(--ink2)";
+      path.forEach((u,k)=>{s+=pat(u,xs[k],y,c)});
+      for(let k=0;k<w.length;k++)s+=harrow(xs[k]+22,xs[k+1]-24,y+c/2+1,sgn(w[k]),col);
+      y+=c+44});
+    $("pic").innerHTML=SVG(360,y-14,s,"The walks of 1 0 0 −1");
+    $("tg").textContent=other?"Hide the other walk":"Show the other walk";$("tg").classList.toggle("on",other);
+    $("inf").textContent=other?`${WS.length} walks ∅ → ∅: rows and columns swapped`:"one walk ∅ → ∅";post()}
+  $("tg").onclick=()=>{other=!other;draw()};draw()}
+
+// ================= #images: build a set and a word on the graph of slack ≤ 3 =================
+const P={"-|-":[200,36],"1|-":[130,112],"-|1":[270,112],"11|-":[40,196],"2|-":[120,196],"1|1":[200,196],"-|2":[280,196],"-|11":[360,196],"111|-":[35,286],"21|-":[100,286],"3|-":[165,286],"-|3":[235,286],"-|21":[300,286],"-|111":[365,286],"11|1":[95,366],"2|1":[165,366],"1|2":[235,366],"1|11":[305,366]};
+const parse=s=>s.split("|").map(t=>t==="-"?[]:t.split("").map(Number));
+const short=u=>(u[0].join("")||"-")+"|"+(u[1].join("")||"-");
+const ST=Object.keys(P).map(parse);
+const E=[];for(const u of ST)for(let e=-3;e<=3;e++)for(const v of step(u,e)){const k=short(v);if(P[k])E.push([short(u),k,e])}
+const RR=17;
+function geo(a,b){if(a===b){const[x,y]=P[a];return{d:`M${x-8} ${y-RR+2} C${x-26} ${y-48} ${x+26} ${y-48} ${x+8} ${y-RR+2}`}}
+ const[x1,y1]=P[a],[x2,y2]=P[b];const dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d;
+ const k=(y1===y2?0.32:0.12)*d,mx=(x1+x2)/2-uy*k,my=(y1+y2)/2+ux*k,sx=x1+ux*RR,sy=y1+uy*RR;
+ const vx=x2-mx,vy=y2-my,vd=Math.hypot(vx,vy),ex=x2-vx/vd*(RR+3),ey=y2-vy/vd*(RR+3);
+ return{d:`M${sx} ${sy} Q${mx} ${my} ${ex} ${ey}`}}
+function figImages(root){let S=[EMPTY],w=[],back=false,start="empty";
+  const G2=patterns(2).filter(central);
+  root.innerHTML=`<div class="row"><span class="small">S =</span><button class="t" data-s="empty">{∅}</button><button class="t" data-s="g2">G(2)</button><button class="t" data-s="one" aria-label="One random pattern">⚄ one pattern</button></div>
+   <div class="row"><span class="small">w +</span>${[-2,-1,0,1,2].map(e=>`<button class="t" data-e="${e}">${sgn(e)}</button>`).join("")}<button class="t" id="rs">reset w</button></div>
+   <div class="row"><button class="t" id="fw">forward S·w</button><button class="t" id="bw">backward w·T</button></div>
+   <div id="pic"></div><p class="info" id="inf"></p><p class="small key" id="key"></p><p class="small" id="lim"></p>`;
+  function draw(){const s0=slackOf(S[0]),sig=s0+w.reduce((a,b)=>a+b,0),I=fwd(S,w);
+    const A=back?bwd(I,w,sig):S, B=I;   // A: orange ring (S, or w·T); B: teal fill (S·w = T)
+    const inA=new Set(A.map(short)),inB=new Set(B.map(short));
+    // arrows of one letter between consecutive sets: the last letter (forward) or the first letter (backward)
+    let hl=[];if(w.length){if(!back){const pre=fwd(S,w.slice(0,-1)),e=w[w.length-1],to=inB;hl=E.filter(([a,b,f])=>f===e&&pre.some(u=>short(u)===a)&&to.has(b))}
+      else{const nxt=new Set(bwd(I,w.slice(1),sig).map(short)),e=w[0];hl=E.filter(([a,b,f])=>f===e&&inA.has(a)&&nxt.has(b))}}
+    const hk=new Set(hl.map(x=>x.join()));
+    let eg="";for(const x of E){const[a,b]=x,on=hk.has(x.join());eg+=`<path d="${geo(a,b).d}" fill="none" stroke="${on?"var(--ink)":"var(--ink2)"}" stroke-width="${on?1.6:.8}" opacity="${on?.9:.13}" ${on?'marker-end="url(#ah)"':""}/>`}
+    let ng="";for(const[n,[x,y]]of Object.entries(P)){const a=inA.has(n),b=inB.has(n);
+      ng+=`<circle cx="${x}" cy="${y}" r="${RR}" fill="${b?"color-mix(in srgb, var(--hl2) 30%, var(--card))":"var(--card)"}" stroke="${a?"var(--hl)":b?"var(--hl2)":"var(--grid)"}" stroke-width="${a?3:b?1.6:1}"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--ink)">${n.replace(/-/g,"−")}</text>`}
+    for(let s=0;s<=3;s++)ng+=`<text x="398" y="${[36,112,196,286][s]-24}" text-anchor="end" font-size="10" fill="var(--ink2)">slack ${s}</text>`;
+    $("pic").innerHTML=SVG(400,408,`<g transform="translate(0,14)">${eg+ng}</g>`,"Graph of the hole patterns of slack at most 3 with a set and its image");
+    const ws=w.length?w.map(sgn).join(" "):"(empty)";
+    $("inf").innerHTML=back?`T = S·w = {${B.map(nameOf).join(", ")}}, w = <span class="word">${ws}</span>: w·T has ${A.length} pattern${A.length===1?"":"s"}: every pattern from which some walk along w ends in T.`
+      :`w = <span class="word">${ws}</span>: S·w = {${B.map(nameOf).join(", ")||"empty: every walk dies"}}`;
+    $("key").innerHTML=back?`<i style="background:none;border:3px solid var(--hl)"></i>w·T <i style="background:color-mix(in srgb, var(--hl2) 30%, var(--card));border:1.5px solid var(--hl2)"></i>T = S·w`
+      :`<i style="background:none;border:3px solid var(--hl)"></i>S <i style="background:color-mix(in srgb, var(--hl2) 30%, var(--card));border:1.5px solid var(--hl2)"></i>S·w`+(w.length?" · dark arrows: the last letter":"");
+    let off=[];root.querySelectorAll("[data-e]").forEach(b=>{const e=+b.dataset.e,ok=sig+e>=0&&sig+e<=3;b.disabled=!ok;if(!ok)off.push(sgn(e))});
+    $("lim").textContent=off.length?`Only slack 0…3 is drawn, so the letter${off.length>1?"s":""} ${off.join(", ")} (slack ${sig} → outside 0…3) ${off.length>1?"are":"is"} off.`:"";
+    root.querySelectorAll("[data-s]").forEach(b=>b.classList.toggle("on",b.dataset.s===start));
+    $("fw").classList.toggle("on",!back);$("bw").classList.toggle("on",back);post()}
+  root.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{start=b.dataset.s;S=start==="empty"?[EMPTY]:start==="g2"?G2:[rnd(ST)];w=[];draw()});
+  root.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{w.push(+b.dataset.e);draw()});
+  $("rs").onclick=()=>{w=[];draw()};$("fw").onclick=()=>{back=false;draw()};$("bw").onclick=()=>{back=true;draw()};draw()}
+
+// ================= #cut: ∅·x and y·∅ at every cut of 1 1 0 −1 −1 =================
+function cutSets(w,k){const x=w.slice(0,k),y=w.slice(k),sx=x.reduce((a,b)=>a+b,0);
+  const F=fwd([EMPTY],x),A=uniq(fwd([EMPTY],rev(y)).map(tr)),Ad=bwd([EMPTY],y,0);
+  const agree=A.length===Ad.length&&A.every((u,i)=>key(u)===key(Ad[i]));const both=F.filter(u=>A.some(v=>key(v)===key(u)));
+  return{x,y,sx,F,A,Ad,agree,both}}
+function figCut(root){const w=[1,1,0,-1,-1];let k=2;
+  root.innerHTML=`<div id="pic"></div><div class="row"><button class="arrow" id="pv" aria-label="Move the cut left">‹</button><button class="arrow" id="nx" aria-label="Move the cut right">›</button><span class="info" id="inf"></span></div><div id="sets"></div><p class="cap">w = xy is solvable ⟺ ∅·x ∩ y·∅ ≠ ∅, wherever the cut is.</p>`;
+  function draw(){const r=cutSets(w,k),cw=46,x0=180-cw*w.length/2;let s="";
+    w.forEach((e,i)=>{const x=x0+i*cw,inx=i<k;s+=`<rect x="${x+3}" y="16" width="${cw-6}" height="28" rx="5" fill="var(--card)" stroke="${inx?"var(--hl)":"var(--hl2)"}" stroke-width="1.4"/><text x="${x+cw/2}" y="35" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">${sgn(e)}</text>`});
+    const xc=x0+k*cw;s+=`<line x1="${xc}" y1="6" x2="${xc}" y2="54" stroke="var(--ink)" stroke-width="2.5"/>`;
+    if(k>0)s+=`<text x="${(x0+xc)/2}" y="11" text-anchor="middle" font-size="11" fill="var(--hl)">x</text>`;if(k<w.length)s+=`<text x="${(xc+x0+w.length*cw)/2}" y="11" text-anchor="middle" font-size="11" fill="var(--hl2)">y</text>`;
+    $("pic").innerHTML=SVG(360,58,s,"The word 1 1 0 −1 −1 with a cut");
+    const both=new Set(r.both.map(key));
+    $("inf").innerHTML=`cut after ${k} letter${k===1?"":"s"} · slack ${r.sx}`;
+    $("sets").innerHTML=`<p class="lbl">∅·x, reachable after x = <span class="word">${r.x.map(sgn).join(" ")||"(empty)"}</span></p>${chips(r.F,both)}
+      <p class="lbl">y·∅ = (∅·ȳ)ᵀ, can finish y = <span class="word">${r.y.map(sgn).join(" ")||"(empty)"}</span>; ȳ = <span class="word">${rev(r.y).map(sgn).join(" ")||"(empty)"}</span></p>${chips(r.A,both)}
+      <p class="lbl">in both: ${r.both.length} ${r.both.length?"<span class=\"ok\">so w is solvable</span>":"<span class=\"bad\">no solution</span>"}</p>
+      <p class="${r.agree?"ok":"bad"}">${r.agree?"✓ the backward image y·∅, computed directly, is the same set":"✗ the direct backward image differs"}</p>`;
+    $("pv").disabled=k===0;$("nx").disabled=k===w.length;post()}
+  $("pv").onclick=()=>{if(k>0){k--;draw()}};$("nx").onclick=()=>{if(k<w.length){k++;draw()}};draw()}
+
+// ================= #meets-covers: a static picture =================
+function figMeets(root){
+  const panel=(y0,title,formula,arrows,tFill)=>{const S=[[60,y0+40],[60,y0+70],[60,y0+100]],T=[[250,y0+38],[250,y0+70],[250,y0+102]],O=[[330,y0+52],[330,y0+92]];
+    let s=`<text x="4" y="${y0+12}" font-size="14" font-weight="600" fill="var(--ink)">${title}</text><text x="356" y="${y0+12}" text-anchor="end" font-size="13" fill="var(--ink2)">${formula}</text>`;
+    s+=`<ellipse cx="60" cy="${y0+70}" rx="28" ry="50" fill="color-mix(in srgb, var(--hl) 10%, transparent)" stroke="var(--hl)" stroke-width="1.5"/><text x="60" y="${y0+136}" text-anchor="middle" font-size="13" fill="var(--hl)">S</text>`;
+    s+=`<ellipse cx="250" cy="${y0+70}" rx="28" ry="50" fill="color-mix(in srgb, var(--hl2) 10%, transparent)" stroke="var(--hl2)" stroke-width="1.5"/><text x="250" y="${y0+136}" text-anchor="middle" font-size="13" fill="var(--hl2)">T</text>`;
+    for(const[a,b]of arrows){const[x1,y1]=S[a],[x2,y2]=b[0]==="t"?T[+b[1]]:O[+b[1]],d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;
+      s+=`<line x1="${x1+ux*7}" y1="${y1+uy*7}" x2="${x2-ux*9}" y2="${y2-uy*9}" stroke="var(--ink2)" stroke-width="1.4" marker-end="url(#ah)"/>`}
+    S.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="5.5" fill="var(--ink)"/>`);
+    T.forEach(([x,y],i)=>s+=`<circle cx="${x}" cy="${y}" r="5.5" fill="${tFill[i]?"var(--hl2)":"var(--card)"}" stroke="var(--hl2)" stroke-width="1.6"/>`);
+    O.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="5.5" fill="var(--grid)"/>`);
+    s+=`<text x="155" y="${y0+136}" text-anchor="middle" font-size="12" fill="var(--ink2)">arrows: walks along w</text>`;return s};
+  const s=panel(0,"meets: some arrow lands in T","S·w ∩ T ≠ ∅",[[0,"o0"],[1,"t1"],[2,"o1"]],[0,1,0])+
+          panel(156,"covers: every point of T has an arrow in","T ⊆ S·w",[[0,"t0"],[0,"t1"],[1,"o0"],[2,"t2"],[2,"o1"]],[1,1,1]);
+  root.innerHTML=SVG(360,300,s,"Meets versus covers")+`<p class="cap">Filled points of T are reached by some arrow.</p>`;post()}
+
+// ================= #mirror: the mirror law and the swap law on real arrows =================
+function figMirror(root){
+  const L=[];for(let s=0;s<=3;s++)for(const g of patterns(s))for(let e=-2;e<=2;e++)if(s+e>=0)for(const h of step(g,e))L.push([g,e,h]);
+  // start at an arrow where both laws visibly change something: g, h not equal to their transposes or swaps, letter not 0
+  let i=Math.max(0,L.findIndex(([g,e,h])=>e!==0&&[g,h].every(u=>key(u)!==key(tr(u))&&key(u)!==key(sw(u)))));
+  root.innerHTML=`<div id="pic"></div><div class="row"><button class="arrow" id="pv" aria-label="Previous arrow">‹</button><button class="arrow" id="nx" aria-label="Next arrow">›</button><button class="dice" id="dc" aria-label="Random arrow">⚄</button><span class="small" id="inf"></span></div><div id="chk"></div>
+    <p class="cap">Mirror: transpose, reverse, negate. Swap: λ ↔ μ.</p>`;
+  function draw(){const[g,e,h]=L[i],c=10,rowsH=[g,h,tr(g),tr(h),sw(g),sw(h)].map(u=>patH(u,c)),H=Math.max(...rowsH);let s="",y=8;
+    const row=(lab,a,f,b,col,na,nb)=>{s+=`<text x="2" y="${y+H/2+4}" font-size="12" font-weight="600" fill="${col}">${lab}</text>`+pat(a,140,y,c,true,na)+pat(b,290,y,c,true,nb)+harrow(185,245,y+H/2+1,sgn(f),col);y+=H+40};
+    row("arrow",g,e,h,"var(--ink)","g","h");row("mirror",tr(h),-e,tr(g),"var(--hl)","hᵀ","gᵀ");row("swap",sw(g),e,sw(h),"var(--hl2)","g*","h*");
+    $("pic").innerHTML=SVG(360,y-14,s,`Arrow ${nameOf(g)} to ${nameOf(h)}, its mirror and its swap`);
+    const m=isArrow(tr(h),-e,tr(g)),w=isArrow(sw(g),e,sw(h));
+    $("inf").textContent=`arrow ${i+1} of ${L.length} (slack ≤ 3, letters −2…2)`;
+    $("chk").innerHTML=`<p class="${m?"ok":"bad"}">${m?"✓":"✗"} mirror: ${nameOf(tr(h))} → ${nameOf(tr(g))} (letter ${sgn(-e)}) is an arrow</p>
+      <p class="${w?"ok":"bad"}">${w?"✓":"✗"} swap: ${nameOf(sw(g))} → ${nameOf(sw(h))} (letter ${sgn(e)}) is an arrow</p>`;post()}
+  $("pv").onclick=()=>{i=(i+L.length-1)%L.length;draw()};$("nx").onclick=()=>{i=(i+1)%L.length;draw()};$("dc").onclick=()=>{i=Math.floor(Math.random()*L.length);draw()};draw()}
+
+// ---- size reporting: the card page resizes the iframe to the figure ----
+function post(){if(window.parent===window)return;const h=Math.ceil($("fig").getBoundingClientRect().height)+2;
+  window.parent.postMessage({figHeight:h,id:NAME},"*")}
+const FIGS={"arrow":figArrow,"walk":figWalk,"images":figImages,"cut":figCut,"meets-covers":figMeets,"mirror":figMirror};
+function boot(){const n=((window.LAB_HASH&&!location.hash?window.LAB_HASH:location.hash)||"#arrow").slice(1).split("&")[0];
+  (FIGS[n]||figArrow)($("fig"))}
+boot();addEventListener("hashchange",boot);
+if(window.ResizeObserver)new ResizeObserver(post).observe($("fig"));addEventListener("load",post);
+</script>
+</body>
+</html>
