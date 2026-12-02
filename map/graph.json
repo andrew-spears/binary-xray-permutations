@@ -5059,11 +5059,24 @@
    "intuition": "Builds on: 'Notation: moves, images and the two symmetries' and 'The whole conjecture reduces to one weight inequality per slack'. dim(λ | μ) counts the ways to grow the pair of diagrams from nothing, one box at a time, so that both shapes are Young diagrams at every step. Equivalently, it counts the ways to write the numbers 1, …, s into the boxes, increasing along every row and down every column of each diagram: choose which numbers go into the first diagram, then fill each diagram (by the hook length formula). For example dim(2 | 1) = 3, because the box of the second diagram can get 1, 2 or 3; dim(21 | −) = 2 and dim(1 | 1) = 2. At slack 2 the patterns 2 | −, 11 | −, 1 | 1, − | 2, − | 11 have dims 1, 1, 2, 1, 1, total 6. dim is the dimension of an irreducible representation of the hyperoctahedral group (signed permutations), and the total over all patterns of slack s is the number of signed permutations that are their own inverse. Transposing both diagrams does not change dim, so it can be used in the reduction. Following the weight of the reachable set letter by letter (example below) shows the pattern behind the test: a positive letter pushes the reachable set down to a smaller share of the weight, and zeros and negative letters bring it back up. At the cut 1 | 0 the beginning ending in 1 is the light side, and the beginning ending in 0 has already recovered most of the weight. Claim: up to slack 24, the dim-weights of a reachable set after a 1 and of a reachable set after a 0 always add up to more than the total.",
    "statement": "Let dim(λ | μ) = C(s, |λ|) f^λ f^μ for a pattern of slack s, where f^λ is the number of standard Young tableaux of shape λ. For every s with 1 ≤ s ≤ 24: dim(∅·x) + dim(∅·x′) > dim(𝒫_s) for all legal beginnings x, x′ of slack s with last letters 1 and 0 whose slacks all stay ≤ 20 (when s ≤ 18) or ≤ 24 (when 19 ≤ s ≤ 24).",
    "example": "Totals dim(𝒫_s) for s = 0, 1, …, 6: 1, 2, 6, 20, 76, 312, 1384.\nShare of the total dim-weight in ∅·x after each letter:\n1 1 0: 1.000, 0.667, 1.000\n2 2 1 0 0 −1 −2 −2: 0.667, 0.474, 0.712, 0.929, 0.994, 1, 1, 1\n3 2 1 0 −1 −2 −3: 0.400, 0.513, 0.646, 0.838, 0.936, 1, 1\nThe rise after a letter 0 is not luck (card 'A letter 0 never lowers the dim-weight of a set of hole patterns'). A letter −1 can lower the share, rarely and a little.",
-   "evidence": "Complete over the stated beginnings (agents/weights/REPORT.md §1: dump.cpp, the machine and pruning of agents/peak/cut_check.cpp; tables out/essential_20.txt, out/essential_24.txt; one implementation). Smallest value of a_s(1) + a_s(0): 1.293, at s = 21; 1.355, 1.293, 1.407, 1.395, 1.385 at s = 20 … 24. With the reduction this gives every valid word whose slacks all stay ≤ 20, less than the universal cut states give (slack ≤ 24). It is not expected to last: on the exact reachable sets after 1, …, 1 and 1, …, 1, 0 (card 'The exact set of hole patterns after 1, 1, …, 1…') the sum falls from 1.429 at s = 20 to 1.193 at s = 60, which points to a failure near slack 110 (agents/weights/REPORT2.md); the weight of the card 'Explicit weights: the two halves always overlap at a cut 1 | 0' shows no such trend. Uniform weights and f^λ f^μ fail at slack 10. Totals, dims and the example shares recomputed with python3 agents/notation/dimfrac.py (seconds). Recheck of the test: sh agents/weights/runs.sh (5 minutes).",
+   "evidence": "Warning for large slack: after the beginning 1 1 … 1 (s letters) every reachable pattern is central (a letter ±1 sends the parity number c to 1 − c), so the share after a 1 is at most the dim-share of C(s), which falls below ½ at s = 32 and reaches 0.470 at s = 44 (agents/repair/central_frac2.py). So for large s the inequality needs the side ending in 0 to carry more than half, and dim may fail there; weights concentrated on central patterns (core2 · dim) avoid this. Complete over the stated beginnings (agents/weights/REPORT.md §1: dump.cpp, the machine and pruning of agents/peak/cut_check.cpp; tables out/essential_20.txt, out/essential_24.txt; one implementation). Smallest value of a_s(1) + a_s(0): 1.293, at s = 21; 1.355, 1.293, 1.407, 1.395, 1.385 at s = 20 … 24. With the reduction this gives every valid word whose slacks all stay ≤ 20, less than the universal cut states give (slack ≤ 24). It is not expected to last: on the exact reachable sets after 1, …, 1 and 1, …, 1, 0 (card 'The exact set of hole patterns after 1, 1, …, 1…') the sum falls from 1.429 at s = 20 to 1.193 at s = 60, which points to a failure near slack 110 (agents/weights/REPORT2.md); the weight of the card 'Explicit weights: the two halves always overlap at a cut 1 | 0' shows no such trend. Uniform weights and f^λ f^μ fail at slack 10. Totals, dims and the example shares recomputed with python3 agents/notation/dimfrac.py (seconds). Recheck of the test: sh agents/weights/runs.sh (5 minutes).",
    "refs": "agents/weights/REPORT.md §1–§2, REPORT2.md; agents/notation/dimfrac.py",
    "route": "cuts",
    "added": "2026-12-02T20:10Z",
    "since": "2026-12-02T20:10Z"
+  },
+  {
+   "id": "fallrepair",
+   "area": "ideas",
+   "title": "Each falling letter cuts the weight deficit by a fixed factor",
+   "status": "disproved",
+   "intuition": "Builds on: 'Notation: moves, images and the two symmetries' and 'The dim-weight passes the one-inequality test up to slack 24'. Rising letters lose dim-weight and the falling run before a cut 1 0 wins it back, so a lemma 'every falling step repairs a fixed fraction' would bound the weight at the cut whatever the climb did. Claim: such a uniform factor exists.",
+   "statement": "There is c < 1 such that for every legal beginning x and letter e with x ending in e + 1, the dim-weight deficit 1 − ω(∅·xe)/ω(𝒫) is at most c times the deficit 1 − ω(∅·x)/ω(𝒫).",
+   "evidence": "False. Over all legal beginnings with slack ≤ 16 the worst ratio is above 1 for falls to the letters 4, 5, 6, 7 (2 1 5 then 4: deficit 0.728 → 0.740) and to −1 (1 1 1 1 1 1 1 0 then −1: 0.034 → 0.058); it is 0.98, 0.94, 0.80, 0.96 for falls to 3, 2, 1, 0. Repair is real near the bottom of a fall and absent near the top. In the example 4 4 3 2 1 0 the worst-ratio envelope promises a share of only about 0.40 after the 0, against a true 0.83.",
+   "refs": "2026-12-02, agents/repair/repair.js (node repair.js 16, 75 s), out16.txt",
+   "route": "cuts",
+   "added": "2026-12-02T21:30Z",
+   "since": "2026-12-02T21:30Z"
   },
   {
    "id": "zerodim",
@@ -6787,6 +6800,13 @@
    "kind": "related",
    "status": "unchecked",
    "why": "The plain weight dim passes the same test up to slack 24 but is expected to fail near slack 110; the card squares it and keeps only the smallest 2-cores."
+  },
+  {
+   "from": "fallrepair",
+   "to": "dimweight",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "A per-letter route to the weight inequality; fails as a uniform factor."
   },
   {
    "from": "zerodim",
