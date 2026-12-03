@@ -131,6 +131,14 @@ int main(int argc, char** argv){
         for (size_t j=0;j<lev[s].size();j++) if ((UP[j>>6]>>(j&63)&1) && !(UX[j>>6]>>(j&63)&1)){ if (extra<6) ex+=" "+name(s,j); extra++; }
         printf("slack %2d last %d: letters>=%d: %4zu minimal sets, |I| = %5ld;  all: %4zu sets, |I| = %5ld;  extra %ld:%s\n",
             s,l,LOW,P.at.count({s,l})?P.at[{s,l}].size():0,cnt(UP),X.at.count({s,l})?X.at[{s,l}].size():0,cnt(UX),extra,ex.c_str());
+        if (getenv("GREEDY") && l==1){          // few beginnings whose sets already cut I_1(s) down to UX
+            auto& v=X.at[{s,l}]; Bits C(words(s),~0ULL); if (lev[s].size()%64) C.back()&=(1ULL<<(lev[s].size()%64))-1;
+            printf("  cover %d:",s);
+            while (cnt(C)>cnt(UX)){ int bi=-1; long bc=1L<<60;
+                for (int i: v){ long c=0; for (size_t j=0;j<C.size();j++) c+=__builtin_popcountll(C[j]&X.sits[i].S[j]); if (c<bc){bc=c;bi=i;} }
+                for (size_t j=0;j<C.size();j++) C[j]&=X.sits[bi].S[j]; printf(" [%s]->%ld",str(X.sits[bi].w).c_str(),bc); }
+            printf("\n"); }
+        if (getenv("DUMP")){ printf("I%d %d:",l,s); for (size_t j=0;j<lev[s].size();j++) if (UX[j>>6]>>(j&63)&1) printf(" %s",name(s,j).c_str()); printf("\n"); }
         fflush(stdout);
     }
 }
