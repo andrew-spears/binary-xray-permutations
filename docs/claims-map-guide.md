@@ -73,6 +73,7 @@ Examples on the map:
 - `nodes[]` {id, area ("goal" for conj, notight, tightcut), title, status ∈ proved|empirical|open|disproved|idea, intuition, pics?, statement, proof?, evidence?, example?, refs?, vis? {file, title}, active?}. Added by the build: `route` (id of its proof route), `added` and `since` (when the card appeared and when it got its present status, UTC), `was?` (the status before).
 - `routes[]` {id, name, state ∈ active|stalled|open, summary, gap, key}, `highlights[]` {kind ∈ lead|result|dead, id, text}, `families[]` {id, group, name, status, card, parent, test, example, text, check?}: the dashboard's curated text, from `map/dashboard_data.py` (§7).
 - `edges[]` {from (id, or array = ∧-junction), to, kind ∈ implies|equiv|idea|related, status ∈ proved|unchecked, why}.
+- Inline figures: a marker `[[fig:labs/figs.html#NAME HEIGHT]]` between two sentences of `intuition`, `proof` or `evidence` shows that figure page (an iframe, full width) at that spot; HEIGHT (px) is a first guess, the page reports its real height. NAME must be on the `// FIGURES:` line of the page (the build checks this). Never put a marker after "Claim:". `[[lab]]` puts a button that opens the card's own lab tab; a blank line (`\n\n`) forces a paragraph break. The figures are checked by `node agents/notation/figs_check.mjs`.
 - Picture specs:
   - board {t:"board", rows, cols (missing = holes), D, pts [[r,c]], w [[r,c,"½"]], cand [[r,c]] (ringed: options), blocks [[r0,r1,c0,c1]], par: true, cap};
   - stones {t:"stones", lo, hi, D, hl, cap};

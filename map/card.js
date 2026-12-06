@@ -61,3 +61,19 @@ function labFrame(file, title, hash) {
   const doc = hash ? inl.replace("<head>", () => `<head><script>window.LAB_HASH=${JSON.stringify("#" + hash)}<\/script>`) : inl;
   return `<iframe title="${esc(title)}" srcdoc="${esc(doc)}"></iframe>`;
 }
+// ---------- inline figures in card texts ----------
+// A card text (intuition, proof, evidence) may hold markers [[fig:labs/figs.html#NAME HEIGHT]] (HEIGHT in px, optional) between
+// sentences. paras() in index.html (and explain() in graph.html) cut the text there and put an iframe at that spot. The figure page
+// posts {figHeight, id} to its parent, and the iframe takes that height; HEIGHT is only the first guess.
+// A blank line ("\n\n") in a text forces a paragraph break. stripFigs() removes the markers (claim box, search, glossary links never see them).
+// [[lab]] puts a button there that opens the card's own lab tab (only on cards with a lab).
+const FIG_RE = /\[\[(?:fig:([^\s\]]+)(?:\s+(\d+))?|(lab))\]\]/g;
+function figParts(t) { t = String(t ?? ""); const out = []; let last = 0;
+  for (const m of t.matchAll(FIG_RE)) { out.push({ text: t.slice(last, m.index) }, m[3] ? { lab: true } : { src: m[1], h: m[2] }); last = m.index + m[0].length; }
+  out.push({ text: t.slice(last) }); return out.filter(p => p.src || p.lab || p.text.trim()); }
+const stripFigs = t => String(t ?? "").replace(FIG_RE, " ").replace(/[ \t]{2,}/g, " ").trim();
+function figFrame(src, h) { const [file, name = ""] = src.split("#"), H = +h || 260, inl = window.LABS && window.LABS[file];
+  const at = inl ? `srcdoc="${esc(inl.replace("<head>", () => `<head><script>window.LAB_HASH=${JSON.stringify("#" + name)}<\/script>`))}"` : `src="${esc(src)}"`;
+  return `<iframe class="fig" title="Figure: ${esc(name || file)}" loading="lazy" scrolling="no" ${at} style="height:${H}px"></iframe>`; }
+addEventListener("message", e => { const h = e.data && +e.data.figHeight; if (!h || h < 20 || h > 4000) return;
+  for (const f of document.querySelectorAll("iframe.fig")) if (f.contentWindow === e.source) f.style.height = Math.ceil(h) + "px"; });

@@ -23,7 +23,8 @@ def inline(page, data_script):
     page = sub(page, '<script src="graph.js"></script>', "<script>" + data_script + "</script>")
     return sub(page, '<script src="card.js"></script>', "<script>" + card + "</script>")
 
-labs = {name: read(name) for name in sorted({n["vis"]["file"] for n in graph["nodes"] if n.get("vis")} | {"labs/views.html"})}
+labs = {name: read(name) for name in sorted({n["vis"]["file"] for n in graph["nodes"] if n.get("vis")} | {"labs/views.html"}
+        | {f for n in graph["nodes"] for k in ("intuition", "proof", "evidence") for f in re.findall(r"\[\[fig:([^\s\]#]+)", n.get(k, ""))})}
 # The graph page gets its data from the dashboard when it is shown: index.html fills in /*BOOT*/.
 pages = {"graph.html": inline(read("graph.html"), "/*BOOT*/")}
 data = "window.GRAPH = " + js(graph) + ";\nwindow.LABS = " + js(labs) + ";\nwindow.PAGES = " + js(pages) + ";\n"

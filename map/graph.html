@@ -77,6 +77,7 @@ main{flex:1;display:flex;position:relative;min-height:0}
 .pbody{flex:1;overflow-y:auto;padding:8px 16px 28px;min-height:0}
 .pbody.frame{padding:0;overflow:hidden}
 .pbody iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+.pbody iframe.fig{background:transparent;margin:10px 0 14px}
 .pbody.lab{display:flex;flex-direction:column}.pbody.lab iframe{flex:1;height:auto}
 .labbar{padding:8px 12px;border-bottom:1px solid var(--line)}.labbar button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
 .labable{position:relative;cursor:pointer;display:inline-block}.labable .labhint{position:absolute;right:2px;top:2px;font-size:11px;padding:1px 6px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--ink2)}
@@ -397,10 +398,11 @@ function routeHTML(id) {
 }
 function explain(n) {
   const outs = G.edges.filter(e => froms(e).includes(n.id)), ins = G.edges.filter(e => e.to === n.id);
-  return (n.intuition ? `<p class="lead">${esc(n.intuition)}</p>` : `<p class="lead">${esc(n.statement)}</p>`) +
+  const txt = (t, cls = "") => figParts(t).map(p => p.src ? figFrame(p.src, p.h) : p.lab ? "" : p.text.split(/\n\s*\n/).filter(x => x.trim()).map(x => `<p${cls}>${esc(x.trim())}</p>`).join("")).join("");
+  return (n.intuition ? txt(n.intuition, ' class="lead"') : `<p class="lead">${esc(n.statement)}</p>`) +
     (n.pics || []).map(picHTML).join("") +
-    (n.proof ? `<h3>Proof sketch</h3><p>${esc(n.proof)}</p>` : "") +
-    (n.evidence ? `<h3>Evidence</h3><p>${esc(n.evidence)}</p>` : "") +
+    (n.proof ? `<h3>Proof sketch</h3>${txt(n.proof)}` : "") +
+    (n.evidence ? `<h3>Evidence</h3>${txt(n.evidence)}` : "") +
     (outs.length ? `<h3>${n.status === "disproved" ? "Would have proved" : "Proves / would prove"}</h3>${outs.map(e => edgeItem(e, n.id, "out")).join("")}` : "") +
     (ins.length ? `<h3>Follows from / supported by</h3>${ins.map(e => edgeItem(e, n.id, "in")).join("")}` : "") +
     (n.intuition || n.example || n.refs ? `<details><summary>Formal statement and details</summary>` +
