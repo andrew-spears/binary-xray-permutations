@@ -1,6 +1,6 @@
 # Notes: placing stones as walks on hole patterns
 
-These notes are the single reference for the machine route: every definition used by the cards on that route is made here, with its number, and cards refer to it ("Notes, Definition 3.2") instead of redefining it. Status tags: **Theorem / Proposition / Lemma** = proved (the tag says by whom it was checked when that matters); **Computation** = proved by an exhaustive program over a stated finite range; **Observation** = true in tests over a stated range, not a claim about all cases; **Conjecture** = open.
+These notes are the single reference for the machine route: every definition used by the cards on that route is made here, with its number, and cards refer to it ("Notes 3.2", or "Notes §6" for a section) instead of redefining it. Status tags: **Theorem / Proposition / Lemma** = proved (the tag says by whom it was checked when that matters); **Computation** = proved by an exhaustive program over a stated finite range; **Observation** = true in tests over a stated range, not a claim about all cases; **Conjecture** = open.
 
 ---
 

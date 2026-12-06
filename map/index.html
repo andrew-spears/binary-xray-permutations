@@ -6,7 +6,7 @@
 <title>Binary x-ray conjecture: progress dashboard</title>
 <style>
 /* VOICE: a research notebook's front page: quiet, precise, readable on a phone.
-   LAYOUT: one column; tabs Overview / Families / Routes / Cards / Graph; a card opens as a sheet (full screen on phones).
+   LAYOUT: one column; tabs Overview / Families / Routes / Cards / Notes / Graph / Terms; a card opens as a sheet (full screen on phones).
    COLOUR: green proved, amber tested or computer-checked, grey open, red ruled out, blue active; same tokens as graph.html. */
 :root{color-scheme:light dark;
   --bg:#fbfbfa;--ink:#16191d;--ink2:#5b626b;
@@ -124,6 +124,21 @@ pre{background:var(--chip);border-radius:8px;padding:9px 10px;font:12.5px/1.35 u
 .crumbs button{border:0;background:none;padding:2px 0;color:var(--ink2);text-decoration:underline dotted;text-align:left}
 .labable{position:relative;cursor:pointer;display:inline-block}.labable .labhint{position:absolute;right:2px;top:2px;font-size:11px;padding:1px 6px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--ink2)}
 .btn{display:inline-block;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px 12px;margin:4px 6px 4px 0;text-decoration:none;font-size:15px}
+/* notes view (docs/notes.md, converted by build.py): numbered items carry the status colours */
+.notes{max-width:720px;margin:0 auto}.notes h2.ntitle{margin-top:4px}.notes h3.nsec{font-size:19px;color:var(--ink);margin:26px 0 8px;font-weight:650}
+.notes hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.notes p{margin:0 0 10px}.notes code{font:13.5px ui-monospace,Menlo,monospace;background:var(--chip);border-radius:4px;padding:0 3px}
+.nitem{--c:var(--line);border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 7%,var(--card));border-radius:8px;padding:9px 12px 1px;margin:12px 0;transition:box-shadow .3s}
+.nitem.s-open{border-left-style:dashed}.nitem .chip{float:right;margin:0 0 4px 8px}
+.nitem.hit,.nsec.hit{box-shadow:0 0 0 3px color-mix(in srgb,var(--run) 45%,transparent)}
+.nsec{border-radius:6px}
+.notes iframe.fig{width:100%;border:0;display:block;margin:6px 0 12px;background:transparent}
+.nindex .inl,.notes .inl{color:var(--run);text-decoration:none;border-bottom:1px dotted}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0 16px}
+.toc>b{display:block;font-size:14px;color:var(--ink2);margin-bottom:2px}.toc ol{list-style:none;margin:0;padding:0}.toc li{padding:5px 0;border-bottom:1px solid var(--line)}.toc li:last-child{border:0}
+.toc li>a{text-decoration:none;font-weight:600;font-size:15px}.toc .its{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.toc .its a{font-size:12.5px;padding:1px 7px;text-decoration:none}
+a.nref{color:var(--run);text-decoration:none;border-bottom:1px dotted color-mix(in srgb,var(--run) 60%,transparent)}
 table.cnt{border-collapse:collapse;font-size:14px;margin:6px 0}table.cnt td,table.cnt th{padding:3px 12px 3px 0;text-align:right;font-weight:400}table.cnt th{color:var(--ink2)}
 @media (max-width:640px){
   header{padding:8px 12px 0}main{padding:12px 12px 80px}
@@ -139,7 +154,7 @@ table.cnt{border-collapse:collapse;font-size:14px;margin:6px 0}table.cnt td,tabl
 <header><div class="hrow">
   <h1>Binary x-ray conjecture: progress</h1>
   <nav id="nav">
-    <a href="#/overview" data-v="overview">Overview</a><a href="#/families" data-v="families">Families</a><a href="#/routes" data-v="routes">Routes</a><a href="#/cards" data-v="cards">Cards</a><a href="#/graph" data-v="graph">Graph</a><a href="#/terms" data-v="terms">Terms</a>
+    <a href="#/overview" data-v="overview">Overview</a><a href="#/families" data-v="families">Families</a><a href="#/routes" data-v="routes">Routes</a><a href="#/cards" data-v="cards">Cards</a><a href="#/notes" data-v="notes">Notes</a><a href="#/graph" data-v="graph">Graph</a><a href="#/terms" data-v="terms">Terms</a>
   </nav>
 </div></header>
 <main id="main"></main>
@@ -250,10 +265,20 @@ const linkTerms = h => !LK || !TERMS.length ? h : h.replace(TRE, m => { const id
 const QRE = /(?<=^|[\s(])'([^']{8,200}?)'(?![A-Za-z])/g;
 const titleCard = q => { const p = q.replace(/…$/, "").trim(); if (p.length < 10) return null;
   const exact = G.nodes.filter(n => n.title === p), hits = exact.length ? exact : G.nodes.filter(n => n.title.startsWith(p)); return hits.length === 1 ? hits[0] : null; };
+// "Notes 3.2", "Notes §6", "Notes 3.2, 6.3" link to the numbered item or section of the notes (#/notes~3.2, #/notes~s6).
+const NRE = /\bNotes ((?:§\d+|\d+\.\d+)(?:(?:,\s*|\s+and\s+|–)(?:§\d+|\d+\.\d+))*)/g;
+const notesHref = x => "#/notes~" + (x[0] === "§" ? "s" + x.slice(1) : x);
+const notesTitle = x => { const it = G.notes && G.notes.items[x]; return it ? `${it.kind} ${x}${it.title ? ": " + it.title : ""}` : "Section " + x.slice(1); };
+const linkNotes = (h, f) => { let out = "", last = 0;
+  for (const m of h.matchAll(NRE)) { let first = true;
+    out += f(h.slice(last, m.index)) + m[1].replace(/§\d+|\d+\.\d+/g, x => { const a = `<a class="nref" href="${notesHref(x)}" title="${esc(notesTitle(x))}">${first ? "Notes " : ""}${x}</a>`; first = false; return a; });
+    last = m.index + m[0].length; }
+  return out + f(h.slice(last)); };
+const linkT = h => linkNotes(h, linkTerms);
 const link = h => { let out = "", last = 0;
   for (const m of h.matchAll(QRE)) { const c = titleCard(m[1]); if (!c) continue;
-    out += linkTerms(h.slice(last, m.index)) + `'<span class="tl" role="link" tabindex="0" data-card="${c.id}">${m[1]}</span>'`; last = m.index + m[0].length; }
-  return out + linkTerms(h.slice(last)); };
+    out += linkT(h.slice(last, m.index)) + `'<span class="tl" role="link" tabindex="0" data-card="${c.id}">${m[1]}</span>'`; last = m.index + m[0].length; }
+  return out + linkT(h.slice(last)); };
 const T = (id, text) => `<a class="term" data-term="${id}" href="#">${text}</a>`;   // a fixed link in a page's own text
 
 // ---------- shared pieces ----------
@@ -378,6 +403,14 @@ function fillCards() { const q = Q.toLowerCase().trim();
     body = feedHTML(dt) + (old.length ? `<p class="day">In the first import, ${day(T0)} (${old.length})</p>` + old.map(n => nodeRow(n, [routeById[n.route].name])).join("") : ""); }
   else body = ns.slice().sort(SORT === "status" ? (a, b) => ORDER[a.status] - ORDER[b.status] || a.title.localeCompare(b.title) : (a, b) => a.title.localeCompare(b.title)).map(n => nodeRow(n, [routeById[n.route].name, dated(n)])).join("");
   $("list").innerHTML = `<p class="sub">${ns.length} of ${G.nodes.length} cards</p>` + (body || `<p>No card matches.</p>`); }
+function notes() { const N = G.notes; if (!N) return "<p>The notes are missing from graph.js: run python3 map/build.py.</p>";
+  const toc = `<div class="toc" role="navigation" aria-label="Contents"><b>Contents</b><ol>` + N.toc.map(s => `<li><a href="#/notes~${s.id}">${esc(s.title)}</a>${s.items.length ? `<span class="its">${s.items.map(x => { const it = N.items[x];
+    return `<a class="chip s-${it.status === "def" ? "x" : it.status}" href="#/notes~${x}" title="${esc(notesTitle(x))}">${it.status === "def" ? "" : '<span class="dot"></span>'}${x}</a>`; }).join("")}</span>` : ""}</li>`).join("") + `</ol></div>`;
+  const legend = `<p class="sub">Numbered items: ${chip("proved", "Proved")} ${chip("computer", "Computer search")} ${chip("empirical", "Holds in tests")} ${chip("open", "Open")}; definitions have no colour. Cards cite them as "Notes 3.2". Link to an item: #/notes~3.2, to a section: #/notes~s6.</p>`;
+  const body = N.html.replace(/<h2 class="ntitle">(.*?)<\/h2>/, (m, t) => m + legend + toc).replace(FIG_RE, (m, src, h) => src ? figFrame(src, h) : "");
+  return `<article class="notes">${body}</article>`; }
+function notesScroll(a) { const el = document.getElementById(/^\d+\.\d+$/.test(a) ? "n-" + a : a); if (!el) return false;
+  el.scrollIntoView({ block: "start" }); el.classList.add("hit"); setTimeout(() => el.classList.remove("hit"), 1600); return true; }
 function graph(arg) { return `<iframe id="gframe" title="Logic graph"></iframe>`; }
 function graphBoot(arg) { const f = $("gframe"), page = window.PAGES && window.PAGES["graph.html"], J = x => JSON.stringify(x).replace(/</g, "\\u003c");
   if (page) f.srcdoc = page.replace("/*BOOT*/", () => `window.GRAPH=${J(G)};window.LABS=${J(window.LABS || {})};window.BOOT_HASH=${J(byId[arg] ? "n-" + arg : "")};`);
@@ -422,19 +455,20 @@ function openFam(f) { const ex = f.example ? parseWord(f.example) : null, t = f.
    ${kids.length ? `<h3>Special cases</h3>${kids.map(k => `<button class="link" data-fam="${k.id}"><span><span class="dot s-${k.status}" style="margin-right:6px"></span>${esc(k.name)}<small>${FST[k.status]}</small></span></button>`).join("")}` : ""}
    ${rows ? `<h3>How many arrangements are of this kind</h3><table class="cnt">${rows}</table><p><button class="btn" data-atlas="${f.id}">Show them in the atlas</button></p>` : ""}</div>`; }
 
+const termDef = t => t.notes ? `<a class="nref" href="${notesHref(t.notes)}">Notes ${t.notes}</a> (${esc(notesTitle(t.notes))})` : "";
 function openTerm(t) { const c = t.card && byId[t.card];
   linkCtx(null, [t.id]); const def = link(esc(t.text)); LK = null;
   S.innerHTML = `<div class="phead"><button class="pbtn" data-close aria-label="Close">×</button><div class="chips"><a class="chip" href="#/terms">Term</a></div><h2>${esc(t.name)}</h2></div><div class="pbody">
-   <p class="lead">${def}</p>${c ? `<h3>Introduced in</h3>${nodeRow(c, [routeById[c.route].name])}` : ""}
+   <p class="lead">${def}</p>${t.notes ? `<h3>Defined in</h3><p>${termDef(t)}</p>` : ""}${c ? `<h3>Introduced in</h3>${nodeRow(c, [routeById[c.route].name])}` : ""}
    <p class="sub" style="margin-top:14px">Use your browser's back button to return to where you were. <a href="#/terms">All terms</a></p></div>`; }
 function terms() { const l = TERMS.slice().sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
   const out = `<h2 style="margin-top:6px">Terms</h2><p class="sub">Words with a special meaning in this project. In card texts, the first use of each one on a page links here.</p><dl class="gl">` +
     l.map(t => { linkCtx(null, [t.id]); const d = link(esc(t.text)), c = t.card && byId[t.card];
-      return `<dt id="term-${t.id}">${esc(t.name)}</dt><dd>${d}${c ? `<span class="sub">Introduced in <button class="inl" data-card="${c.id}">${esc(c.title)}</button></span>` : ""}</dd>`; }).join("") + "</dl>";
+      return `<dt id="term-${t.id}">${esc(t.name)}</dt><dd>${d}${t.notes ? `<span class="sub">Defined in ${termDef(t)}</span>` : ""}${c ? `<span class="sub">Introduced in <button class="inl" data-card="${c.id}">${esc(c.title)}</button></span>` : ""}</dd>`; }).join("") + "</dl>";
   LK = null; return out; }
 
 // ---------- routing: #/view[/arg][~sheet]; sheet is a card id or f.<family id> ----------
-const VIEWS = { overview, families, routes, cards, graph, terms }, SCROLL = {};
+const VIEWS = { overview, families, routes, cards, notes, graph, terms }, SCROLL = {};
 let cur = null, fwd = false, curSheet = "";
 function parse() { let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) {}
   if (h.startsWith("n-") && byId[h.slice(2)]) return { v: "graph", arg: h.slice(2), sheet: "" };   // links saved when this file was the graph page
@@ -444,6 +478,8 @@ function route() { const { v, arg, sheet } = parse(), key = v + "/" + arg, back 
     document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
     if (v === "cards") fillCards(); if (v === "families") atlas(); if (v === "graph") graphBoot(arg);
     scrollTo(0, back ? SCROLL[key] || 0 : 0); }
+  const anchor = v === "notes" && /^(\d+\.\d+|s\w+)$/.test(sheet) && !byId[sheet] ? sheet : "";
+  if (anchor) { setTimeout(() => notesScroll(anchor), 0); S.hidden = true; S.innerHTML = ""; curSheet = ""; document.body.classList.remove("sheet"); labNext = false; return; }
   const ok = sheet.startsWith("f.") ? famById[sheet.slice(2)] : sheet.startsWith("t.") ? termById[sheet.slice(2)] : byId[sheet];
   if (ok && sheet !== curSheet) { S.hidden = false; sheet.startsWith("f.") ? openFam(ok) : sheet.startsWith("t.") ? openTerm(ok) : openCard(sheet, labNext); LK = null; S.querySelector(".pbody").focus?.(); }
   if (!ok) { S.hidden = true; S.innerHTML = ""; }

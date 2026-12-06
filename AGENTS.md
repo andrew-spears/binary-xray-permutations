@@ -1,10 +1,11 @@
 # Instructions for agents (Devin, Claude, others)
 
 1. Read, in this order:
+   - `docs/notes.md` first if your work touches the machine route (hole patterns, words, reachable sets, families, cuts, weights, BRIDGE): it defines every concept of that route, with numbers that cards cite as "Notes 3.2"
    - `README.md`
    - `docs/claims-map-guide.md` (the principles; mandatory)
    - `docs/state.md`
-   - `docs/notation.md` (the standard notation for hole patterns, words and the machine; use it in new cards and reports)
+   - `docs/notation.md` only to read old reports: it maps older names (F(x), A(y), conj, interface state, …) to the notes
    - `map/graph.json`
 2. To choose what to work on: the "Current frontier" paragraph at the top of `docs/state.md` §4 and the latest round (Round 3, tasks T10–T13) in `docs/delegation-queue.md`. You may pick a different direction if you argue in one paragraph why it is more promising.
 3. Before starting a line of work, find its node in `map/graph.json`. Check its status, its evidence, and its red children: specific attempts that already failed, with counterexamples. Don't redo a red child without a new idea.

@@ -66,6 +66,7 @@ Examples on the map:
 8. **Idea and open cards get the most care**, since they are what Andrew reads most: an elegant explanation, a worked example, what the claim would prove, and what has been tried.
 9. **Information hygiene:** a card describes only its own claim. It doesn't summarise the cards that imply it. Why a card implies its parent belongs in the edge's `why`.
 10. **Red cards stay short:** statement, one sentence, smallest counterexample.
+11. **Concepts are defined in `docs/notes.md`, not in cards.** Cards cite them as "Notes 3.2" or "Notes §6" (the dashboard links these to the notes page) and add only what is specific to the card: a short intuition, the claim, the evidence or proof, examples. A card that *is* a numbered item of the notes says so in its first sentence ("This is Notes 2.6."). A new concept used by more than one card gets a numbered item in the notes first. Use only the notes' terms (pattern, not state; letter, not shift; ∅·x, not F(x); meets or covers, not "carries"). The build checks that every cited number exists.
 
 ## 5. Data format
 
