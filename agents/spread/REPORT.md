@@ -7,6 +7,9 @@ w(y·∅) = w(F(ȳ)) for a transpose-invariant w, with ȳ ending in 0. So a(0) +
 μ_x(g) = (walks reaching g)/(all walks). If max_x TV(μ_x, π) + max_x' TV(μ_x', π) < 1 for a transpose-invariant π
 (x ending in 1, x' ending in 0, letters ≥ 0) the cut meets.
 
+Maxima are over words of at most s + 2 letters (the cap in `gen`). Longer zero tails can raise them (eleven zeros after
+`3 2 1` give 0.403 at s = 6), which only strengthens the NOTHING.
+
 | s | π = dim: 1-side | 0-side | sum | π = sym(μ_{1^s}): sum |
 |---|---|---|---|---|
 | 6 | 0.481 | 0.402 | 0.883 | 1.017 |
@@ -20,15 +23,15 @@ inequality (M) with the same π. It adds nothing. Recheck: `cd agents/spread && 
 Nodes (F(x), last(x)) for all legal words with prefix slacks in [0, S]. Variables: a transpose-invariant w_s per slack.
 Constraints: w(F(xe)) ≥ w(F(x)) for every step with e < last(x) (falls), or with FLAT=1 also e = last(x). Maximise min_s a_s(0)+a_s(1) − 1.
 
-| S | falls monotone | falls + flats monotone | rises: loss ≤ β (β ≤ 0.5) |
+| S | falls monotone | falls + flats monotone | strict rises (e > last) lose ≤ β |
 |---|---|---|---|
 | 5–7 | 1.0, 0.75, 0.75 | – | – |
-| 8 | 0.75 | 0.548 | infeasible |
+| 8 | 0.75 | 0.548 | β = 0.5 infeasible; β = 0.75: 0.170; β = 0.9: 0.714 |
 | 10 | 0.75 | 0.548 | – |
 
 So weight systems where falling and flat letters never lose weight exist through S = 10, with a margin that does not shrink
 (0.548). Ordinary dim and core2·dim² are not of this kind (`agents/weights`: a letter 1 can lose a quarter).
-Why this is not a step lemma: rises are unconstrained, and any uniform rise bound β ≤ 0.5 is infeasible. A word ending in 1 is
+Why this is not a step lemma: rises are unconstrained, and any uniform bound β ≤ 0.5 on strict rises is infeasible. A word ending in 1 is
 a peak followed by falls and flats, and nothing bounds the peak's weight. Monotone falls alone give no induction.
 Recheck: `cd agents/spread && python3 lp.py 8 && FLAT=1 python3 lp.py 10 && python3 lp.py 8 0.5` (~2 min).
 

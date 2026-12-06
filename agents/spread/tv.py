@@ -1,6 +1,7 @@
 """Are the walk-count distributions mu_x(g) = N_x(g)/sum N_x on F(x) spread out like one fixed measure?
 For beginnings x (letters >= 0, ending in 1, slack s): TV(mu_x, pi) for pi = dim-normalised and pi = mu_{1^s}.
 If max_x TV(mu_x, pi) + max_y TV(nu_y, pi) < 1 (y = mirrored side, last letter 0) the cut 1|0 always meets.
+Words are capped at s + 2 letters, so the maxima are lower bounds.
 Usage: python3 tv.py s"""
 import sys, os, math, collections, functools
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'universal'))
