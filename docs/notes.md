@@ -44,7 +44,7 @@ So the conjecture says: **every valid word is solvable**. Example: P₄, D = {�
 
 **Definition 2.4 (arrow).** For patterns g, h and an integer e, write **g →ᵉ h** if: for some k at least the number of rows of both diagrams of g, the k-sets R, C with pattern g (they are unique: x_i = λ_i + k + 1 − i), a row r ∉ R and a column c ∉ C with r + c = 2(k + 1) + e, the pattern of (R ∪ {r}, C ∪ {c}) is h. This does not depend on k.
 
-*Bead form (equivalent).* Write each diagram as a line of beads: a bead at position x − (k + 1) for each used row x, all positions ≤ −(k+1) filled. An arrow with letter e puts one bead into an empty place p of the rows line and one into the empty place e − p of the columns line, then shifts both lines one place down. [[fig:labs/figs.html#arrow 260]]
+*Bead form (equivalent).* Write each diagram as a line of beads: a bead at position x − (k + 1) for each used row x, all positions ≤ −(k+1) filled. An arrow with letter e puts one bead into an empty place p of the rows line and one into the empty place e − p of the columns line, then shifts both lines one place down (to the left in the figures). [[fig:labs/figs.html#arrow 260]]
 
 **Definition 2.5 (walk).** For a word w = e₁ … e_m, **g →ʷ h** means there are patterns g = g₀ →^{e₁} g₁ → … →^{e_m} g_m = h.
 
@@ -96,9 +96,9 @@ So the conjecture says: **every valid word is solvable**. Example: P₄, D = {�
 
 **Theorem 5.4 (no high letters; cards l1, upone).** There is an explicit family G(s) = C(s) ∖ T(s), with T(s) a thin explicit set, and a variant G⁻(s) ⊇ G(s) used after a negative letter, such that **G(σ(x)) ⊆ ∅·x for every beginning x with all letters ≤ 1**. (Proof by the step condition, a pigeonhole count of predecessors and the class rule; written by one AI session and checked line by line by another; not yet read by a person.)
 
-**Corollary 5.5 (low letters before high letters; card nocross).** If every low letter of a valid word comes before every high letter, the word is solvable. *Proof.* Cut between them, w = xy. By 5.4, G(s) ⊆ ∅·x; by 5.4 for ȳ and 4.4, G(s)ᵀ ⊆ y·∅. The pattern (s | −) lies in G(s) ∩ G(s)ᵀ. Apply 3.4. ∎
+**Corollary 5.5 (low letters before high letters; card nocross).** If every low letter of a valid word comes before every high letter, the word is solvable. *Proof.* Cut between them, w = xy. By 5.4, G(s) ⊆ ∅·x; by 5.4 for ȳ and 4.4, G(s)ᵀ ⊆ y·∅. The pattern (s | −) lies in G(s) ∩ G(s)ᵀ: both (s | −) and its transpose (1ˢ | −) are central and outside T(s) (l2sets Theorem 0′; also checked for s < 40). Apply 3.4. ∎
 
-**Computation 5.6 (bounded slack; cards slack16, slackB).** Every valid word whose slacks are all ≤ 24 is solvable, for every n. (Finitely many *situations* (∅·x, σ(x), last letter of x) occur when slacks are ≤ B; the program checks none has an empty reachable set, and via 6.5 below with B = 24.)
+**Computation 5.6 (bounded slack; cards slack16, slackB).** Every valid word whose slacks are all ≤ 24 is solvable, for every n (≤ 16 by two independent programs; 17–24 by a single implementation, not cross-checked). (Finitely many *situations* (∅·x, σ(x), last letter of x) occur when slacks are ≤ B; the program checks none has an empty reachable set, and via 6.5 below with B = 24.)
 
 ---
 
@@ -118,17 +118,19 @@ So the conjecture says: **every valid word is solvable**. Example: P₄, D = {�
 
 **Conjecture 6.6.** U(s) ≠ ∅ for every s ≥ 1. (Implies the conjecture by 6.4.)
 
-**Observation 6.7 (what U(s) looks like; s ≤ 12, B = 16, identical with B = 12).** |I₁(s)| = 2, 4, 4, 8, 6, 2, 8, 18, 12, 18, 22, 32 and |U(s)| = 2, 4, 4, 6, 6, 2, 6, 12, 8, 14, 12, 22 for s = 1 … 12 (|I₀(s)| = 518 at s = 12: the side ending in 1 binds). U(s) is closed under swap, not under transpose (U(6) = {(21 | 3), (3 | 21)}). All elements are central with a(λ), a(μ) ∈ {−1, 0, 1}, and "fat": no long rows or columns (largest part ≤ 5 up to s = 12). Elements with one empty diagram: (1 | −), (2 | −), (11 | −), (31 | −), (211 | −), (322 | −), (333 | −), (4332 | −) at s = 1, 2, 2, 4, 4, 7, 9, 12 (and swaps); none at s = 3, 5, 6, 8, 10, 11. At s = 6 the beginning 3 2 1 alone removes 30 of the 48 central candidates; 2 1 2 1, 1 2 2 1, 2 2 1 1, 2 1 1 1 1 remove the rest. (Code: agents/repair/ucut.js, killers.js.)
+**Observation 6.7 (what U(s) looks like; computed as the bounded versions I₁^B, U_B with B = 16, identical with B = 12).** |I₁^B(s)| = 2, 4, 4, 8, 6, 2, 8, 18, 12, 18, 22, 32 and |U_B(s)| = 2, 4, 4, 6, 6, 2, 6, 12, 8, 14, 12, 22 for s = 1 … 12 (|I₀(s)| = 518 at s = 12: the side ending in 1 binds). U(s) is closed under swap, not under transpose (U(6) = {(21 | 3), (3 | 21)}). All elements are central with a(λ), a(μ) ∈ {−1, 0, 1}, and "fat": no long rows or columns (largest part ≤ 5 up to s = 12). Elements with one empty diagram: (1 | −), (2 | −), (11 | −), (31 | −), (211 | −), (322 | −), (333 | −), (4332 | −) at s = 1, 2, 2, 4, 4, 7, 9, 12 (and swaps); none at s = 3, 5, 6, 8, 10, 11. At s = 6 the beginning 3 2 1 alone removes 30 of the 48 central candidates; 2 1 2 1, 1 2 2 1, 2 2 1 1, 2 1 1 1 1 remove the rest. (Code: agents/repair/ucut.js, killers.js.)
 
 **Observation 6.8 (nonnegative beginnings decide the intersections; agents/fat).** I_l^B(s) is unchanged if W_B(s, l) is restricted to beginnings with all letters ≥ 0, for all s ≤ B = 26. The stronger per-word form (every ∅·x contains some ∅·x′ with x′ ≥ 0, same s and l) fails at s = 26. Restricting further to letters ≥ 1 leaves I₁(s) unchanged for s ≤ 22 except s = 5, 15, 20, 22.
 
 **Observation 6.9 (no formula yet; agents/fat, agents/stair).** No rule from neighbouring slacks, dimension or a box describes U(s). For a staircase x = k (k−1) … 1, ∅·x is the region allowed by the proved necessary condition of card landauholes ("Theorem D") minus 6–14 %; the words that cut I₁(s) down are staircases placed after a long flat start, e.g. 1 0 0 0 0 0 1 3 2 1 at s = 8.
 
+**Observation 6.10 (the 1 side is G followed by hills; agents/stair/REPORT.md §3).** Split each nonnegative x ∈ W_B(s, 1) as x = f t with f the longest prefix with letters ≤ 1, and let J(s) = ⋂_x G(σ(f))·t; by Theorem 5.4, J(s) ⊆ I₁^B(s). For s = 8, 9, 10, 11 (B = 22), J(s) misses at most 2 patterns of I₁^B(s) (with their swaps). A *hill* of t is a maximal run of letters ≥ 2; restricting to tails with at most one hill never gives J(s), and the number of hills needed grows (three at s = 9, 10). So describing U(s) means describing what of G(s′) survives a tail of about s/3 hills; no formula built from single staircases can be exact.
+
 ---
 
 ## 7. Weights at the cut
 
-**Definition 7.1.** A *weight* is a function ω on patterns with ω(gᵀ) = ω(g). For S ⊆ 𝒫_s write ω(S) = Σ_{g∈S} ω(g), and a_s(l) = inf_{x ∈ W(s,l)} ω(∅·x) / ω(𝒫_s).
+**Definition 7.1.** A *weight* is a function ω ≥ 0 on patterns with ω(gᵀ) = ω(g) and ω(𝒫_s) > 0 for every s. For S ⊆ 𝒫_s write ω(S) = Σ_{g∈S} ω(g), and a_s(l) = inf_{x ∈ W(s,l)} ω(∅·x) / ω(𝒫_s).
 
 **Proposition 7.2 (majority; card majred).** If a_s(1) + a_s(0) > 1 for every s ≥ 1, every valid word is solvable. *Proof.* At the cut of Lemma 1.5, ω(∅·x) + ω(y·∅) = ω(∅·x) + ω(∅·ȳ) > ω(𝒫_s), so the two sets meet; apply 3.4. ∎ (Putting all the weight on one universal state gives a_s(1) + a_s(0) = 2, so 6.4 is the extreme case.)
 
