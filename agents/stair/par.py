@@ -13,7 +13,7 @@ def parity_ok(u, b):
 if __name__ == '__main__':
   for w in sys.argv[1:]:
     w = list(map(int, w.split())); s = sum(w); n = len(w); b = [2 * (i + 1) + e for i, e in enumerate(w)]; S = reach(w)
-    box = {(l, m) for t in range(s + 1) for l in parts(t, n) if len(l) <= n for m in parts(s - t, n) if len(m) <= n}
+    box = {(l, m) for t in range(s + 1) for l in parts(t, s) if len(l) <= n for m in parts(s - t, s) if len(m) <= n}
     A = {u for u in box if not viol(u, w)}; P = {u for u in A if parity_ok(u, b)}
     print(w, f"reached {len(S)}, D {len(A)}, D+parity {len(P)}, parity-fail but reached {len(S - P)}, remaining {len(P - S)}:",
           ' '.join(sorted(show(a) + '|' + show(c) for a, c in P - S))[:400])

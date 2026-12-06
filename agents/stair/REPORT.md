@@ -45,3 +45,23 @@ line rather than giving a new description.
     python3 thmd.py "3 2 1" "4 3 2 1" "5 4 3 2 1"     # §1
     python3 env.py ../fat/dump22.txt 22 12            # §2 envelope, ~1 min (dump from ../fat, bound 22)
     python3 dpar.py 8 ../fat/dump22.txt               # §2, 6 s;  dpar.py 10: ~2 min
+
+## 3. Follow-up (2026-12-06): G after the flat start, then hills — NOTHING
+`flatcut.py`. Split every nonnegative beginning ending in 1 as x = f t, f = longest prefix with letters ≤ 1. Replace
+∅·f by G(σf) (inside it, l2sets Theorem 0) and set J(s) = ∩_x G(σf)·t ⊆ I_1(s). A *hill* of t is a maximal run of
+letters ≥ 2; J_k uses only beginnings with at most k hills.
+
+| s | \|I_1\| | \|J\| | J_1 | J_2 | J_3 |
+|---|---|---|---|---|---|
+| 8 | 18 | 16 | 22 | 16 | 16 |
+| 9 | 12 | 10 | 32 | 14 | 10 |
+| 10 | 18 | 18 | 30 | 20 | 18 |
+| 11 | 22 | 20 | 38 | – | – |
+
+- Replacing ∅·f by G loses only 2 states (3|41, 22|311, 111|41111 and swaps at s = 8, 9, 11). So the 1-side is
+  essentially "G(s′), then the steep tail".
+- One hill is never enough, and the number of hills needed grows (3 at s = 9, 10). This is the same growing memory
+  as `../universal/REPORT.md`, now with each hill (slack ≥ 3) cutting further. A description of U(s) therefore has to
+  handle G(s′)·t for tails with about s/3 hills; a staircase-by-staircase formula cannot be exact.
+
+Recheck: `for s in 8 9 10; do python3 flatcut.py $s ../fat/dump22.txt; done` (about 1 minute; s = 11 about 4 minutes).
