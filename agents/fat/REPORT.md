@@ -46,8 +46,8 @@ All from `dump22.txt` (bound 22). Much of this repeats `../universal/REPORT.md` 
   (e.g. 4 of 78 at s = 15 → 16); the same for e = −1, 0, 2, 3 (`python3 chain.py dump22.txt`).
 - **Not the most balanced states.** The best-ranked universal state by dim(λ|μ) is rank 0 only for s ≤ 4 and
   rank 4–84 for 5 ≤ s ≤ 20 (`python3 canon.py dump22.txt`, 4 min).
-- **The trivial conditions explain about 3 %.** B(s) = both diagrams in an (a+1)×(a+1) box (a+1 = fewest letters of a
+- **The trivial conditions explain about 4 %.** B(s) = both diagrams in an a×a box (a = fewest letters of a
   beginning ending in 1), charges in {−1, 0, 1} with sum ≡ s mod 2, λ ≠ μ. U(s) ⊆ B(s) for every s ≤ 22, but
-  |U|/|B| = 0.02–0.04 from s = 9 on (I_1 alone: 0.03–0.06) (`python3 box.py dump22.txt`).
+  |U|/|B| = 0.03–0.05 from s = 11 on (I_1 alone: 0.05–0.075) (`python3 box.py dump22.txt`).
 - **Greedy covers are long.** `GREEDY=1 ./cutpos 18 1`: the first two words are always the shortest beginning
   (a staircase with a small first letter) and 1^s; after that the cover keeps needing new steep words (20+ at s = 12).
