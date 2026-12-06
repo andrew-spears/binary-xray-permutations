@@ -1,6 +1,6 @@
 """∅·x depends only on B = {b_i = 2i + e_i} (increasing for legal x).  Test the Landau-type condition
   (L) for every j: (j smallest rows) + (j smallest columns) <= b_1 + ... + b_j, equality at j = k
-against the exact set, on in-box states.  Usage: python3 land.py "4 3 2 1" ..."""
+against the exact set, on all states (any width; L itself forces at most k rows).  Usage: python3 land.py "4 3 2 1" ..."""
 import sys
 from direct import reach, show
 def rowset(l, k): l = list(l) + [0] * (k - len(l)); return sorted(l[i] + k - i for i in range(k))
