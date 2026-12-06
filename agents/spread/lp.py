@@ -34,7 +34,7 @@ def wrow(F, sign):
 for i, j, e, l in edges:
     if sl(nodes[j]) == 0: continue
     if e < l + int(os.environ.get("FLAT", "0")): r = wrow(nodes[i][0], 1); r.update(wrow(nodes[j][0], -1)); rows.append(r); rhs.append(0)       # w(F) - w(F') <= 0
-    elif beta is not None: r = wrow(nodes[i][0], 1); r.update(wrow(nodes[j][0], -1)); rows.append(r); rhs.append(beta)
+    elif beta is not None and e > l: r = wrow(nodes[i][0], 1); r.update(wrow(nodes[j][0], -1)); rows.append(r); rhs.append(beta)
 for F, l in nodes:
     s = sl((F, l))
     if s and l in (0, 1): r = wrow(F, -1); r[(A0 if l == 0 else A1) + s] += 1; rows.append(r); rhs.append(0)   # a - w(F) <= 0
