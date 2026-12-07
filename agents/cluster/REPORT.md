@@ -84,6 +84,6 @@ cd agents/cluster
 python3 run.py hard          # 12 hard words, L = 2 each (< 1 s)
 python3 fam.py 6             # family w_k, k <= 6 (about 1 min)
 python3 cob.py 14            # isolated crossings, every word at n = 14: 0 failures (about 4 min)
-python3 val.py 10            # DP vs brute force (about 1 min)
+python3 val.py 10            # DP vs brute force, 0 mismatches (< 1 s)
 ```
 Longer runs: `python3 cob.py 16`, `python3 ex.py 18` (about 15 min), `python3 widths.py 16`, `python3 fam.py 10 7`.
