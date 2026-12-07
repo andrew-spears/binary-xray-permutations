@@ -15,7 +15,7 @@ for S, t, p in splits(e, m):
     for v, x in enumerate(t):
         if x == "R": r.append(beta[v] + len(r) + 1)
         else: c.append(beta[v] + len(c) + 1)
-    cells = tuple((r[j], c[p[j]]) for j in range(m))
+    cells = tuple((r[i], c[j]) for i, j in p)
     seen.setdefault((S, cells), (t, p, beta))
 d = [e[k] + 2 * (k + 1) for k in range(len(e))]
 print("d", d)

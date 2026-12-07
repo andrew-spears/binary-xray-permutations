@@ -12,7 +12,7 @@ def cells_of(e, S, t, p):
     for v, x in enumerate(t):
         if x == "R": r.append(beta[v] + len(r) + 1)
         else: c.append(beta[v] + len(c) + 1)
-    return [(r[j], c[p[j]]) for j in range(m)]
+    return [(r[i], c[j]) for i, j in p]
 def completions(e, S, cells):
     n = len(e); R = {x for x, _ in cells}; C = {y for _, y in cells}
     rows = [x for x in range(1, n + 1) if x not in R]; cols = [y for y in range(1, n + 1) if y not in C]

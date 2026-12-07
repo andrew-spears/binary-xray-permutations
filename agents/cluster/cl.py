@@ -1,6 +1,7 @@
 """General pinned split in shuffle form.  Pins S (|S| = m), U = sorted{e_k + 2#(S before k)}, beta_v = #{U < v}.
 Any shuffle tau of m R-steps and m C-steps gives pinned rows r_j = beta_v + j (v = position of the j-th R) and columns likewise;
-the pins need a bijection to (row, column) pairs with r + c = d_k = e_k + 2k.  Canonical (sigma form): tau = RCRC.., pi = id."""
+the pins need bijections to the rows and to the columns with r + c = d_k = e_k + 2k; p[j] = (row index, column index) of pin j.
+Canonical (sigma form): tau = RCRC.., p[j] = (j, j)."""
 import itertools, sys
 sys.path.insert(0, "../pin")
 from pin import words
@@ -26,10 +27,11 @@ def splits(e, m, first=False):
             for v, x in enumerate(t):
                 if x == "R": r.append(beta[v] + len(r) + 1)
                 else: c.append(beta[v] + len(c) + 1)
-            for p in itertools.permutations(range(m)):
-                if all(r[j] + c[p[j]] == d[j] for j in range(m)):
-                    out.append((tuple(k + 1 for k in S), t, p))
-                    if first: return out
+            for q in itertools.permutations(range(m)):
+                for p in itertools.permutations(range(m)):
+                    if all(r[q[j]] + c[p[j]] == d[j] for j in range(m)):
+                        out.append((tuple(k + 1 for k in S), t, tuple(zip(q, p))))
+                        if first: return out
     return out
 def least(e, M=5):
     for m in range(1, M + 1):
