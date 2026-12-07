@@ -1,0 +1,1 @@
+n=10: 1485 D; first-run parent works 1484; some parent works 1485; first-run failures [((-8, -6, -3, -2, -1, 0, 3, 4, 5, 8), [False, True])]
