@@ -108,3 +108,7 @@ For BRIDGE: describe G(s₁)·m for steep m (start with m = k k … k (k−1) �
 
 ### T13. Free choice — open
 If you find a direction more promising than T10–T12 (including ones outside the machine route, see state.md §4.18 'at most twice', §4.19 chain reflection), say why in one paragraph and pursue it. Check the red cards (status disproved) of the route first; don't repeat one without a new idea.
+
+## Round 4 (2026-12-08)
+### T14. Hill handoff for three hills — HIGH
+Notes §9, card threehill. For valid three-hill words with letters in [−2, 2], no tight cut, n ≤ 16: place pins hill by hill (pinned stones + one chain, Notes 9.3–9.4) and measure what the earlier pins must pass to later ones (how many target values, how far apart). Bounded ⇒ attempt the induction over hills (whole [−2, 2] class). Growing ⇒ write up the dead end with the measurement as the reason. Use "hill" as in Notes 9.1 (rise-then-fall block); a run of letters ≥ 2 is a "steep run" (Notes 6.10).
