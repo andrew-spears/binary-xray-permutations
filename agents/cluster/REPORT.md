@@ -56,8 +56,9 @@ w_k = `2 1 0 −1 (2 2 1 0 −1 −2 −2)^k 1 0 −1 −2` (k + 2 hills, n = 7k
 | width | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | L | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 
-Allowing width 2 does not lower L for k ≤ 10. All 2^k · 8 words built from the first, middle and last hills of the 12
-hard words (blocks.py, k ≤ 4) have L ≤ 3. Local search (climbL.py) from w_3 and from random L = 2 words at n = 24, 40
+Allowing width 2 does not lower L for k ≤ 10. Words built from a first, k middle and a last hill of the 12 hard words
+(blocks.py; 6 first, 7 middle, 3 last hills): all 126 words for k = 1 and all 882 for k = 2 have L ≤ 2. Restricted to the
+2 middle hills `2 2 1 0 −1 −2 −2` and `2 2 1 0 0 −1 −2 −2` (with 2 first and 2 last hills), all words for k ≤ 4 have L ≤ 3. Local search (climbL.py) from w_3 and from random L = 2 words at n = 24, 40
 found nothing with L ≥ 4.
 
 ## Verdict
@@ -72,8 +73,9 @@ chain) of width ≤ 1 and chain length ≤ 3.
 Proved would give all of [−2, 2] by the parity theorem. A proof needs an explicit mass rule for chains of 2 and 3
 crossings (cob.py does length 1) and the cobweb argument of `../pin/REPORT.md` §3 with that rule.
 
-**Caveats.** dp.py is checked against brute-force pinned splits (cl.py) only for n ≤ 11 (val.py); odd completion
-counts were checked independently for the 7 width-1 words at n = 14 and the 12 at n = 16 (odd.py). For longer words,
+**Caveats.** dp.py is checked against brute-force pinned splits (cl.py) only for n ≤ 11 (val.py); cl.py lets the pins
+take the rows and the columns in any order. Odd completion counts were checked independently for the 7 width-1 words at
+n = 14 and the 12 at n = 16 (odd.py). For longer words,
 "has a split" is the DP's word. L = 3 at k = 3 may also hide a larger L for other families; only the families above
 were searched.
 

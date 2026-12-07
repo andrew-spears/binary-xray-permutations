@@ -4,10 +4,11 @@ import sys, itertools, collections
 from cob import solver as cob
 from run import least
 def hills(e):
-    out = [[e[0]]]
-    for a, b in zip(e, e[1:]):
-        if b > 0 and a < 0: out.append([])
-        out[-1].append(b)
+    out = [[]]; neg = False                        # same hill rule as iso.hills: positive letter after a negative one
+    for x in e:
+        if x > 0 and neg: out.append([]); neg = False
+        if x < 0: neg = True
+        out[-1].append(x)
     return [tuple(h) for h in out]
 H = [h for h in (hills(tuple(map(int, l.split()))) for l in open("hard16.txt") if l.strip() and l.split()[0].lstrip("-").isdigit()) if len(h) >= 3]
 F = sorted({h[0] for h in H}); M = sorted({x for h in H for x in h[1:-1]}); Z = sorted({h[-1] for h in H})
