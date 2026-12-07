@@ -1,5 +1,5 @@
 """Carry only universally good solutions: A_G(start) = its one solution; A_G(D) = G(D) ∩ repairs of A_G(parent).
-Variants: 'first' (first-run parent, as in hallwalk/tree.py) and 'all' (union over every parent).  Prints empty counts and
+Variants: 'first' (first-run parent, as in hallwalk/tree.py) and 'all' (union over every parent).  Prints empty counts and, over the nonempty non-start sets only,
 average |A_G| / |G|.   python3 gtree.py N [all]   (env NMIN)"""
 import sys, os, io, contextlib, importlib.util
 H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../hallwalk")
@@ -37,4 +37,4 @@ for n in range(int(os.environ.get("NMIN", "4")), N + 1):
         if not S: empty.append(D)
         else:
             g = sum(1 for s in R.solutions(D) if good(n, s, mv)); ratio.append(len(S) / g)
-    print(f"n={n} ({'all parents' if ALL else 'first run'}): start good {bool(A[start])}; empty {len(empty)} of {len(V)} (first {empty[:2]}); mean |A_G|/|G| {sum(ratio)/max(1,len(ratio)):.2f}, min {min(ratio) if ratio else 0:.3f}", flush=True)
+    print(f"n={n} ({'all parents' if ALL else 'first run'}): start good {bool(A[start])}; empty {len(empty)} of {len(V)} (first {empty[:2]}); mean |A_G|/|G| over the nonempty non-start sets {sum(ratio)/max(1,len(ratio)):.2f}, min {min(ratio) if ratio else 0:.3f}", flush=True)
