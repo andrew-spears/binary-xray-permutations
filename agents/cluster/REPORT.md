@@ -79,6 +79,52 @@ n = 14 and the 12 at n = 16 (odd.py). For longer words,
 "has a split" is the DP's word. L = 3 at k = 3 may also hide a larger L for other families; only the families above
 were searched.
 
+
+## Proof attempt, part 1: the chains written out (gadgets.py, gcat.py, sub.py)
+
+**Setup.** Pins k_1 < … < k_m, β-pair (x_s, y_s) = (β_{2s−1}, β_{2s}) of pin s, and
+ε_s = d_{k_s} − x_s − y_s − 2s (= e_{k_s} + P(G_{s−1}) − N(G_s) for letters in [−2, 2]). The canonical form is ε ≡ 0.
+Write E_s = ε_1 + … + ε_s; then pin s+1 sits where N(< k_{s+1}) = P(≤ k_s) − E_s ("pin s lands short by E_s").
+
+**Catalogue (exact).** `gadgets.py L` lists every chain of length L: pair types and matchings for pins j … j+L that
+start and end with nothing pending, with one pin pending after each of the first L pairs and width ≤ 1. Each chain
+fixes ε_j … ε_{j+L} as linear forms in the chain's β's, B_0 … B_{2L+1} (B_{2t}, B_{2t+1} = β-pair of pin j+t). The
+counts of distinct ε vectors are 8, 140, 2,524 for L = 1, 2, 3 (6, 66, 756 distinct linear parts). This is a finite
+symbolic enumeration, so it is exact, not sampled.
+
+**Lemma (finite check, short.py).** In every chain of length ≤ 3, each intermediate offset E_t is a sum of window
+counts #{u ∈ U : a ≤ u < b} = B_b − B_a plus a constant in [0, 6]. So E_t ≥ 0: inside a chain no pin lands long,
+only short or exact. The chain ends with E = 0.
+
+**Check.** gcat.py decides "split with chains from a given catalogue". With the full catalogue it agrees with run.py at
+L = 3 on every word for n ≤ 12 (3,392 words) and accepts all 39 words of pm_in.txt (n = 14, 16, 18).
+
+**Empirical reduction (sub.py; test set = 7 width-1 words at n = 14, 239 at n = 16, the 390 at n = 18 where chains of
+length 1 fail, and the family w_k for k ≤ 3; 639 words).**
+
+| chains allowed | size (L = 0, 1, 2, 3) | failures |
+|---|---|---|
+| length ≤ 1 | 1, 8, 0, 0 | 405 |
+| length ≤ 2 | 1, 8, 140, 0 | 1 (w_3) |
+| every E_t one window count + c, c ≤ 1 | 1, 6, 38, 250 | 0 |
+| every E_t one window count (any c) | 1, 7, 88, 1,122 | 0 |
+| every E_t > 0 | 1, 7, 125, 2,203 | 0 |
+
+With the "one window count + 0 or 1" catalogue, a greedy pass over the 639 words uses only 31 chains (used1.txt).
+Most common: L = 1 with E = #{U ∈ [β_{2j}, β_{2j+2})} + 1 (i.e. −B1 + B3 + 1), and an L = 3 chain with
+E = (B3 − B0) + 1, B4 − B2, (B6 − B5) + 1.
+
+**Sharper conjecture (tested on the 639 words; random words below).** Every valid word with letters in [−2, 2] has a
+pinned split whose chains have length ≤ 3 and every intermediate offset of the form #{u ∈ U : window} + c, c ∈ {0, 1}.
+Random words (rndc.py): n = 24, 400 samples (seed 1): 396 width 0, 4 need chains, all 4 fine with this catalogue;
+n = 40, 200 samples (seed 2): 191 width 0, 9 need chains, all 9 fine.
+
+**What a proof still needs.** The windows depend on the gaps after the chain, so each chain condition is
+self-referential (where pin j+t+1 sits changes the count it must equal). The two-hill proof handled one such condition
+by a discrete intermediate-value argument (running mass moves by 0, 1, 2). The open step is the same argument for a
+landing target "T − (window count) − c, c ∈ {0, 1}" when a −2 skips T: show that as the next pin moves right, the target
+and N(< k) cross without both skipping. Not done.
+
 ## Recheck (each under 10 minutes)
 
 ```
@@ -87,5 +133,9 @@ python3 run.py hard          # 12 hard words, L = 2 each (< 1 s)
 python3 fam.py 6             # family w_k, k <= 6 (about 1 min)
 python3 cob.py 14            # isolated crossings, every word at n = 14: 0 failures (about 4 min)
 python3 val.py 10            # DP vs brute force, 0 mismatches (< 1 s)
+python3 gadgets.py 2 | head  # chain catalogue, L = 2 (< 1 s)
+python3 short.py             # lemma: offsets inside chains are window counts + c >= 0 (< 1 s)
+python3 gcat.py check 10     # catalogue form vs run.py, 0 mismatches (< 1 min)
+python3 sub.py 'c<=1'        # sharper conjecture on the 639 test words: 0 failures (a few min)
 ```
 Longer runs: `python3 cob.py 16`, `python3 ex.py 18` (about 15 min), `python3 widths.py 16`, `python3 fam.py 10 7`.
