@@ -70,10 +70,11 @@ def xtest(W, A):
 
 if __name__ == "__main__":
     name = sys.argv[1]; A = {L: [g for g in CAT[L] if F[name](L, g)] for L in CAT}
-    if len(sys.argv) < 3: W = words()
-    elif sys.argv[2].isdigit():
-        sys.path.insert(0, "../pin"); from pin import words as allwords; W = allwords(int(sys.argv[2]), True)
-    else: W = [tuple(map(int, l.split())) for l in open(sys.argv[2]) if l.strip()]
+    args = [a for a in sys.argv[2:] if a != "-X"]
+    if not args: W = words()
+    elif args[0].isdigit():
+        sys.path.insert(0, "../pin"); from pin import words as allwords; W = allwords(int(args[0]), True)
+    else: W = [tuple(map(int, l.split())) for l in open(args[0]) if l.strip()]
     tot = collections.Counter(); ex = []
     for e in W:
         reach, win, starts = analyse(e, A)
