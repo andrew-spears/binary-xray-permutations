@@ -8,7 +8,8 @@ filt = sys.argv[1]
 A = {L: [g for g in gs if F[filt](L, g)] for L, gs in CAT.items()}
 if len(sys.argv) > 3 and sys.argv[2] == "zeros":
     z = int(sys.argv[3]); base = [tuple(map(int, l.split())) for l in open("pm_in.txt") if l.strip()]
-    W = sorted({e[:i] + (0,) * z + e[i:] for e in base for i in range(1, len(e))})
+    W = sorted(w for w in {e[:i] + (0,) * z + e[i:] for e in base for i in range(1, len(e))}
+               if all(b >= a - 1 for a, b in zip(w, w[1:])))
 elif len(sys.argv) > 2:
     W = [tuple(map(int, l.split())) for l in open(sys.argv[2]) if l.strip()]
 else:
