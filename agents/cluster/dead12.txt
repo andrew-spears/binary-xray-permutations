@@ -1,0 +1,1 @@
+c<=1 {'words': 3392, 'reachable states': 42160, 'losing reachable': 0, 'words with a losing reachable state': 0, 'words won': 3392}

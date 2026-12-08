@@ -1,0 +1,6 @@
+W 2 z 4 n 21 L 3
+W 2 z 5 n 23 L 3
+W 2 z 6 n 25 L 3
+W 2 z 7 n 27 L 4
+W 2 z 8 n 29 L 4
+W 2 z 9 n 31 L 4

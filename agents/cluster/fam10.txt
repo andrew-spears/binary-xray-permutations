@@ -1,0 +1,4 @@
+k=7 n=57 width=1 L(W=1)=3 L(W=2)=3 38s
+k=8 n=64 width=1 L(W=1)=3 L(W=2)=3 54s
+k=9 n=71 width=1 L(W=1)=3 L(W=2)=3 73s
+k=10 n=78 width=1 L(W=1)=3 L(W=2)=3 99s
