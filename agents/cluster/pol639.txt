@@ -1,0 +1,5 @@
+c<=1 639 words; failures per rule:
+  start first, next leftmost: 0 []
+  start first, next rightmost: 0 []
+  start last, next leftmost: 1 [((2, 2, 1, 0, -1, 0, 2, 1, 0, -1, -2, -2, 0, 0, 1, 0, -1, -2), (0, 5))]
+  start last, next rightmost: 1 [((2, 2, 1, 0, -1, 0, 2, 1, 0, -1, -2, -2, 0, 0, 1, 0, -1, -2), (0, 5))]

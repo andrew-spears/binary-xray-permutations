@@ -63,7 +63,7 @@ found nothing with L ≥ 4.
 
 ## Verdict
 
-The handoff looks **bounded**: one pending pin at a time, carried through at most 3 consecutive pairs, in every test.
+**Update: the chain-length part is false (z_z family, part 2 below); width 1 still holds.** The handoff looks **bounded**: one pending pin at a time, carried through at most 3 consecutive pairs, in every test.
 Neither number grows with the number of hills in the tested ranges. This is the opposite of the cut-state branch,
 where the memory needed grew with slack. It suggests:
 
@@ -125,6 +125,46 @@ by a discrete intermediate-value argument (running mass moves by 0, 1, 2). The o
 landing target "T − (window count) − c, c ∈ {0, 1}" when a −2 skips T: show that as the next pin moves right, the target
 and N(< k) cross without both skipping. Not done.
 
+## Proof attempt, part 2: the chain-length bound is false (NOTHING for L <= 3; new lead, tested)
+
+**Counterexample to "chain length <= 3".** The two-zero-run family
+`z_z = 2 1 0 -1 0^z 2 1 0 -1 -2 0^z 1 0 -1 -2` (valid, three hills) has width 1, but its least chain length (run.py) is
+1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7 for z = 0..16 (n = 13..45), i.e. L = floor((z - 1)/3) + 2 for z >= 1
+(zz.py, zz.txt). Allowing width 2 or 3 does not shorten it (z = 4..7, zzw.py). So the conjecture of part 1 / Verdict
+("width <= 1 and chain length <= 3") is **false**, and no finite catalogue of chains (gadgets.py) can work: a pending pin has
+to be carried across a zero run with a pin about every 3 zeros. The words are still solved (width 1, odd count by Theorem M,
+resting on run.py; brute force is out of reach at n >= 19).
+
+**Local lemma fails too (before the counterexample was found).** Boundary-state game (dead.py): states (k0, k1) with
+nothing pending, moves = one catalogue chain.
+- c <= 1 catalogue: all 3,392 words at n = 12 have no losing reachable state (dead12.txt); on the 639 test words one word
+  has 3 losing reachable states (dead639.txt).
+- One zero run, `2 1 0 -1 0^z 2 1 0 -1 -2 0 1 0 -1 -2`: with the first pin forced at k1 = 2, 3 or 4 the least chain length
+  grows (3, 3, 4, 4, 4, 5, 5 for z = 4..10 at k1 = 2), while k1 = 1 always needs L = 2 (forced.py). Even the full L <= 3
+  catalogue has losing reachable states for z >= 6 (deadzall.txt).
+- Rule "first pin at k1 = 1, any continuation" never got stuck on the 639 words (pol639.txt, policy.py) or on the one-run
+  family, but on the two-run family it fails outright at z >= 12 (firstzbig.txt), as it must by the counterexample.
+
+**What survives: bounded offsets (tested only, and probably also false).** Drop the chain-length limit and instead bound
+how far pending pins, unused rows and unused columns sit from the current pair's sigma-form cell (b1 + s, b2 + s) by D
+(runE.py, dtest.py). Least D:
+
+| words | least D |
+|---|---|
+| 639 test words (all width-1 words n = 14, 16; 390 at n = 18; family w_k, k <= 3) | 1: 33, 2: 606 |
+| w_k, k = 1..8 (n <= 64) | 2 for all |
+| z_z, z <= 20; three zero runs, z <= 10; unequal runs `0^x`, `0^y`, x, y <= 9 | 2 for all |
+| random n = 24 (300), 30 (600), 40 (150), 60 (60) | at most 3 |
+| random n = 80 (40), 100 (30) | 5 occurs (1 and 2 words) |
+
+So structured families stay at D = 2, but random words reach D = 5 by n = 80 to 100: with this normalisation the handoff
+state is not obviously bounded either. Measuring offsets from the current pair's cell is crude (an unused row from many
+pairs back drifts as free letters accumulate), so a better normalisation may still be bounded; untested.
+
+**Verdict on this sub-branch.** A finite list of chains cannot prove the [-2, 2] class: the chain length is unbounded
+(z_z). An induction over hills would need an infinite family of chains (periodic across zero runs), or a state that stays
+bounded under a better normalisation than D above.
+
 ## Recheck (each under 10 minutes)
 
 ```
@@ -137,5 +177,9 @@ python3 gadgets.py 2 | head  # chain catalogue, L = 2 (< 1 s)
 python3 short.py             # lemma: offsets inside chains are window counts + c >= 0 (< 1 s)
 python3 gcat.py check 10     # catalogue form vs run.py, 0 mismatches (< 1 min)
 python3 sub.py 'c<=1'        # sharper conjecture on the 639 test words: 0 failures (a few min)
+python3 zz.py 10             # counterexample to L <= 3: L = 5 at z = 10 (a few min)
+python3 forced.py            # least L with the first pin forced (about 4 min)
+python3 dtest.py zz 12       # offset bound D = 2 on z_z (a few min)
+python3 dtest.py rnd 30 600 10   # D at n = 30 (several min)
 ```
 Longer runs: `python3 cob.py 16`, `python3 ex.py 18` (about 15 min), `python3 widths.py 16`, `python3 fam.py 10 7`.

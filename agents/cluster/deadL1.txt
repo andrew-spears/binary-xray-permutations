@@ -1,0 +1,6 @@
+L<=1 {'words': 39, 'reachable states': 258, 'losing reachable': 221, 'words with a losing reachable state': 38, 'words won': 7}
+   2 1 0 -1 0 2 1 0 -1 -2 1 0 -1 -2 losing (k0,k1): [(0, 2), (0, 3), (0, 4)]
+   2 1 0 -1 1 1 1 0 -1 -2 1 0 -1 -2 losing (k0,k1): [(0, 2)]
+   2 1 0 -1 2 1 0 -1 -2 0 1 0 -1 -2 losing (k0,k1): [(0, 1), (0, 2), (1, 9)]
+   2 1 0 -1 2 1 0 -1 -2 1 0 0 -1 -2 losing (k0,k1): [(0, 2)]
+   2 1 0 -1 2 1 0 0 -1 -2 1 0 -1 -2 losing (k0,k1): [(0, 2)]

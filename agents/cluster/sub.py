@@ -19,6 +19,7 @@ def cum(g):
         c += f[1]; out.append(({k: v for k, v in acc.items() if v}, c))
     return out
 F = {
+    "all": lambda L, g: True,
     "L<=1": lambda L, g: L <= 1,
     "L<=2": lambda L, g: L <= 2,
     "single": lambda L, g: all(len(a) <= 2 for a, c in cum(g)),
