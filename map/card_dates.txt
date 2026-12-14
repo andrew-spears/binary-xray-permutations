@@ -38,6 +38,7 @@ flip 2026-11-23T13:53Z disproved 2026-11-23T14:11Z empirical
 forcing 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
 freeend 2026-11-23T19:17Z proved 2026-11-23T19:17Z -
 g1 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
+goodall 2026-12-07T18:56Z empirical 2026-12-07T18:56Z -
 goodwitness 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
 grammar 2026-11-23T10:51Z disproved 2026-11-23T10:51Z -
 greedy 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
@@ -56,6 +57,7 @@ intervalorder 2026-11-24T00:36Z empirical 2026-11-24T00:36Z -
 ir 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
 l1 2026-11-23T13:35Z proved 2026-11-23T18:00Z empirical
 l1red 2026-11-23T14:54Z empirical 2026-11-23T14:54Z -
+l22sigma 2026-12-07T18:56Z disproved 2026-12-07T18:56Z -
 landauexact 2026-11-23T21:05Z disproved 2026-11-24T00:17Z empirical
 landauholes 2026-11-23T21:05Z proved 2026-11-23T21:05Z -
 leapfrog 2026-11-23T13:35Z proved 2026-11-23T13:35Z -
@@ -103,6 +105,7 @@ paritymove 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
 parityrule 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
 pass 2026-11-23T14:11Z empirical 2026-11-23T14:11Z -
 peel 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
+pintwo 2026-12-07T18:56Z proved 2026-12-07T18:56Z -
 pkframes 2026-11-23T09:09Z disproved 2026-11-23T09:09Z -
 plainlp 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
 pm1twoplusone 2026-11-24T04:01Z empirical 2026-11-24T04:01Z -
@@ -138,6 +141,7 @@ thincorners 2026-11-23T18:50Z disproved 2026-11-23T18:50Z -
 thirds 2026-11-23T18:00Z empirical 2026-11-23T18:00Z -
 thirdsgap 2026-11-23T20:11Z disproved 2026-11-23T20:11Z -
 threechains 2026-11-24T01:01Z empirical 2026-11-24T01:01Z -
+threehill 2026-12-07T18:56Z open 2026-12-07T18:56Z -
 thrice 2026-11-23T11:40Z disproved 2026-11-23T11:40Z -
 tightcut 2026-11-23T00:42Z proved 2026-11-23T00:42Z -
 toprules 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
