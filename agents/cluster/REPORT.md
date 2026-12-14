@@ -161,6 +161,8 @@ So structured families stay at D = 2, but random words reach D = 5 by n = 80 to 
 state is not obviously bounded either. Measuring offsets from the current pair's cell is crude (an unused row from many
 pairs back drifts as free letters accumulate), so a better normalisation may still be bounded; untested.
 
+**Branch closed (2026-12-08, Andrew's decision).** Map: card `chainbound` (disproved) under `threehill`.
+
 **Verdict on this sub-branch.** A finite list of chains cannot prove the [-2, 2] class: the chain length is unbounded
 (z_z). An induction over hills would need an infinite family of chains (periodic across zero runs), or a state that stays
 bounded under a better normalisation than D above.
