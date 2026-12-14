@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem,booktabs}
+\newtheorem*{thm}{Theorem}\newtheorem*{lem}{Lemma}\newtheorem*{conj}{Conjecture}\newtheorem*{prob}{Problem}
+\theoremstyle{definition}\newtheorem*{defn}{Definition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\title{Three pen-and-paper problems on binary x-rays of permutations}
+\author{Devin, for Andrew --- offline notes, December 2026}
+\date{}
+\begin{document}\maketitle
+
+\noindent Status of everything here: the conjecture is open. ``Proved'' means a written proof exists (in the repo); ``tested'' means checked by computer over the stated range only. Problem~1 is the one I think is most promising; part of it (\S1.4--1.5) is new today.
+
+\section*{0. Common background}
+
+\textbf{Board picture.} Number rows and columns of the $n\times n$ board $1,\dots,n$. Instead of diagonals we use \emph{targets}: stone $k$ must sit on a cell $(r,c)$ with $r+c=b_k$. A set of distinct targets $b_1<\dots<b_n$ in $[2,2n]$ is the same as a set $D$ of diagonals ($b_k=d_k+n+1$). A \emph{solution} places stone $k$ on a cell with $r+c=b_k$, all rows distinct, all columns distinct.
+
+\textbf{Landau, in two equivalent forms.} Put $t_k=b_k-2$ (so $t_k=r+c$ with 0-based rows/columns). Then $D$ satisfies Landau's condition iff
+\[\textstyle\sum_{i\le k} t_i \ge k(k-1)\ \ (k<n),\qquad \sum_{i\le n} t_i=n(n-1),\]
+i.e.\ iff $t$ is the score vector of a \emph{tournament with draws} on $n$ players (2 points for a win, 1 each for a draw). Conjecture: every such $t$ (with distinct entries) has a solution.
+
+\textbf{Words.} The \emph{letter} of stone $k$ is $e_k=b_k-2k$ (how far its line $r+c=b_k$ lies beyond the corner cell $(k,k)$). The \emph{word} $e_1\cdots e_n$ satisfies $e_{k+1}\ge e_k-1$ (targets distinct). \emph{Slack} $\sigma_k=e_1+\dots+e_k$. Landau $\iff$ all $\sigma_k\ge0$ and $\sigma_n=0$; such words are \emph{valid}. A \emph{tight cut} is $k<n$ with $\sigma_k=0$; then the problem splits into two smaller ones, so only words without tight cuts matter. Example: the evenly spaced $D$ (unique solution, the anti-identity) has word $0\,0\cdots0$; the ``centre'' $D=\{-\lfloor n/2\rfloor,\dots,\lfloor n/2\rfloor\}$, $n$ odd, has word $m,\,m{-}1,\dots,1,0,-1,\dots,-m$.
+
+\textbf{Chain lemma (proved; via a Littlewood--Richardson coefficient).} Let $b_1<\dots<b_k$ be targets, $r_1<\dots<r_k$ rows, $c_1<\dots<c_k$ columns. If the multisets $\{r_i+c_i-2i\}$ and $\{b_i-2i\}$ are equal, the number of ways to place the $k$ stones on these rows and columns is \emph{odd}, hence $\ge1$. (Pair the $i$-th row with the $i$-th column: a ``staircase''. Its letters $r_i+c_i-2i$ must match the stones' letters as multisets; the staircase itself need not be a solution.)
+
+\textbf{The obstruction everywhere.} Every route we tried (reachable-set machine, universal cut states, weights, odd splits, minimal moves, pinned stones) proves things for words with one or two ``hills'' (a hill = a run of letters $\ge0$ followed by a run of letters $\le0$) and stalls when several steep stretches interact. The algebraic route in Problem~1 does not go hill by hill, which is one reason I like it.
+
+\section*{1. Tournaments where only some games may be drawn (most promising)}
+
+\subsection*{1.1 The identity}
+Work in characteristic 2. Using 0-based rows and columns, put $a(x)=\prod_{i<j}(x_i+x_j)$. In characteristic 2 this is the Vandermonde determinant $=$ permanent, so $a(x)=\sum_{\sigma\in S_n}\prod_i x_i^{\sigma(i)}$ (exponents $0..n-1$). Hence for weights $u_i$,
+\[ a(ux)\,a(x)=\sum_{\sigma,\tau}\prod_i u_i^{\sigma(i)}x_i^{\sigma(i)+\tau(i)},\]
+and the coefficient of $x^{t}=\prod x_i^{t_i}$ is
+\[F(u)=\sum_{\text{solutions}}\ \prod_k u_k^{\,\mathrm{row}(k)}\qquad(\text{row 0-based}).\]
+On the other hand $a(ux)a(x)=\prod_{i<j}\bigl(u_ix_i^2+(u_i+u_j)x_ix_j+u_jx_j^2\bigr)$: choose $x_i^2$ ($i$ beats $j$), $x_j^2$, or $x_ix_j$ (a draw). So $F(u)$ is a weighted count of tournaments with draws and score vector $t$.
+
+\textbf{Key point:} if $F(u)\ne0$ for \emph{any} $u$, a solution exists.
+
+\subsection*{1.2 Theorem 1 (proved, agents/thirds)}
+Work in $\mathbb F_4=\{0,1,\omega,\omega^2\}$, $\omega^2+\omega+1=0$. Give each stone (player) a colour $u_k\in\{1,\omega,\omega^2\}$. Then
+\[F(u)=\tau(u)\cdot\prod_k u_k^{-t_k},\]
+where $\tau(u)\in\{0,1\}$ is the parity of the number of tournaments with scores $t$ in which every draw is between two players of different colours.
+\emph{Proof.} Substitute $x_i=y_i/u_i^2$; since $u^4=u$, $u_ix_i^2=y_i^2$, and the middle coefficient becomes $(u_i+u_j)u_iu_j$, which is $0$ if $u_i=u_j$ and $1$ otherwise (the sum of two different cube roots of 1 is the third, and $1\cdot\omega\cdot\omega^2=1$). So the product is $\prod_{i<j}(y_i^2+[u_i\ne u_j]y_iy_j+y_j^2)$, whose $y^t$-coefficient is $\tau(u)$. $\square$
+
+So the conjecture would follow from:
+\begin{conj}[colouring form; tested $n\le15$ via the ``thirds'' data]
+For every valid $t$ there is a 3-colouring of the players such that the number of tournaments with scores $t$, draws only between different colours, is odd.
+\end{conj}
+With one colour no draws are allowed; the number of ordinary tournaments with a given (doubled) score vector is odd iff the tournament is transitive, i.e.\ $t=\{0,2,4,\dots\}$ (the evenly spaced case).
+
+\textbf{Practical test without tournaments.} Write $u_k=\omega^{c_k}$ and let $N_j$ be the number of solutions with $\sum_k c_k\,\mathrm{row}(k)\equiv j\pmod 3$. Then $F(u)\ne0$ iff $N_0,N_1,N_2$ are \emph{not} all of the same parity (because $1+\omega+\omega^2=0$ is the only relation).
+
+\subsection*{1.3 Worked example ($n=3$)}
+Word $1\,0\,{-1}$, $D=\{-1,0,1\}$, targets $3,4,5$, scores $t=(1,2,3)$. Solutions (rows of stones 1,2,3, 1-based): $(1,3,2)$ and $(2,1,3)$.
+\begin{itemize}[nosep]
+\item All one colour: $\tau=0$ (no draw-free tournament has scores $1,2,3$ --- odd scores need draws).
+\item Colour only player 3 differently: $\tau=1$ (exactly one tournament). Try finding it by hand.
+\item All three different colours: $\tau=0$ --- there are exactly 2 tournaments. Allowing \emph{more} draws can make the count even.
+\end{itemize}
+Of the 27 colourings, 18 have $\tau=1$.
+
+\subsection*{1.4 New today: two colours, and the factorisation}
+In characteristic 2, $y_i^2+y_j^2=(y_i+y_j)^2$ and over $\mathbb F_4$, $y_i^2+y_iy_j+y_j^2=(y_i+\omega y_j)(y_i+\omega^2y_j)$. So for colour classes $A,B,C$
+\[\prod_{i<j}(y_i^2+[u_i\ne u_j]y_iy_j+y_j^2)=V_A^2\,V_B^2\,V_C^2\prod_{i,j\text{ in different classes}}(y_i+\omega y_j)(y_i+\omega^2y_j),\]
+where $V_X=\prod_{i<j\in X}(y_i+y_j)$ and $V_X^2=\sum_{\sigma}\prod_{i\in X} y_i^{2\sigma(i)}$ (Frobenius).
+
+\textbf{Two colours (classes $B$ and $\bar B$).} Games inside $B$ and inside $\bar B$ cannot be drawn, so by the transitive fact above, after fixing the results of the cross games the remaining scores inside each class must be \emph{exactly} $\{0,2,4,\dots\}$, and then there is exactly one way to finish. Hence (derived today; checked by computer against the solution count for every valid word and every $B$ with $n\le6$):
+\[\tau(B)\equiv\#\left\{M:B\times\bar B\to\{0,1,2\}\ \middle|\ \begin{array}{l}\{t_p-\sum_q M_{pq}\}_{p\in B}=\{0,2,\dots,2|B|-2\},\\[2pt] \{t_q-\sum_p(2-M_{pq})\}_{q\in\bar B}=\{0,2,\dots,2|\bar B|-2\}\end{array}\right\}\pmod 2 .\]
+($M_{pq}$ = points player $p\in B$ takes from the game with $q\in\bar B$.) No tournaments, no permutations: just $0/1/2$ matrices with prescribed ``residual'' row and column sums.
+
+\textbf{$|B|=1$} recovers a known closed form (Proposition 3 of agents/thirds): with $B=\{p\}$ the others' residual scores must be $0,2,\dots,2n-4$; this works exactly for words close to the evenly spaced one (family ``uni2'').
+
+\textbf{Data (new, tested):} with $\mathrm{mb}(t)$ = the least $|B|$ with $\tau(B)$ odd, over all valid words without tight cut:
+\begin{center}\begin{tabular}{lcccccccc}\toprule
+$n$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\\midrule
+words & 1 & 1 & 3 & 7 & 21 & 61 & 184 & 573\\
+$\mathrm{mb}=1$ & 1 & 1 & 3 & 7 & 20 & 52 & 137 & 357\\
+$\mathrm{mb}=2$ & 0&0&0&0& 1 & 9 & 47 & 216\\
+$\mathrm{mb}\ge3$ & 0&0&0&0&0&0&0&0\\\bottomrule\end{tabular}\end{center}
+The first word needing $|B|=2$ is the centre $3\,2\,1\,0\,{-1}\,{-2}\,{-3}$ ($t=3,4,\dots,9$). Others: $1\,1\,0\,{-1}\,1\,0\,{-1}\,{-1}$ ($n=8$), $1\,0\,1\,0\,{-1}\,1\,0\,{-1}\,{-1}$ ($n=9$).
+
+\textbf{At $n=11$, $|B|\le2$ works for 1,834 of 1,835 words (935 need 1, 899 need 2); the one exception is the centre word $5\,4\,\dots\,{-5}$.} The centre words need a growing $|B|$, with a clean pattern:
+\begin{center}\begin{tabular}{lcccccccccc}\toprule
+$n$ & 3--6 & 7 & 8 & 9 & 10 & 11 & 12 & 13\\\midrule
+least $|B|$ for the centre & 1 & 2 & 2 & 2 & 2 & 3 & 3 & 3\\
+a working $B$ (stones) & $\{1\}$ or $\{2\}$ & $\{1,3\}$ & $\{1,3\}$ & $\{2,4\}$ & $\{2,4\}$ & $\{1,3,5\}$ & $\{1,3,5\}$ & $\{2,4,6\}$\\\bottomrule\end{tabular}\end{center}
+So least $|B|=\lfloor(n+1)/4\rfloor$ for the centre (tested $n\le13$), with $B$ every other stone from the top (the steepest letters). Guess: in general $|B|$ is about the number of ``big'' letters divided by 2, and $B$ = every other stone of the steep stretches. (Two colours were enough for every word $n\le10$; three colours are enough for $n\le15$ by the thirds data.)
+
+\begin{prob}[1a, warm-up] Verify the $n=3$ example and the $|B|=1$ closed form by hand from the matrix description: for $B=\{p\}$, list which outcomes of $p$'s games leave the others with scores exactly $0,2,\dots,2n-4$.\end{prob}
+\begin{prob}[1b, main] Find a closed form for $\tau(\{p,q\})$, as Proposition 3 does for one player. The cross matrix has two rows; the residual scores of $\bar B$ must be the evens $0,\dots,2n-6$, so each $q\in\bar B$ has $t_q-4+M_{pq}+M_{p'q}\in$ that set. Is the parity a product of simple local factors, like $u^a(1+u)^b$ in Prop.~3?\end{prob}
+\begin{prob}[1c] Prove the centre pattern above (the centre is solved by Skolem sequences, so a proof there is a test case), or find the pattern of \emph{which} sets $B$ work (e.g.\ for the centre word, for words with two hills). Even a rule that works for a big family (all words with letters in $[-2,2]$, say) would be a new theorem of a kind we don't have: it is not hill-by-hill.\end{prob}
+\begin{prob}[1d, speculative] Since $|B|$ must grow, the natural object is the matrix count above with $|B|=b$: a ``transportation polytope mod 2'' problem with two transitive ends. Is there an involution (sign-reversing in char.\ 2) that cancels all $M$ except one, for a well-chosen $B$?\end{prob}
+Known failures (don't redo): choosing the stones of a fixed residue class mod 3, or reading $B$ off the first/last solution, fails at $n=9$ (for the different but related ``every third row'' formulation).
+
+\section*{2. Symmetric arrangements: a Skolem-type pairing problem}
+
+If $D=-D$ and $n$ is odd, then $0\in D$; let $L=D\cap(0,\infty)$, $|L|=m=(n-1)/2$. An \emph{involution} solution is: a fixed point $f$ and $m$ pairs $\{a,a+\ell\}$, one for each $\ell\in L$, partitioning $\{1,\dots,n\}\setminus\{f\}$.
+
+\textbf{Landau in these terms} (checked equal to Landau for all $L$, $n\le13$): the $K$ largest elements of $L$ sum to at most $K(n-K)$, for every $K$.
+\begin{conj}[tested: all $n\le13$ odd, e.g.\ 557 valid $L$ at $n=13$, none fail; agent data to $n=15$] If $L\subseteq\{1,\dots,n-1\}$, $|L|=(n-1)/2$, satisfies the condition above, then for some $f$ the set $\{1,\dots,n\}\setminus\{f\}$ splits into pairs whose differences are exactly the elements of $L$.\end{conj}
+This would settle every symmetric arrangement with $n$ odd (the even case is a similar half-size problem and contains Nordh's open Conjecture~8).
+
+\textbf{Context.} $L=\{1,\dots,m\}$ always satisfies the condition: $f=n$ is a Skolem sequence (exists iff $m\equiv0,1\bmod4$) and $f=n-1$ a hooked Skolem sequence ($m\equiv2,3\bmod4$). So the conjecture includes both theorems as the single case ``$L$ an interval''.
+
+\textbf{Facts.} Parity: summing the pairs gives $f\equiv n(n+1)/2-\sum L\pmod 2$. No fixed $f$ works: at $n=13$, $f=n$ works for 114 of 557, $f=(n+1)/2$ for 234. Parity plus the density condition for a \emph{fixed} $f$ is not sufficient ($n=5$, $L=\{1,3\}$, $f=3$: $\{1,2,4,5\}$ cannot be paired with differences 1 and 3; $f=1$ works: $\{2,5\},\{3,4\}$).
+
+Working $f$ for $n=7$:
+\begin{center}\small\begin{tabular}{ll|ll|ll}\toprule
+$L$ & $f$ & $L$ & $f$ & $L$ & $f$\\\midrule
+123 & 2,4,6 & 134 & 2,6 & 235 & 2,6\\
+124 & 1,3,5,7 & 135 & 1,3,5,7 & 236 & 3,5\\
+125 & 2,4,6 & 136 & 2,6 & 245 & 3,5\\
+126 & 3,5 & 145 & 2,6 & 246 & 4\\
+& & 146 & 3,5 & 345 & 4\\
+& & 234 & 1,3,5,7 & & \\\bottomrule\end{tabular}\end{center}
+\begin{prob}[2] Find an inductive construction: e.g.\ remove the largest $\ell\in L$ together with a pair $\{a,a+\ell\}$ near an end, and show the condition survives for a slightly smaller (but no longer interval-shaped) point set --- which suggests proving a stronger statement for point sets that are unions of two intervals. Or: prove it for $L$ = union of two intervals, generalising Skolem/hooked Skolem.\end{prob}
+
+\section*{3. Why a waiting pin must be renewed every three zeros}
+
+\textbf{Pinned splits (proved criterion).} Choose some \emph{pinned} stones $k_1<\dots<k_m$, put each on a cell $(r,c)$ with $r+c$ = its target, and let the remaining (\emph{free}) stones, renumbered $1,2,\dots$, use the remaining rows and columns. If the free stones satisfy the chain lemma (\S0) on the remaining rows/columns, the word is solvable. For letters in $[-2,2]$ and at most two hills one can always choose pins (one per hill) so that this works --- that is the proved two-hill theorem (pin~$j$ fits iff the negative mass of the gap after it equals the slack at it; hill 1 hands hill 2 one bit).
+
+In the ``canonical'' construction each pin uses a row and a column that are created at its own position in the word. Our search allows a pin to \emph{wait}: to use a row/column created at a later pin. The question was whether waits stay short (that would give a finite list of cases and an induction over hills). They don't:
+
+\textbf{The family} $z_z=2\,1\,0\,{-1}\;0^z\;2\,1\,0\,{-1}\,{-2}\;0^z\;1\,0\,{-1}\,{-2}$ (valid, three hills, $n=2z+13$) needs a wait of $\lfloor(z-1)/3\rfloor+2$ steps (tested $z\le16$), and allowing several waiting pins at once does not help.
+
+\textbf{Explicit pinned splits found by the program} (pin $\to$ cell (row, column), 1-based; the free stones satisfy the chain lemma --- rechecked independently):
+\begin{center}\small\begin{tabular}{rl}\toprule
+$z$ & pins and cells\\\midrule
+1 & $1\!\to\!(2,2)$, $4\!\to\!(1,6)$, $6\!\to\!(5,9)$, $15\!\to\!(13,15)$\\
+4 & $1\!\to\!(2,2)$, $4\!\to\!(1,6)$, $7\!\to\!(5,9)$, $9\!\to\!(8,12)$, $21\!\to\!(19,21)$\\
+7 & $1\!\to\!(2,2)$, $4\!\to\!(1,6)$, $7\!\to\!(5,9)$, $10\!\to\!(8,12)$, $12\!\to\!(11,15)$, $27\!\to\!(25,27)$\\\midrule
+2 & $1\!\to\!(1,3)$, $5\!\to\!(3,7)$, $7\!\to\!(6,10)$, $17\!\to\!(15,17)$\\
+5 & $1\!\to\!(1,3)$, $5\!\to\!(3,7)$, $8\!\to\!(6,10)$, $10\!\to\!(9,13)$, $23\!\to\!(21,23)$\\\midrule
+0 & $1\!\to\!(1,3)$, $9\!\to\!(6,10)$, $10\!\to\!(9,12)$\\
+3 & $1\!\to\!(1,3)$, $12\!\to\!(9,13)$, $14\!\to\!(12,16)$, $16\!\to\!(15,18)$\\
+6 & $1\!\to\!(1,3)$, $15\!\to\!(12,16)$, $17\!\to\!(15,19)$, $20\!\to\!(18,22)$, $22\!\to\!(21,24)$\\\bottomrule\end{tabular}\end{center}
+Visible pattern: for $z\equiv1\pmod3$ the pins sit at the ${-1}$ (stone 4) and then every third zero of the first run, on cells stepping by $(3,3)$; for $z\equiv0$ the same happens in the second zero run.
+
+\begin{prob}[3] (a) Write down the split for all $z$ in each residue class and check the chain condition symbolically. (b) Explain why a pin cannot stay in canonical position across a zero run: what does a zero do to the free rows/columns? (c) The useful outcome would be a \emph{periodic} chain gadget: a rule ``across a run of zeros, re-pin every third stone'' that, added to the two-hill argument, could give an induction over hills for all letters in $[-2,2]$ with a finite description even though the waits are unbounded.\end{prob}
+
+\end{document}
