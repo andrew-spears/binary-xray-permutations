@@ -37,10 +37,22 @@ each hill) works, e.g. {1, z+5, 2z+10} … (`zztau.py 8`, `zztau.txt`). So the c
 the pinned-split chain does not. Pinned-split pin sets are not always τ-odd: they are for every [−2, 2] word n ≤ 11
 (`pinvstau.py 11`), but not for z_0, z_6, z_7 (`zzpins.py`).
 
-## 4. Letters in [−2, 2]: one marked stone per hill?
-Least |B| ≤ number of hills for every [−2, 2] word up to n = 11 (one hill: always 1; two hills: always 2; three hills: 2)
-(`hillbound.py 11`). "B = first stone of each hill" itself fails often (one-hill words), so the stone must be chosen.
-**Conjecture (tested n ≤ 11 and z_z, z ≤ 8):** every valid [−2, 2] word with h hills has a set B, |B| ≤ h, with τ(B) = 1.
+## 4. Letters in [−2, 2]: at most one marked stone per hill
+Least |B| ≤ number of hills h for every [−2, 2] word tested:
+- exhaustive n ≤ 12 (`hillbound.py 12`): one hill always 1; two hills always 2; three hills 2 (18 words at n = 12);
+- the 12 hard words at n = 16 (all need pinned chains of length 2): least |B| = 3 = h each (`hardtest.py`, `hard16_tau.txt`);
+- 2 1 0 −1 (2 2 1 0 −1 −2 −2)^k 1 0 −1 −2, k = 1, 2: |B| = 3, 4 = h;
+- z_z, z ≤ 8: |B| = 3 = h (§3);
+- random words (`rnd3.py`, `rnd_tau.txt`): n = 16, 18, 20 with 3 hills (40 + 30 + 20 words): |B| = 2 for 80%, 3 for the rest;
+  n = 20 with 4 hills (10 words): |B| ≤ 3.
+
+**Which stone.** One hill: the stones that work are exactly an interval, from the hill's last positive letter to its
+first negative letter (n ≤ 11, `single.py`; consistent with Prop. 3). Several hills: taking that summit stone in every hill
+works for only about half the two-hill words (119 of 246 at n = 11) and 10 of 21 hard words (`summit.py`). So the choice
+in one hill depends on the others, as with the pins; no rule found.
+
+**Conjecture (tested as above):** every valid [−2, 2] word with h hills has a set B, |B| ≤ h, with τ(B) = 1.
+Unlike the pinned-split conjecture, nothing here grows along zero runs.
 
 ## Recheck (each < 10 min, from this directory)
 `python3 p1m.py`; `python3 marked.py verify 6`; `python3 band.py 10`; `python3 zztau.py 4`; `python3 hillbound.py 10`; `python3 centre.py 12`.
