@@ -613,6 +613,25 @@ nodes = [
       example="Rows 3, 5, 8, 10, 13, 15 (pattern 00101 repeated) on the n = 17 word 1 1 0 −1 0 0 0 0 0 0 0 0 1 0 0 −1 −1: 16 solutions, 7 sets S occur, each an even number of times.",
       evidence="Exact counterexamples: pattern 00101 at n = 17, 00100101 at n = 15, 001011 at n = 14 (python3 agents/thirds/verify.py with the word, seconds each). 00101101 has no failure for n ≤ 15. Number of minimal failing patterns new at each length 9 to 14: 2, 1, 3, 4, 5, 8.",
       refs="agents/thirds/REPORT.md §2; verify.py, forbid.cpp"),
+    N("twocolour", "ideas", "With two colours the F_4 test is a count of 0/1/2 matrices", "proved",
+      "Mark a set B of stones (colour ω) and leave the rest colour 1. Then τ(B) ≡ #{M : B × B̄ → {0,1,2} such that the residual scores t_p − Σ_q M_pq (p ∈ B) are exactly 0, 2, …, 2|B| − 2 and the residual scores t_q − Σ_p (2 − M_pq) (q ∉ B) are exactly 0, 2, …, 2|B̄| − 2} (mod 2). In particular τ(B) = 1 forces e_q + 2·#(B before q) ∈ [0, 2|B|] for every q ∉ B.",
+      "Builds on the card 'Weighted by cube roots of 1'. With only two colours, games inside each colour class cannot be drawn, and an ordinary tournament count with given scores is odd only for the transitive scores. So once the cross games are fixed (M_pq = points the marked player p takes from q) each class must be left with transitive scores, and there is then exactly one way to finish. The parity of all such tournaments is therefore a count of 0/1/2 matrices, a determinant over polynomials with a band of width |B| + 1, which a short DP computes up to n ≈ 30. The necessary condition is the pin condition of Notes 9.3 with B as the pins, but no cells are chosen. Claim: τ(B) equals that matrix count modulo 2.",
+      example="n = 3, word 1 0 −1, t = (1, 2, 3), B = {stone 3}: stone 3 must take all 3 of its points from the cross games, and stones 1, 2 must be left with 0 and 2. Only M = (1, 2) works (stone 3 draws stone 1 and beats stone 2; then stone 2 beats stone 1). One matrix, so τ = 1 and a solution exists.",
+      proof="Short argument in agents/marked/EXPLAINER.md §2.1.",
+      evidence="Matrix count equals the solution-count test for every valid D and every B, n ≤ 6 (1,780 cases, python3 p1m.py); band DP equals it for |B| ≤ 3, n ≤ 7 (python3 marked.py verify 7).",
+      refs="agents/marked/EXPLAINER.md §2; marked.py, p1m.py"),
+    N("markedhills", "ideas", "One marked stone per hill suffices for letters in [−2, 2]", "empirical",
+      "Every valid word with letters in [−2, 2] and h hills has a set B of at most h stones with τ(B) = 1 (the two-colour F_4 test).",
+      "Builds on the card 'With two colours the F_4 test is a count of 0/1/2 matrices'. τ(B) = 1 proves the word solvable, so this would prove the whole [−2, 2] class. One hill needs one marked stone, anywhere from the last positive letter to the first negative letter. The point of the card is the zero-run family 2 1 0 −1 0^z 2 1 0 −1 −2 0^z 1 0 −1 −2, where pinned splits need chains of unbounded length: here three marked stones (one per hill) always suffice. Outside [−2, 2] the bound fails (the centre word needs ⌊(n + 1)/4⌋). Claim: at most one marked stone per hill.",
+      example="z = 0, n = 13: 2 1 0 −1 2 1 0 −1 −2 1 0 −1 −2 has no working pair but B = {1, 5, 10} works.",
+      evidence="Every [−2, 2] word up to n = 12 (three-hill words need only 2); the 12 hard words at n = 16 need exactly 3; the zero-run family for z ≤ 8 (n ≤ 29) needs exactly 3; 2 1 0 −1 (2 2 1 0 −1 −2 −2)^k 1 0 −1 −2 needs 3, 4 for k = 1, 2; 100 random words at n = 16–20 with 3–4 hills. No rule for which stones: one summit stone per hill works for only 119 of 246 two-hill words at n = 11.",
+      refs="agents/marked/EXPLAINER.md §4–5; hillbound.py, zztau.py, hardtest.py, rnd3.py, summit.py"),
+    N("bandmin", "ideas", "The fewest marked stones the band condition allows always suffice", "disproved",
+      "For every valid D, if some B of size b satisfies the band condition e_q + 2·#(B before q) ∈ [0, 2b] for all q ∉ B, then some B of size b has τ(B) = 1.",
+      "The band condition is necessary for τ(B) = 1, and for one marked stone it is also sufficient. If the smallest band-feasible size always worked, the number of marked stones would be a simple function of the word. Claim (false): the band minimum is always enough.",
+      example="2 2 2 3 2 1 0 −1 −2 −3 −4 −2 (n = 12): band allows 2 marked stones, but 3 are needed. Also 2 1 0 −1 2 1 0 −1 −2 1 0 −1 −2 (n = 13).",
+      evidence="True for every valid word up to n = 11; 6 failures at n = 12 (python3 agents/marked/band.py 12, about an hour; n ≤ 10 in 4 minutes).",
+      refs="agents/marked/EXPLAINER.md §3; band.py, band12.txt"),
     N("oddprefix", "ideas", "Cutting after the last nonnegative letter always gives two odd parts", "disproved",
       "For every valid word x y with all letters of x ≥ 0 and all letters of y ≤ 0, some hole pattern at the cut has an odd number of placements on both sides.",
       "Builds on Notes 3.4. The simplest split is a cut of the word into a first and a second part. Parity is only useful if the first part has no negative letter and the second no positive one, so this applies to words that go up and then down. Claim: at that cut some hole pattern has an odd count on both sides.",
@@ -1136,6 +1155,9 @@ e("onehigh", "bridge", "related", "The smallest open case of the middle: a singl
 e("upone", "onehigh", "related", "The induction this would resume after the high stone.", "unchecked")
 e("hooksout", "onehigh", "related", "The part of the explicit family that is provably missing between the 2 and the 0.", "unchecked")
 e("f4phase", "thirds", "related", "Turns the fixed-rows statement into one about tournaments with ties between three teams.", "unchecked")
+e("f4phase", "twocolour", "implies", "Two colours: inside each class games are decisive, so each class must be left transitive.")
+e("twocolour", "markedhills", "related", "The marked-stone version of the hill-by-hill question.", "unchecked")
+e("markedhills", "bandmin", "related", "A simple guess for the least number of marked stones; fails at n = 12.", "unchecked")
 e("thirdsgap", "thirds", "related", "Other evenly spread row sets; each fails on a larger board.", "unchecked")
 e("padextreme", "transfer", "related", "The simplest way to feed the transfer; fails when the slack before the middle is large against the depth.", "unchecked")
 e("freeend", "hill2", "related", "The family of 'A gentle beginning absorbs depth' is inside this one; that card names the hole pattern and the cell, this one does not.", "unchecked")
