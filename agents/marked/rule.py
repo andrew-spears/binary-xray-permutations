@@ -7,6 +7,8 @@ for w in words(n):
     t=scores(w)
     if any(band(t,(p,)) for p in range(n)): continue
     feas=[B for B in itertools.combinations(range(n),2) if band(t,B)]
+    if not feas:
+        stats["no feasible pair"]=stats.get("no feasible pair",0)+1; continue
     good=[B for B in feas if tau(t,B)]
     for name,B in (("lexfirst",feas[0]),("lexlast",feas[-1])):
         stats[name]=stats.get(name,0)+(B in good)
