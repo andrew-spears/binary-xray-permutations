@@ -15,7 +15,7 @@ n, H, seed, steps = map(int, sys.argv[1:5]); rng = random.Random(seed)
 while True:
     w = rand_word(n, rng)
     if len(hillstarts(w)) == H: break
-cur = score(w); best = cur
+cur = score(w); best = cur; bestw = w
 if cur == 0: print("COUNTEREXAMPLE", w, flush=True); sys.exit()
 for it in range(steps):
     i, j = rng.sample(range(n), 2); v = list(w); v[i] += 1; v[j] -= 1; v = tuple(v)
@@ -23,6 +23,6 @@ for it in range(steps):
     c = score(v)
     if c <= cur or rng.random() < 0.05:
         w, cur = v, c
-        if c < best: best = c; print(it, best, " ".join(map(str, w)), flush=True)
+        if c < best: best = c; bestw = w; print(it, best, " ".join(map(str, w)), flush=True)
         if c == 0: print("COUNTEREXAMPLE", w, flush=True); break
-print("done best", best, w)
+print("done best", best, bestw)
