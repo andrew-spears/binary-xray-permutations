@@ -5827,6 +5827,20 @@
    "since": "2026-12-15T04:09Z"
   },
   {
+   "id": "summitbox",
+   "area": "ideas",
+   "title": "One marked stone in each hill's summit interval always suffices",
+   "status": "disproved",
+   "intuition": "For one hill the stones that work are exactly the summit interval. If several hills only needed one stone from each summit, in some combination, the search for B would be a finite box and a proof could look for an odd sum over the box. Claim (false): some combination of summit stones always works.",
+   "statement": "For every valid word with letters in [−2, 2] and hills H_1, …, H_h, some B with exactly one stone in each summit interval S_i (from the last positive to the first negative letter of H_i) has τ(B) = 1.",
+   "example": "1 1 2 1 0 −1 −1 1 0 −1 −2 −1 (n = 12): summits are stones 4–6 and 8–10; the working pairs are {2,3}×{8,9,10} and {4,5,6}×{11,12}, none inside the box.",
+   "evidence": "True for every [−2, 2] word with ≥ 2 hills up to n = 11, the 12 hard words at n = 16 and random words up to n = 24; fails for 4 of 945 words at n = 12. Recheck: cd agents/marked && python3 summit2.py all 11 (4 minutes); n = 12 in about 40 minutes.",
+   "refs": "agents/marked/REPORT.md (Summit transversals); summit2.py, summit12.txt",
+   "route": "oddcount",
+   "added": "2026-12-15T04:24Z",
+   "since": "2026-12-15T04:24Z"
+  },
+  {
    "id": "bandmin",
    "area": "ideas",
    "title": "The fewest marked stones the band condition allows always suffice",
@@ -7799,6 +7813,13 @@
    "kind": "related",
    "status": "unchecked",
    "why": "The marked-stone version of the hill-by-hill question."
+  },
+  {
+   "from": "markedhills",
+   "to": "summitbox",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "A finite box of candidate sets; fails at n = 12."
   },
   {
    "from": "markedhills",

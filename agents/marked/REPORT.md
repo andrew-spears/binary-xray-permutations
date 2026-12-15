@@ -54,6 +54,24 @@ in one hill depends on the others, as with the pins; no rule found.
 **Conjecture (tested as above):** every valid [−2, 2] word with h hills has a set B, |B| ≤ h, with τ(B) = 1.
 Unlike the pinned-split conjecture, nothing here grows along zero runs.
 
+## Summit transversals (NOTHING; red card summitbox)
+Refinement tried: pick B with exactly one stone in each hill's summit interval [last positive, first negative]
+(any combination, not just the summit stone).
+- Holds for every [−2, 2] word with ≥ 2 hills up to n = 11, the 12 hard words, z_z for z ≤ 6, and random words
+  (n = 16/20 with 3 hills: 100 + 60; n = 24 with 4 hills: 30). Local search at n = 16/20 found no failure.
+- **Fails for 4 of 945 words at n = 12** (`summit12.txt`), e.g. `1 1 2 1 0 −1 −1 1 0 −1 −2 −1`. Its working pairs are
+  {2,3}×{8,9,10} ∪ {4,5,6}×{11,12}: summit 1 (4–6) only works with stones 11–12 after summit 2 (8–10), and summit 2 only
+  with stones 2–3 before summit 1. In all 4 words the set is this union of two shifted rectangles.
+- The working pairs inside the summit box are not determined by local data: the summit letters, the valley letters,
+  the slack at both summits and the valley minimum still leave 50 of 122 keys inconsistent at n ≤ 11 (`localkey.py`).
+  No fixed F_2-linear combination of box entries is 1 for every word of a box shape (`linfun.py 11`).
+So the choice of B in one hill depends on letters outside both summits and the valley; no local rule.
+
+Algebraic restatement (exact, no progress): for weights c_k, sum over B ∈ S_1×…×S_h of τ(B)∏c equals
+Σ_solutions ∏_i Σ_{k∈S_i} c_k ω^{row_k − t_k} in F_4; a working transversal exists iff this is a nonzero polynomial in c.
+
+Recheck: `python3 summit2.py all 11` (~4 min); the n = 12 failures in ~40 min with `python3 summit2.py all 12`.
+
 ## Recheck (each < 10 min, from this directory)
 `python3 p1m.py`; `python3 marked.py verify 6`; `python3 band.py 10`; `python3 zztau.py 4`; `python3 hillbound.py 10`; `python3 centre.py 12`.
 

@@ -147,6 +147,12 @@ Outside [−2, 2] the bound "≤ number of hills" is false: the centre word is o
 negative letter, of each hill) works for every one-hill word but only for 119 of 246 two-hill words at n = 11 and
 10 of 21 hard words (`summit.py`). So the choice in one hill depends on the other hills, as with pins.
 
+### 5.1 Restricting to summit stones fails (added later; card summitbox, red)
+Choosing one stone from each hill's summit interval, in some combination, works for every word up to n = 11 and in
+every random test, but fails for 4 words at n = 12 (e.g. `1 1 2 1 0 −1 −1 1 0 −1 −2 −1`). There the working pairs are
+two shifted rectangles: summit 1 with stones just after summit 2, or summit 2 with stones just before summit 1.
+Which summit pairs work is not determined by the summits, the valley and their slacks (REPORT.md, "Summit transversals").
+
 ## 6. Why this might matter, and open questions
 
 - Every earlier route stalled when hills interact; the pinned-split route stalled because the information carried

@@ -12,12 +12,13 @@ def rand_word(n, rng):
             if not choices: ok = False; break
             e = rng.choice(choices); w.append(e); s += e
         if ok and s == 0: return tuple(w)
-rng = random.Random(int(sys.argv[3])); n = int(sys.argv[1]); H = int(sys.argv[2]); cnt = int(sys.argv[4])
-st = {}; done = 0
-while done < cnt:
-    w = rand_word(n, rng)
-    if len(hillstarts(w)) != H: continue
-    b, B = least(w, H); done += 1
-    st[b] = st.get(b, 0) + 1
-    if b is None: print("FAIL", w, flush=True)
-print("n", n, "hills", H, "least|B| hist (None = more than hills):", st, flush=True)
+if __name__ == "__main__":
+    rng = random.Random(int(sys.argv[3])); n = int(sys.argv[1]); H = int(sys.argv[2]); cnt = int(sys.argv[4])
+    st = {}; done = 0
+    while done < cnt:
+        w = rand_word(n, rng)
+        if len(hillstarts(w)) != H: continue
+        b, B = least(w, H); done += 1
+        st[b] = st.get(b, 0) + 1
+        if b is None: print("FAIL", w, flush=True)
+    print("n", n, "hills", H, "least|B| hist (None = more than hills):", st, flush=True)

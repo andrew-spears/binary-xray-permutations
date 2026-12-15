@@ -626,6 +626,12 @@ nodes = [
       example="z = 0, n = 13: 2 1 0 −1 2 1 0 −1 −2 1 0 −1 −2 has no working pair but B = {1, 5, 10} works.",
       evidence="Every [−2, 2] word up to n = 12 (three-hill words need only 2); the 12 hard words at n = 16 need exactly 3; the zero-run family for z ≤ 8 (n ≤ 29) needs exactly 3; 2 1 0 −1 (2 2 1 0 −1 −2 −2)^k 1 0 −1 −2 needs 3, 4 for k = 1, 2; 100 random words at n = 16–20 with 3–4 hills. No rule for which stones: one summit stone per hill works for only 119 of 246 two-hill words at n = 11.",
       refs="agents/marked/EXPLAINER.md §4–5; hillbound.py, zztau.py, hardtest.py, rnd3.py, summit.py"),
+    N("summitbox", "ideas", "One marked stone in each hill's summit interval always suffices", "disproved",
+      "For every valid word with letters in [−2, 2] and hills H_1, …, H_h, some B with exactly one stone in each summit interval S_i (from the last positive to the first negative letter of H_i) has τ(B) = 1.",
+      "For one hill the stones that work are exactly the summit interval. If several hills only needed one stone from each summit, in some combination, the search for B would be a finite box and a proof could look for an odd sum over the box. Claim (false): some combination of summit stones always works.",
+      example="1 1 2 1 0 −1 −1 1 0 −1 −2 −1 (n = 12): summits are stones 4–6 and 8–10; the working pairs are {2,3}×{8,9,10} and {4,5,6}×{11,12}, none inside the box.",
+      evidence="True for every [−2, 2] word with ≥ 2 hills up to n = 11, the 12 hard words at n = 16 and random words up to n = 24; fails for 4 of 945 words at n = 12. Recheck: cd agents/marked && python3 summit2.py all 11 (4 minutes); n = 12 in about 40 minutes.",
+      refs="agents/marked/REPORT.md (Summit transversals); summit2.py, summit12.txt"),
     N("bandmin", "ideas", "The fewest marked stones the band condition allows always suffice", "disproved",
       "For every valid D, if some B of size b satisfies the band condition e_q + 2·#(B before q) ∈ [0, 2b] for all q ∉ B, then some B of size b has τ(B) = 1.",
       "The band condition is necessary for τ(B) = 1, and for one marked stone it is also sufficient. If the smallest band-feasible size always worked, the number of marked stones would be a simple function of the word. Claim (false): the band minimum is always enough.",
@@ -1157,6 +1163,7 @@ e("hooksout", "onehigh", "related", "The part of the explicit family that is pro
 e("f4phase", "thirds", "related", "Turns the fixed-rows statement into one about tournaments with ties between three teams.", "unchecked")
 e("f4phase", "twocolour", "implies", "Two colours: inside each class games are decisive, so each class must be left transitive.")
 e("twocolour", "markedhills", "related", "The marked-stone version of the hill-by-hill question.", "unchecked")
+e("markedhills", "summitbox", "related", "A finite box of candidate sets; fails at n = 12.", "unchecked")
 e("markedhills", "bandmin", "related", "A simple guess for the least number of marked stones; fails at n = 12.", "unchecked")
 e("thirdsgap", "thirds", "related", "Other evenly spread row sets; each fails on a larger board.", "unchecked")
 e("padextreme", "transfer", "related", "The simplest way to feed the transfer; fails when the slack before the middle is large against the depth.", "unchecked")

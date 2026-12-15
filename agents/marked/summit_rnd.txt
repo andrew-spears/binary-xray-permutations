@@ -1,0 +1,3 @@
+random n 16 hills 3 {'some': 100} none-examples: []
+random n 20 hills 3 {'some': 60} none-examples: []
+random n 24 hills 4 {'some': 30} none-examples: []
