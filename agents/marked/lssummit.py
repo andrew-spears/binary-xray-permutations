@@ -16,6 +16,7 @@ while True:
     w = rand_word(n, rng)
     if len(hillstarts(w)) == H: break
 cur = score(w); best = cur
+if cur == 0: print("COUNTEREXAMPLE", w, flush=True); sys.exit()
 for it in range(steps):
     i, j = rng.sample(range(n), 2); v = list(w); v[i] += 1; v[j] -= 1; v = tuple(v)
     if not valid(v) or len(hillstarts(v)) < H: continue
