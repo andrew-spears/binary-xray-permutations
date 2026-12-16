@@ -42,6 +42,8 @@ Multiplying two such sums is like rolling two dice, $(x+x^2+\dots+x^6)^2$: pick 
 \end{aside}
 
 \section{The one nontrivial fact}
+\textbf{Why we need it.} $R(x)$ is a sum of $n!$ terms with no visible structure, so we cannot say anything about its coefficients directly. What we would like is a \emph{product} formula: a product can be expanded one factor at a time, read combinatorially (one factor per game, \S6), and evaluated by plugging values into each factor (\S7). Over $\mathbb{Z}$ there is no such formula for $R$ (it is a permanent; computing permanents is \#P-hard in general). There is one for its signed cousin, the determinant: $\sum_\sigma\operatorname{sgn}(\sigma)\,x^\sigma=\prod_{i<j}(x_j-x_i)$. The signs are the only obstruction, and mod 2 they disappear. So we trade exact counts for parities, and in return get $R\equiv\prod_{i<j}(x_i+x_j)$. That trade is why every later statement is about an \emph{odd} number of something. (Using the determinant over $\mathbb{Z}$ instead gives signed counts of solutions; those can cancel, and they vanish for some arrangements at $n=9$.)
+
 \begin{fact} Over $\mathbb{Z}$, $a(x)=\prod_{i<j}(x_i+x_j)$ is the generating function of tournaments by score vector. Modulo 2,
 \[a(x)=\prod_{i<j}(x_i+x_j)\;\equiv\;\prod_{i<j}(x_j-x_i)\;\equiv\;\sum_{\sigma\in S_n}x^{\sigma}=R(x)\pmod 2.\]
 \end{fact}
