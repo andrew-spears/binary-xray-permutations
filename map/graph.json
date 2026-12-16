@@ -7457,23 +7457,23 @@
   {
    "from": "jones22",
    "to": "pintwo",
-   "kind": "implies",
-   "status": "proved",
-   "why": "Two hills with letters in [−2, 2] is a special case."
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Gives the solvability part of this card; the odd count with two pinned stones is not covered."
   },
   {
    "from": "jones22",
    "to": "uni2",
-   "kind": "implies",
-   "status": "proved",
-   "why": "A special case."
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Gives the solvability part of this card; the odd count with one pinned stone is not covered."
   },
   {
    "from": "jones22",
    "to": "hill2",
-   "kind": "implies",
-   "status": "proved",
-   "why": "A special case."
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Overlaps: the hill2 words whose beginning and end also stay in [−2, 2]."
   },
   {
    "from": "jones22",
@@ -7500,15 +7500,15 @@
    "why": "I1 for every word removes the case 'last letter −1' with first letter ≥ 3; what is left starts ≥ 2 and ends ≤ −2."
   },
   {
-   "from": "anchor",
-   "to": "compchain",
+   "from": "compchain",
+   "to": "anchor",
    "kind": "related",
    "status": "unchecked",
    "why": "The chain needs the compatible form of the anchor at every step."
   },
   {
-   "from": "compchain",
-   "to": "chainany",
+   "from": "chainany",
+   "to": "compchain",
    "kind": "related",
    "status": "unchecked",
    "why": "The choice-free version of the chain; false at n = 5."
