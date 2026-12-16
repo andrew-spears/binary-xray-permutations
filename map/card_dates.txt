@@ -1,6 +1,7 @@
 # Written by build.py; see the comment there. id, first seen, status, since, previous status
 alivebox 2026-11-23T14:26Z disproved 2026-11-23T14:26Z -
 alivedom 2026-11-23T14:20Z disproved 2026-11-23T14:20Z -
+anchor 2026-12-16T22:21Z empirical 2026-12-16T22:21Z -
 anyposet 2026-11-24T00:44Z proved 2026-11-24T00:44Z -
 at 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
 blockinv 2026-11-23T15:35Z disproved 2026-11-23T15:35Z -
@@ -13,9 +14,11 @@ carry 2026-11-23T00:42Z open 2026-11-23T00:42Z -
 centralonly 2026-11-23T21:05Z disproved 2026-11-23T21:05Z -
 centre 2026-11-23T11:01Z proved 2026-11-23T11:01Z -
 centro 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
+chainany 2026-12-16T22:21Z disproved 2026-12-16T22:21Z -
 chainmachine 2026-11-24T04:01Z proved 2026-11-24T04:01Z -
 chainpeel 2026-11-23T00:42Z open 2026-11-23T00:42Z -
 closestpair 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
+compchain 2026-12-16T22:21Z empirical 2026-12-16T22:21Z -
 conj 2026-11-23T00:42Z open 2026-11-23T00:42Z -
 countglobal 2026-11-23T09:09Z disproved 2026-11-23T09:09Z -
 countmoves 2026-11-23T15:56Z disproved 2026-11-23T15:56Z -
@@ -55,6 +58,8 @@ inflation 2026-11-23T00:42Z proved 2026-11-23T00:42Z -
 interface 2026-11-23T11:40Z proved 2026-11-23T11:40Z -
 intervalorder 2026-11-24T00:36Z empirical 2026-11-24T00:36Z -
 ir 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
+jones22 2026-12-16T22:21Z proved 2026-12-16T22:21Z -
+jonesmin 2026-12-16T22:21Z proved 2026-12-16T22:21Z -
 l1 2026-11-23T13:35Z proved 2026-11-23T18:00Z empirical
 l1red 2026-11-23T14:54Z empirical 2026-11-23T14:54Z -
 l22sigma 2026-12-07T18:56Z disproved 2026-12-07T18:56Z -
