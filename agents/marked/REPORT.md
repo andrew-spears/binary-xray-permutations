@@ -72,6 +72,14 @@ Algebraic restatement (exact, no progress): for weights c_k, sum over B ∈ S_1�
 
 Recheck: `python3 summit2.py all 11` (~4 min); the n = 12 failures in ~40 min with `python3 summit2.py all 12`.
 
+## Hill-to-hill handoff rank (NOTHING)
+If τ(B_1 ∪ B_2) for two-hill words factored through a bounded state at the valley, the F_2-rank of the block
+τ({p, q}) (p in hill 1, q in hill 2) would stay bounded. It does not:
+- exhaustive, `python3 cross.py 12 2`: rank ≤ 3 for n ≤ 11, rank 4 for 13 of 927 words at n = 12 (`cross13.txt`);
+- random two-hill words (`crossrnd.py n count seed`, `crossrnd_*.txt`): rank up to 4 at n = 16, 6 at n = 20, 8 at n = 26.
+The pair data therefore carries a growing amount of information across the valley, which matches the non-local
+summit pairs above. A finite-state, hill-by-hill proof of the marked-stone bound would have to use far less than τ on pairs.
+
 ## Recheck (each < 10 min, from this directory)
 `python3 p1m.py`; `python3 marked.py verify 6`; `python3 band.py 10`; `python3 zztau.py 4`; `python3 hillbound.py 10`; `python3 centre.py 12`.
 
