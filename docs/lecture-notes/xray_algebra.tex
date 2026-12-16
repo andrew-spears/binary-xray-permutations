@@ -2,6 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,tikz,xcolor}
 \usepackage[most]{tcolorbox}
+\newtcolorbox{aside}[1][]{colback=white,colframe=black!35,boxrule=0.5pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fontupper=\small,#1}
 \definecolor{realc}{RGB}{15,110,86}\definecolor{fakec}{RGB}{200,60,50}
 \newcommand{\real}[1]{\textcolor{realc}{\underline{\textcolor{black}{#1}}}}\newcommand{\fake}[1]{\textcolor{fakec}{\underline{\textcolor{black}{#1}}}}
 \usetikzlibrary{arrows.meta}
@@ -24,6 +25,21 @@ A generating function stores counts as coefficients: the exponent is the quantit
 For us: rows and columns are chosen independently (two permutations), and a solution asks that row $+$ column of every stone equal its target. So the right object is
 \[R(x)=\sum_{\sigma\in S_n} x^{\sigma}\qquad\text{(generating function of row assignments)}\]
 multiplied by a copy of itself.
+\begin{aside}[colframe=realc!60]
+\textbf{Example ($n=3$).} $R(x)$ has $3!=6$ terms, one per way to give stones 1, 2, 3 the distinct rows $0,1,2$; the exponent of $x_k$ is stone $k$'s row.
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\foreach \i/\a/\b/\c/\m in {0/0/1/2/{x_2x_3^2},1/0/2/1/{x_2^2x_3},2/1/0/2/{x_1x_3^2},3/1/2/0/{x_1x_2^2},4/2/0/1/{x_1^2x_3},5/2/1/0/{x_1^2x_2}}{
+ \begin{scope}[xshift=\i*3.4cm]
+ \draw[step=1,black!40] (0,0) grid (1,3);
+ \foreach \k/\r in {1/\a,2/\b,3/\c}{\fill[realc!30] (0.5,\r+0.5) circle (0.38); \node[font=\scriptsize] at (0.5,\r+0.5) {\k};}
+ \node[font=\scriptsize] at (0.5,-0.7) {$\m$};
+ \end{scope}}
+\node[font=\scriptsize,anchor=east] at (-0.2,0.5) {row 0}; \node[font=\scriptsize,anchor=east] at (-0.2,2.5) {row 2};
+\end{tikzpicture}
+\end{center}
+Multiplying two such sums is like rolling two dice, $(x+x^2+\dots+x^6)^2$: pick one term from each factor and the exponents add.
+\end{aside}
 
 \section{The one nontrivial fact}
 \begin{fact} Over $\mathbb{Z}$, $a(x)=\prod_{i<j}(x_i+x_j)$ is the generating function of tournaments by score vector. Modulo 2,
@@ -40,6 +56,37 @@ Tag the rows with weights $u=(u_1,\dots,u_n)$: $a(ux)$ replaces $x_k$ by $u_kx_k
 \[a(ux)\,a(x)=\Big(\sum_\sigma u^\sigma x^\sigma\Big)\Big(\sum_\tau x^\tau\Big)=\sum_{\sigma,\tau}u^{\sigma}x^{\sigma+\tau}
 =\sum_{t} x^{t}\,F_t(u),\qquad F_t(u)=\sum_{\sigma\in\mathrm{Sol}(t)}u^{\sigma}.\]
 ($\sigma$ = rows, $\tau$ = columns, $\sigma+\tau=t$ = targets.)
+\begin{aside}[colframe=realc!60]
+\textbf{Example ($n=3$).} Take $\sigma=(1,0,2)$ from $a(ux)$ (the row copy, term $u_1u_3^2\,x_1x_3^2$) and $\tau=(0,2,1)$ from $a(x)$ (the column copy, term $x_2^2x_3$). Their product is $u_1u_3^2\;x_1^{1+0}x_2^{0+2}x_3^{2+1}=u_1u_3^2\,x_1x_2^2x_3^3$: stone $k$ goes to row $\sigma(k)$ and column $\tau(k)$, and the exponent of $x_k$ is its row $+$ column.
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\begin{scope}[xshift=1cm]
+ \draw[step=1,black!40] (0,0) grid (1,3);
+ \foreach \k/\r in {1/1,2/0,3/2}{\fill[realc!30] (0.5,\r+0.5) circle (0.38); \node[font=\scriptsize] at (0.5,\r+0.5) {\k};}
+ \node[font=\scriptsize] at (0.5,-0.8) {rows $\sigma$};
+\end{scope}
+\node at (3.2,1.5) {$+$};
+\begin{scope}[xshift=4.6cm,yshift=1cm]
+ \draw[step=1,black!40] (0,0) grid (3,1);
+ \foreach \k/\c in {1/0,2/2,3/1}{\fill[realc!30] (\c+0.5,0.5) circle (0.38); \node[font=\scriptsize] at (\c+0.5,0.5) {\k};}
+ \node[font=\scriptsize] at (1.5,-1.8) {columns $\tau$};
+\end{scope}
+\node at (9,1.5) {$=$};
+\begin{scope}[xshift=10cm]
+ \draw[step=1,black!40] (0,0) grid (3,3);
+ \foreach \k/\r/\c in {1/1/0,2/0/2,3/2/1}{\fill[realc!45] (\c+0.5,\r+0.5) circle (0.38); \node[font=\scriptsize] at (\c+0.5,\r+0.5) {\k};}
+ \node[font=\scriptsize] at (1.5,-0.8) {the placement};
+\end{scope}
+\node[font=\scriptsize,anchor=west,align=left] at (14,1.5) {\begin{tabular}{c|ccc}
+stone & 1 & 2 & 3\\\hline
+row & 1 & 0 & 2\\
+column & 0 & 2 & 1\\
+sum & 1 & 2 & 3
+\end{tabular}};
+\end{tikzpicture}
+\end{center}
+The sums $(1,2,3)$ are the targets, so this pair lands in the coefficient of $x^{(1,2,3)}$ and contributes $u_1u_3^2=u^\sigma$: it is one of the two solutions of the next section. Every pair $(\sigma,\tau)$ is a placement of \emph{some} target vector, counted in the coefficient of $x^{\sigma+\tau}$; e.g.\ $\sigma=\tau=(0,1,2)$ lands in $x^{(0,2,4)}$.
+\end{aside}
 
 \textbf{Existence test.} Different solutions have different row vectors $\sigma$, hence different monomials $u^\sigma$, so nothing cancels inside $F_t$:
 \[F_t\neq 0\text{ as a polynomial}\iff \text{a solution exists};\qquad F_t(u)\neq0\text{ for some }u\implies\text{a solution exists}.\]
