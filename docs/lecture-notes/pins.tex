@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\title{Pins, chains and hills\\\large the two-hill theorem for letters in $[-2,2]$}
+\author{Binary x-ray notes, part 2}\date{December 2026}
+\begin{document}\maketitle
+Conventions as in part 1: rows and columns $1,\dots,n$ from the bottom left, stone $k$ on a cell with $r+c=b_k$, letter $e_k=b_k-2k$, slack $\sigma_k=e_1+\dots+e_k$. This note works on the board directly, not with the machine.
+
+\section{Hills and mass}
+\begin{defn} A \emph{hill} is a maximal stretch of the word that first rises (letters $\ge0$) and then falls (letters $\le0$); a new hill starts at each positive letter that follows a negative one. For a stretch $A$ of letters, the \emph{positive mass} $P(A)$ is the sum of its positive letters (total climb) and the \emph{negative mass} $N(A)$ the sum of $|e|$ over its negative letters (total descent). So $\sigma_k=P(e_1\cdots e_k)-N(e_1\cdots e_k)$.\end{defn}
+Running example (two hills, colours; pins shaded, see \S3):
+\begin{center}\input{fig_bars3}\end{center}
+One hill is solved (card uni2), and tight cuts ($\sigma_k=0$ inside) split a word into independent pieces. So the first real case is two hills that share slack.
+
+\section{The chain lemma (taken as given)}
+\begin{lem}[chain] Let $b_1<\dots<b_k$ be targets, $r_1<\dots<r_k$ rows and $c_1<\dots<c_k$ columns. If the multisets $\{r_i+c_i-2i\}$ and $\{b_i-2i\}$ are equal, the number of ways to place the $k$ stones on these rows and columns is \emph{odd}, hence at least 1.\end{lem}
+Picture: pair the $i$-th free row with the $i$-th free column, a staircase. Each staircase cell has a letter $r_i+c_i-2i$; the condition says the staircase letters and the stones' letters agree as multisets. The staircase itself is a reference, not a solution. (Proof: the count mod 2 is a Littlewood--Richardson coefficient at an extreme of the dominance order, where it equals 1.)
+
+\section{Pinning}
+Pick a few stones $k_1<\dots<k_m$ (the \emph{pins}), put each on a cell of its line, and remove those rows and columns. The other stones must fill the rest; the chain lemma decides whether they can.
+
+\textbf{Step 1: leftover letters.} Renumber the free stones $1,2,\dots$. A stone after $j$ pins moves down $j$ places, so its letter rises by $2j$: leftover letter $u=e+2\cdot\#(\text{pins before it})$.
+
+\textbf{Step 2: the staircase letters.} A staircase cell's letter is the number of pinned rows below it plus the number of pinned columns to its left. So these letters only go up along the staircase, from 0 to at most $2m$. Two edge conditions follow at once: \emph{no negative letter before the first pin} (its $u$ would be $<0$) and \emph{no positive letter after the last pin} (its $u$ would be $>2m$).
+
+\textbf{Step 3: the cells are forced.} To make the staircase letters equal the sorted leftover letters, the raises must happen at the right moments. With $\beta_v=\#\{u<v\}$, put pinned rows at $\beta_1+1,\ \beta_3+2,\dots$ and pinned columns at $\beta_2+1,\ \beta_4+2,\dots$ (alternating row, column), and give pin $j$ the $j$-th pinned row and column.
+
+\textbf{Step 4: the only real condition.} Each pin's forced cell must lie on its own line.
+\begin{lem}[{mass rule; letters in $[-2,2]$}] Cut the word as $G_0\,k_1\,G_1\cdots k_m\,G_m$ with no negative letter in $G_0$ and no positive letter in $G_m$. All pins land on their lines $\iff N(G_j)=\sigma_{k_j}$ for every $j$: \emph{the descent of the gap after each pin equals the slack at the pin.}\end{lem}
+Intuition for pin 1: its row and column count the small leftover letters. Climbing before the pin makes few small letters (the cell stays low-left); every unit of descent in the gap after it becomes a small letter after the $+2$ shift and pushes the cell one step up or right. Balancing the two gives $\sigma_{k_1}=N(G_1)$. An error at one pin moves \emph{every} forced cell, since all cells depend on all leftover letters.
+
+\begin{center}
+\begin{minipage}{0.3\textwidth}\centering \input{fig_stair3}\\[2pt]{\small staircase, letters $1,1,1,1,2,2,3,3$}\end{minipage}\hfill
+\begin{minipage}{0.3\textwidth}\centering \input{fig_sol3}\\[2pt]{\small a completion (3 in all)}\end{minipage}\hfill
+\begin{minipage}{0.34\textwidth}\small Running example, pins at stones 2 and 10. Leftover letters $1\,|\,3\,2\,1\,1\,3\,2\,1$, sorted $1^4\,2^2\,3^2$; $\beta=0,4,6,8$; pinned rows $1,8$, columns $5,10$; cells $(1,5)$ and $(8,10)$ with sums $6=b_2$, $18=b_{10}$. Mass rule: $\sigma_2=3=N(\text{stones }3\text{--}9)$ and $\sigma_{10}=0=N(\varnothing)$.\end{minipage}
+\end{center}
+
+\section{The two-hill theorem}
+\begin{thm} Every valid word with letters in $[-2,2]$ and at most two hills is solvable, by an explicit construction.\end{thm}
+\emph{Recipe and proof.} Let $N_1$ be hill 1's descent.
+\begin{enumerate}
+\item Walk up hill 1's rise until the climb so far is $N_1$ or $N_1+1$. Pin that stone; call the excess $b\in\{0,1\}$.
+\item Pin the stone that comes after hill 2's last positive letter plus $b$ units of descent.
+\end{enumerate}
+Pin 2 has only descent after it, so its rule ($\sigma=$ remaining descent) holds automatically, as do the edge conditions. Pin 1's rule reads $P(k_1)=N_1+b$. Why it can be met: on a rise the climb moves in steps of at most 2, so it never skips two values in a row and hits $N_1$ or $N_1+1$; a fall always starts with $-1$, so pin 2 can swallow exactly $b=0$ or $b=1$. Then the chain lemma finishes. \qed
+
+\emph{Hill 1 hands hill 2 one bit, $b$.} The theorem covers 5{,}407 of the 11{,}144 two-hill words without a tight cut at $n=14$ that earlier theorems missed.
+
+\begin{ex}[the skip] $2\;2\;1\;0\;{-1}\;{-2}\;|\;1\;0\;{-1}\;{-2}$: $N_1=3$ but the climb goes $2,4$, skipping 3; so pin 1 is stone 2 with $b=1$, pin 2 is stone 10, cells $(2,4)$ and $(8,10)$; 5 completions.
+\begin{center}\input{fig_bars4}\qquad\raisebox{4mm}{\input{fig_sol4}}\end{center}\end{ex}
+
+\begin{aside}
+\textbf{Wrong choices on the running example, and what breaks.}\\
+Pin 1 at the top of the rise (stone 3): slack 4, but the gap can descend only 3; both cells miss ($6$ vs $7$, $19$ vs $18$).\\
+Pin 1 after a negative letter (stone 6): stone 5 keeps letter $-1<0$; no staircase letter is negative.\\
+Pin 2 before hill 2's climb (stone 6): stone 7's leftover letter is $1+2+2=5>4=2m$.\\
+Correct pin 1 but $b=0$ (pin 2 at stone 7): slack 3 vs descent 2; both cells off by one.
+\end{aside}
+
+\section{Three hills: where it gets hard}
+The equations chain from pin to pin: $\sigma_{k_1}=N(G_1)$, $\sigma_{k_2}=N(G_2)$, \dots\ On a \emph{fall} a $-2$ jumps the descent from $v-1$ to $v+1$, and it can skip exactly the value the next pin needs.
+\begin{center}\input{fig_barsT}\end{center}
+Pin 1 at stone 1 (slack 2) needs descent 2: hill 1 gives 1, so pin 2 sits just after hill 2's $-1$, at stone 9 (slack 2). Pin 2 then needs descent 2 before pin 3, which must come after stone 11; the word offers 0, then 1 (pin at 14), then 3 would need a pin past the end. Every choice of 2, 3 or 4 pins with the forced cells fails for this word. It is solvable (every word is, up to $n=22$); letting two neighbouring pins swap their rows fixes this one.
+
+\textbf{Open question.} Does the information one hill passes to the next stay bounded (like $b\in\{0,1\}$)? Bounded would give an induction over hills for the whole $[-2,2]$ class. Devin's first answer: a pin may have to \emph{wait} for a row or column created later, and across a run of $z$ zeros the wait grows like $z/3$ (re-pin every third zero), so the handoff is periodic rather than bounded.
+\end{document}
