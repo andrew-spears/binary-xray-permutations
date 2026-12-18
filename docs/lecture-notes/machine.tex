@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\title{The hole-pattern machine\\\large and the proof for letters $-1,0,1$}
+\author{Binary x-ray notes, part 1}\date{December 2026}
+\begin{document}\maketitle
+
+\section{Words}
+Rows and columns of the $n\times n$ board are numbered $1,\dots,n$ from the bottom left. A set $D=\{d_1<\dots<d_n\}$ of diagonals ($d=$ column $-$ row) becomes a list of \emph{targets} $b_k=d_k+n+1$: stone $k$ must sit on a cell with $r+c=b_k$.
+
+\begin{defn}
+The \emph{letter} of stone $k$ is $e_k=b_k-2k$: how far its line $r+c=b_k$ lies beyond the corner cell $(k,k)$. The \emph{word} is $e_1e_2\cdots e_n$, and the \emph{slack} after $k$ letters is $\sigma_k=e_1+\dots+e_k$. A word is \emph{legal} if $e_{k+1}\ge e_k-1$ (the targets increase), a \emph{beginning} if also every $\sigma_k\ge0$, and \emph{valid} if moreover $\sigma_n=0$.
+\end{defn}
+
+\begin{prop} $D$ satisfies Landau's condition $\iff$ its word is valid. \end{prop}
+\emph{Proof.} $\sigma_k=\sum_{i\le k}s_i-\binom k2$, where $s_i=d_i+n-i$ are the scores. \qed
+
+So the conjecture reads: \emph{every valid word has a solution.} Examples: the evenly spaced $D$ has word $0\,0\cdots0$; $D=\{-1,0,1\}$ has word $1\,0\,{-1}$. Running example for this note: $w=1\;1\;0\;{-1}\;0\;{-1}$ ($n=6$, targets $3,5,6,7,10,11$).
+
+\section{The machine}
+Place the stones one at a time in order of their targets. After $k$ stones we have used a set $R$ of $k$ rows and a set $C$ of $k$ columns. Only their \emph{shape} matters for the future:
+
+\begin{defn}[hole pattern] For a $k$-set $R=\{x_1>\dots>x_k\}$ let $\lambda(R)_i=$ the number of unused rows below $x_i$ $=x_i-(k+1-i)$, a partition. The \emph{pattern} after $k$ stones is $g=(\lambda(R)\mid\lambda(C))$, a pair of Young diagrams. $\varnothing=(-\mid-)$ means $R=C=\{1,\dots,k\}$.
+\end{defn}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\fill[black!8] (0,0) rectangle (6,2); \fill[black!8] (0,4) rectangle (6,5); \fill[black!8] (0,0) rectangle (3,6);
+\draw[step=1,black!40] (0,0) grid (6,6);
+\foreach \r/\c/\k in {1/2/1,2/3/2,5/1/3}{\fill[black!45] (\c-0.5,\r-0.5) circle (0.36); \node[font=\scriptsize,white] at (\c-0.5,\r-0.5) {\k};}
+\foreach \i in {1,...,6}{\node[font=\scriptsize] at (-0.5,\i-0.5) {\i};\node[font=\scriptsize] at (\i-0.5,-0.5) {\i};}
+\draw[fakec,thick] (6.3,2) -- (6.3,4); \node[font=\scriptsize,fakec,right] at (6.4,3) {2 free rows below row 5};
+\node[font=\small] at (3,-1.6) {after 3 stones};
+\begin{scope}[xshift=15cm,yshift=3.5cm]
+\yd{0}{0}{2}{0.8} \node at (2.4,-0.4) {$\mid$}; \node at (3.4,-0.4) {$-$};
+\node[font=\small] at (1.6,-2.2) {pattern $(2\mid-)$, 2 boxes};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small In the running example (solution: stones in rows $1,2,5,3,4,6$, columns $2,3,1,4,6,5$), after 3 stones the used rows are $\{1,2,5\}$ and the used columns $\{1,2,3\}$: row 5 has two free rows below it, so the pattern is $(2\mid-)$.}
+
+\begin{lem}[boxes = slack] The pattern after $k$ stones has exactly $\sigma_k$ boxes. \end{lem}
+\emph{Proof.} $|\lambda(R)|=\sum R-\binom{k+1}2$, the same for $C$, and $\sum R+\sum C=\sum_{i\le k}b_i=k(k+1)+\sigma_k$. \qed
+
+\begin{defn}[arrow, walk] $g\xrightarrow{e}h$ if from a placement with pattern $g$ the next stone, whose target is $2(k+1)+e$, can go on a free row and free column so that the new pattern is $h$. A \emph{walk} $g\xrightarrow{w}h$ follows the letters of $w$ one by one.
+\end{defn}
+
+The point: the arrow depends only on $g$ and the letter $e$, \emph{not on $k$ or $n$}. So there is one infinite graph (the machine), and every word, of any length, is a path of instructions through it.
+
+\begin{thm}[solutions are walks] $D$ has a solution $\iff \varnothing\xrightarrow{w}\varnothing$ for its word $w$. \end{thm}
+\emph{Proof.} Read a solution in target order. Conversely, ending on $\varnothing$ means the rows and columns used are exactly $1,\dots,n$. \qed
+
+\begin{center}
+\begin{tikzpicture}[scale=0.36]
+\newcommand{\pat}[3]{% x, lam rows, mu rows
+ \draw[black!60] (#1,0.9) -- (#1,-1.3);
+ \ifx&#2&\node[font=\scriptsize] at (#1-0.5,-0.2) {$-$};\else
+ \foreach \r [count=\i from 0] in {#2}{\foreach \c in {1,...,\r}{\draw (#1-0.25-\c*0.6,0.6-\i*0.6) rectangle ++(0.6,-0.6);}}\fi
+ \ifx&#3&\node[font=\scriptsize] at (#1+0.5,-0.2) {$-$};\else
+ \foreach \r [count=\i from 0] in {#3}{\foreach \c in {1,...,\r}{\draw (#1+0.25+\c*0.6-0.6,0.6-\i*0.6) rectangle ++(0.6,-0.6);}}\fi}
+\node at (0,-0.2) {$\varnothing$};
+\pat{5}{}{1} \pat{10}{}{1,1} \pat{15}{2}{} \pat{20}{1}{} \pat{25}{}{1}
+\node at (30,-0.2) {$\varnothing$};
+\foreach \a/\b/\l in {0.7/3.3/1, 6.2/8.3/1, 11.2/13.1/0, 15.6/18.4/{-1}, 20.6/23.3/0, 26.2/29.3/{-1}}{\draw[-{Stealth}] (\a,-0.2) -- (\b,-0.2) node[midway,above,font=\scriptsize] {$\l$};}
+\end{tikzpicture}
+
+{\small The walk of the running example. Box counts $1,2,2,1,1,0$ are the slacks.}
+\end{center}
+
+\subsection*{Reachable sets and cuts}
+For a beginning $x$, the \emph{reachable set} $\varnothing\cdot x$ is the set of patterns some walk can reach; for an ending $y$, the \emph{completion set} $y\cdot\varnothing$ is the set of patterns from which $y$ can finish on $\varnothing$. Then
+\[ w=xy \text{ is solvable} \iff \varnothing\cdot x\;\cap\; y\cdot\varnothing\neq\varnothing .\]
+Examples: $\varnothing\cdot(1\,1)=\{(2\mid-),(11\mid-),(-\mid2),(-\mid11)\}$, $\varnothing\cdot(2)=\{(2\mid-),(1\mid1),(-\mid2)\}$, $\varnothing\cdot(1\,1\,0)$ is all 5 patterns with 2 boxes.
+
+\textbf{Mirror law.} Rotating the board by $180^\circ$ reverses and negates the word ($\bar y$) and transposes both diagrams, so $y\cdot\varnothing=(\varnothing\cdot\bar y)^{T}$. Endings are beginnings in disguise.
+
+\section{Bounded slack: a finite check}
+If every slack of the word is at most $B$, every pattern on the way has at most $B$ boxes: a \emph{finite} part of the machine. Track the whole reachable set: the pair $(\varnothing\cdot x,\ \text{last letter})$ determines what can happen next, and there are finitely many such pairs. So ``every valid word with slacks $\le B$ is solvable, for every $n$'' is one finite search: explore all reachable sets and check that none is empty.
+\begin{aside}
+\textbf{Results.} Done by computer for $B\le16$ (Devin, 22{,}358 reachable sets at $B=16$), and for $B\le24$ via the universal cut states of the main notes (one implementation). This covers every $n\le 11$, and all lengths beyond as long as the slack stays small. The finite search cannot reach all $B$: that needs a description of the sets, which is what the rest of this note does for gentle letters.
+\end{aside}
+
+\section{Families and the step condition}
+To prove something for all slacks, guess for each $s$ a set $F(s)$ of patterns with $s$ boxes, fixed in advance, that is always reachable.
+\begin{defn} A family $F$ satisfies the \emph{step condition} for a set $L$ of letters if $F(0)\ni\varnothing$ and every pattern of $F(s+e)$ has an $e$-predecessor in $F(s)$, for all $e\in L$.\end{defn}
+\begin{lem} Then $F(\sigma(x))\subseteq\varnothing\cdot x$ for every beginning $x$ with letters in $L$. In particular, if $F(0)=\{\varnothing\}$, every valid word with letters in $L$ is solvable. \end{lem}
+\emph{Proof.} Induction on the length: a pattern in $F(\sigma(xe))$ has a predecessor in $F(\sigma(x))\subseteq\varnothing\cdot x$. \qed
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\foreach \x/\s in {0/2,4/3,8/3,12/2}{\draw[rounded corners,black!50] (\x-1,\s*0.8-0.45) rectangle (\x+1,\s*0.8+0.45); \node[font=\scriptsize] at (\x,\s*0.8) {$F(\s)$};}
+\draw[-{Stealth}] (1.05,1.6) -- (2.95,2.4) node[midway,above left,font=\scriptsize] {$1$};
+\draw[-{Stealth}] (5.05,2.4) -- (6.95,2.4) node[midway,above,font=\scriptsize] {$0$};
+\draw[-{Stealth}] (9.05,2.4) -- (10.95,1.6) node[midway,above right,font=\scriptsize] {$-1$};
+\node[font=\scriptsize,align=center] at (6,0.5) {every pattern in a box has a predecessor in the box before it,\\ so every pattern in the last box is reachable};
+\end{tikzpicture}
+\end{center}
+
+\section{Beads and parity classes}
+\textbf{Bead lines.} Encode a partition $\lambda$ by the set $M(\lambda)=\{\lambda_i-i: i\ge1\}\subset\mathbb Z$ (beads; all far-negative positions are beads, all far-positive ones empty). $\lambda_i$ = number of empty positions below the $i$-th bead. On the board: the bead line of the rows is the set of used rows measured from the next free index, $r-(k+1)$, with all rows $\le0$ counted as used.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\foreach \x in {-4,...,3}{\node[font=\scriptsize] at (\x,-0.7) {\x};}
+\foreach \x in {-4,-3,-2,1}{\fill (\x,0) circle (0.22);} \foreach \x in {-1,0,2,3}{\draw (\x,0) circle (0.22);}
+\node[font=\small,anchor=west] at (4,0) {$M(2)=\{1,-2,-3,\dots\}$: the bead at 1 has 2 holes below};
+\end{tikzpicture}
+\end{center}
+
+\begin{prop}[step in beads] Write a pattern as two bead lines $(A,N)=(M(\lambda),M(\mu))$. A step with letter $e$: put a new bead on an empty spot $p$ of $A$ and a new bead on an empty spot $q$ of $N$ with $p+q=e$, then shift both lines down by one. \end{prop}
+(This is the board rule: the new stone in row $r$, column $c$ with $r+c=2(k+1)+e$ sits at $p=r-(k+1)$, $q=c-(k+1)$; then $k$ increases.) Running example, letter 0 at stone 3: rows line of $\varnothing$, columns line of $(1,1)$ $=\{0,-1,-3,\dots\}$; take $p=2$, $q=-2$; after the shift the pattern is $(2\mid-)$. Backwards: the \emph{predecessors} of $(A,N)$ under $e$ remove a bead $p$ from $A+1$ and a bead $q=e-p$ from $N+1$.
+
+\textbf{Parity classes.} The 2-core charge of a partition is $a(\lambda)=\#\{\text{beads at even }p\ge0\}-\#\{\text{empty even }p<0\}$ (it records which staircase is left after removing all dominoes: $a(\varnothing)=0$, $a(1)=1$, $a(21)=-1$, $a(321)=2$). The class of a pattern is $c=a(\lambda)+a(\mu)$. Under a step the shift negates each charge and each new bead adds 1 if it sits at an odd place:
+\[ c' = -c + [p\text{ odd}] + [q\text{ odd}].\]
+So letters $\pm1$ send $c\mapsto1-c$, and the letter 0 sends $c\mapsto -c$ or $2-c$. Call a pattern with $s$ boxes \emph{central} if $c=s\bmod 2$, i.e.\ $c\in\{0,1\}$; $C(s)$ is the set of central patterns.
+
+\begin{center}\small
+\begin{tabular}{l|ccccccccccc}
+$s$ & 0&1&2&3&4&5&6&7&8&9&10\\\hline
+all patterns & 1&2&5&10&20&36&65&110&185&300&481\\
+central $C(s)$ & 1&2&4&8&16&28&48&80&133&212&332\\
+$G(s)$ (below) & 1&2&4&8&12&24&48&80&126&212&332
+\end{tabular}
+\end{center}
+
+\section{The theorem for letters $-1,0,1$}
+\begin{lem}[counting] A central pattern has a central predecessor under every letter $e\in\{-1,0,1\}$, except under $e=1$ when it is of the form $(\lambda\mid\lambda')$ (then it has no 1-predecessor at all).\end{lem}
+\emph{Proof for $e=0$ (the others are the same count).} A predecessor removes $p\in A+1$ and $-p\in N+1$. Take $p$ odd: in a large window of $2L$ odd positions, $A+1$ has $L+a$ beads at odd places and $-(N+1)$ has $L+b$, so by pigeonhole at least $a+b=c$ odd $p$ work, each giving class $2-c$. For even $p$ the window has $2L+1$ even places (0 is its own negative) and the count gives at least $1-c$ predecessors of class $-c$. A central pattern of class 1 uses an odd $p$ (class $2-1=1$), of class 0 an even $p$ (class 0). \qed
+
+The predecessor found might itself be a bad pattern (one with no way back further). There are very few of these:
+\begin{defn} $T(s)$: for $4\mid s$, the patterns $(\lambda\mid\lambda')$ and the ``doubled'' patterns (every box of both diagrams replaced by a $2\times2$ block, e.g.\ $(-\mid22)$, $(22\mid-)$); for $s=4m^2+1$, four patterns built from staircases ($m=1$: $(2\mid111),(11\mid3),(3\mid11),(111\mid2)$); otherwise empty. Let $G(s)=C(s)\setminus T(s)$. \end{defn}
+
+\begin{thm}[letters $-1,0,1$] $G$ satisfies the step condition for $\{-1,0,1\}$. Hence every valid word with letters in $\{-1,0,1\}$ is solvable, for every $n$. \end{thm}
+\emph{Proof outline.} By the counting lemma a central predecessor exists; the work is to avoid $T$. Bead bookkeeping shows that a pattern has \emph{at most one} predecessor in $T$, and that when its only central predecessors lie in $T$, the pattern is itself in $T$ (that is how $T(4m^2+1)$ is forced). The case analysis is in \texttt{agents/l1sets/REPORT.md} (refereed line by line by a second session). \qed
+
+\begin{aside}
+\textbf{Extensions (same method).} \emph{Theorem 0:} every valid word with all letters $\le1$ (any negative letters) is solvable; after a negative letter a slightly larger family $G^-(s)$ is used. \emph{Theorem 0$'$:} every valid word with no letter $\ge2$ before a letter $\le-2$ is solvable: cut just before the first high letter, so $x$ has letters $\le1$ and $\bar y$ has letters $\le1$; Theorem 0 and the mirror law put $(s\mid-)$ in both $\varnothing\cdot x$ and $y\cdot\varnothing$. Together with tight cuts and the unimodal theorems these cover 92\% of arrangements at $n=10$.
+
+\textbf{Where it stops.} For the letter 2 there is no family depending on the slack alone (and none on slack plus last letter): reachable sets after steep stretches depend on more history. That is the obstruction the other threads (universal cut states, weights, pins) attack.
+\end{aside}
+\end{document}
