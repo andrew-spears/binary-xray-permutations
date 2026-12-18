@@ -1,6 +1,7 @@
 # Instructions for agents (Devin, Claude, others)
 
 1. Read, in this order:
+   - `docs/lecture-notes/` (PDFs) for a readable introduction to the main threads: the machine, pins and hills, the F₄ tournament identity
    - `docs/notes.md` first if your work touches the machine route (hole patterns, words, reachable sets, families, cuts, weights, BRIDGE): it defines every concept of that route, with numbers that cards cite as "Notes 3.2"
    - `README.md`
    - `docs/claims-map-guide.md` (the principles; mandatory)

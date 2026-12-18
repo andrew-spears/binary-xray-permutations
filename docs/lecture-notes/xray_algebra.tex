@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,xcolor}
+\usepackage[most]{tcolorbox}
+\newtcolorbox{aside}[1][]{colback=white,colframe=black!35,boxrule=0.5pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fontupper=\small,#1}
+\definecolor{realc}{RGB}{15,110,86}\definecolor{fakec}{RGB}{200,60,50}
+\newcommand{\real}[1]{\textcolor{realc}{\underline{\textcolor{black}{#1}}}}\newcommand{\fake}[1]{\textcolor{fakec}{\underline{\textcolor{black}{#1}}}}
+\usetikzlibrary{arrows.meta}
+\newtheorem*{fact}{Fact}
+\newtheorem*{thm}{Theorem}
+\newcommand{\F}{\mathbb{F}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\title{Placements, tournaments and $\F_4$: the algebra behind Devin's \S1}
+\author{Binary x-ray notes, part 3}\date{December 2026}
+\begin{document}\maketitle
+
+\section{Setup}
+Rows and columns of the $n\times n$ board are numbered $0,\dots,n-1$ from the bottom left. Stone $k$ has a \emph{target} $t_k$ and must sit on a cell $(r_k,c_k)$ with $r_k+c_k=t_k$; all rows distinct, all columns distinct. A \emph{solution} is such a placement. Since the columns are forced by the rows ($c_k=t_k-r_k$), a solution is determined by its row permutation $\sigma$ ($\sigma(k)=r_k$).
+
+There is one dummy variable $x_k$ per \emph{stone}; its exponent records a coordinate of stone $k$. Write $x^{v}=\prod_k x_k^{v_k}$ for a vector $v$.
+
+\section{Generating functions in one line}
+A generating function stores counts as coefficients: the exponent is the quantity, the coefficient is how many objects have it. Multiplying two generating functions picks one term from each factor and \emph{adds} exponents, so
+\[\Big(\sum_a x^a\Big)\Big(\sum_b x^b\Big)=\sum_c \#\{(a,b): a+b=c\}\; x^c .\]
+For us: rows and columns are chosen independently (two permutations), and a solution asks that row $+$ column of every stone equal its target. So the right object is
+\[R(x)=\sum_{\sigma\in S_n} x^{\sigma}\qquad\text{(generating function of row assignments)}\]
+multiplied by a copy of itself.
+\begin{aside}[colframe=realc!60]
+\textbf{Example ($n=3$).} $R(x)$ has $3!=6$ terms, one per way to give stones 1, 2, 3 the distinct rows $0,1,2$; the exponent of $x_k$ is stone $k$'s row.
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\foreach \i/\a/\b/\c/\m in {0/0/1/2/{x_2x_3^2},1/0/2/1/{x_2^2x_3},2/1/0/2/{x_1x_3^2},3/1/2/0/{x_1x_2^2},4/2/0/1/{x_1^2x_3},5/2/1/0/{x_1^2x_2}}{
+ \begin{scope}[xshift=\i*3.4cm]
+ \draw[step=1,black!40] (0,0) grid (1,3);
+ \foreach \k/\r in {1/\a,2/\b,3/\c}{\fill[realc!30] (0.5,\r+0.5) circle (0.38); \node[font=\scriptsize] at (0.5,\r+0.5) {\k};}
+ \node[font=\scriptsize] at (0.5,-0.7) {$\m$};
+ \end{scope}}
+\node[font=\scriptsize,anchor=east] at (-0.2,0.5) {row 0}; \node[font=\scriptsize,anchor=east] at (-0.2,2.5) {row 2};
+\end{tikzpicture}
+\end{center}
+Multiplying two such sums is like rolling two dice, $(x+x^2+\dots+x^6)^2$: pick one term from each factor and the exponents add.
+\end{aside}
+
+\section{The one nontrivial fact}
+\textbf{Why we need it.} $R(x)$ is a sum of $n!$ terms with no visible structure, so we cannot say anything about its coefficients directly. What we would like is a \emph{product} formula: a product can be expanded one factor at a time, read combinatorially (one factor per game, \S6), and evaluated by plugging values into each factor (\S7). Over $\mathbb{Z}$ there is no such formula for $R$ (it is a permanent; computing permanents is \#P-hard in general). There is one for its signed cousin, the determinant: $\sum_\sigma\operatorname{sgn}(\sigma)\,x^\sigma=\prod_{i<j}(x_j-x_i)$. The signs are the only obstruction, and mod 2 they disappear. So we trade exact counts for parities, and in return get $R\equiv\prod_{i<j}(x_i+x_j)$. That trade is why every later statement is about an \emph{odd} number of something. (Using the determinant over $\mathbb{Z}$ instead gives signed counts of solutions; those can cancel, and they vanish for some arrangements at $n=9$.)
+
+\begin{fact} Over $\mathbb{Z}$, $a(x)=\prod_{i<j}(x_i+x_j)$ is the generating function of tournaments by score vector. Modulo 2,
+\[a(x)=\prod_{i<j}(x_i+x_j)\;\equiv\;\prod_{i<j}(x_j-x_i)\;\equiv\;\sum_{\sigma\in S_n}x^{\sigma}=R(x)\pmod 2.\]
+\end{fact}
+\emph{Tournament reading.} Expanding $\prod(x_i+x_j)$ chooses a winner of every game $\{i,j\}$; the exponent of $x_k$ is player $k$'s number of wins. A score vector that is a permutation of $(0,\dots,n-1)$ comes from exactly one tournament, the transitive one (a ranking); every other score vector comes from an even number of tournaments. So mod 2 only rankings, i.e.\ permutations, survive.
+
+\emph{Algebra reading.} $\prod_{i<j}(x_j-x_i)=\det\big[x_i^{\,j}\big]=\sum_\sigma \operatorname{sgn}(\sigma)x^\sigma$ (Vandermonde: the determinant vanishes whenever $x_i=x_j$, so it is divisible by every $x_j-x_i$, and the degrees match). Mod 2 signs disappear, so the determinant equals the permanent $\sum_\sigma x^\sigma$. This is the only place characteristic 2 is needed.
+
+Example $n=3$: $a(x)=x_1^2x_2+x_1^2x_3+x_1x_2^2+x_1x_3^2+x_2^2x_3+x_2x_3^2+2x_1x_2x_3$; the last term (the two cyclic tournaments) vanishes mod 2, leaving the $3!=6$ permutations.
+
+\section{Encoding solutions}
+Tag the rows with weights $u=(u_1,\dots,u_n)$: $a(ux)$ replaces $x_k$ by $u_kx_k$. Mod 2,
+\[a(ux)\,a(x)=\Big(\sum_\sigma u^\sigma x^\sigma\Big)\Big(\sum_\tau x^\tau\Big)=\sum_{\sigma,\tau}u^{\sigma}x^{\sigma+\tau}
+=\sum_{t} x^{t}\,F_t(u),\qquad F_t(u)=\sum_{\sigma\in\mathrm{Sol}(t)}u^{\sigma}.\]
+($\sigma$ = rows, $\tau$ = columns, $\sigma+\tau=t$ = targets.)
+\begin{aside}[colframe=realc!60]
+\textbf{Example ($n=3$).} Take $\sigma=(1,0,2)$ from $a(ux)$ (the row copy, term $u_1u_3^2\,x_1x_3^2$) and $\tau=(0,2,1)$ from $a(x)$ (the column copy, term $x_2^2x_3$). Their product is $u_1u_3^2\;x_1^{1+0}x_2^{0+2}x_3^{2+1}=u_1u_3^2\,x_1x_2^2x_3^3$: stone $k$ goes to row $\sigma(k)$ and column $\tau(k)$, and the exponent of $x_k$ is its row $+$ column.
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\begin{scope}[xshift=1cm]
+ \draw[step=1,black!40] (0,0) grid (1,3);
+ \foreach \k/\r in {1/1,2/0,3/2}{\fill[realc!30] (0.5,\r+0.5) circle (0.38); \node[font=\scriptsize] at (0.5,\r+0.5) {\k};}
+ \node[font=\scriptsize] at (0.5,-0.8) {rows $\sigma$};
+\end{scope}
+\node at (3.2,1.5) {$+$};
+\begin{scope}[xshift=4.6cm,yshift=1cm]
+ \draw[step=1,black!40] (0,0) grid (3,1);
+ \foreach \k/\c in {1/0,2/2,3/1}{\fill[realc!30] (\c+0.5,0.5) circle (0.38); \node[font=\scriptsize] at (\c+0.5,0.5) {\k};}
+ \node[font=\scriptsize] at (1.5,-1.8) {columns $\tau$};
+\end{scope}
+\node at (9,1.5) {$=$};
+\begin{scope}[xshift=10cm]
+ \draw[step=1,black!40] (0,0) grid (3,3);
+ \foreach \k/\r/\c in {1/1/0,2/0/2,3/2/1}{\fill[realc!45] (\c+0.5,\r+0.5) circle (0.38); \node[font=\scriptsize] at (\c+0.5,\r+0.5) {\k};}
+ \node[font=\scriptsize] at (1.5,-0.8) {the placement};
+\end{scope}
+\node[font=\scriptsize,anchor=west,align=left] at (14,1.5) {\begin{tabular}{c|ccc}
+stone & 1 & 2 & 3\\\hline
+row & 1 & 0 & 2\\
+column & 0 & 2 & 1\\
+sum & 1 & 2 & 3
+\end{tabular}};
+\end{tikzpicture}
+\end{center}
+The sums $(1,2,3)$ are the targets, so this pair lands in the coefficient of $x^{(1,2,3)}$ and contributes $u_1u_3^2=u^\sigma$: it is one of the two solutions of the next section. Every pair $(\sigma,\tau)$ is a placement of \emph{some} target vector, counted in the coefficient of $x^{\sigma+\tau}$; e.g.\ $\sigma=\tau=(0,1,2)$ lands in $x^{(0,2,4)}$.
+\end{aside}
+
+\textbf{Existence test.} Different solutions have different row vectors $\sigma$, hence different monomials $u^\sigma$, so nothing cancels inside $F_t$:
+\[F_t\neq 0\text{ as a polynomial}\iff \text{a solution exists};\qquad F_t(u)\neq0\text{ for some }u\implies\text{a solution exists}.\]
+The weights matter: at $u=(1,\dots,1)$, $F_t(1)$ is just the number of solutions mod 2, and an even number of solutions gives 0.
+
+\section{Example: $n=3$, $t=(1,2,3)$}
+Expanding the product game by game (Section 6), the coefficient of $x_1x_2^2x_3^3$ is
+\[(u_1+u_2)(u_2+u_3)u_3+(u_1+u_3)u_2u_3=\fake{2u_1u_2u_3}+\real{u_1u_3^2}+\real{u_2^2u_3}+\fake{2u_2u_3^2}\equiv u_1^{1}u_2^{0}u_3^{2}+u_1^{0}u_2^{2}u_3^{1}.\]
+\begin{tcolorbox}[colback=white,colframe=fakec!60,boxrule=0.5pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fontupper=\small]
+\textcolor{realc}{\textbf{Green}}: real placements. \textcolor{fakec}{\textbf{Red}}: fake placements, which cancel mod 2. Over $\mathbb{Z}$, $a(x)$ sums over \emph{all} tournaments, so each term pairs a row tournament (exponents of $u$) with a column tournament. A 3-cycle has win vector $(1,1,1)$, not a permutation: $2u_1u_2u_3$ is rows $(1,1,1)$, columns $(0,1,2)$, i.e.\ every stone on its correct diagonal but all in row 1; $2u_2u_3^2$ puts all in column 1. The 2 counts the two orientations of the cycle. Reversing a 3-cycle keeps the scores, so fake terms always come in pairs.
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\foreach \ox/\cells in {0/{0/1/1,1/1/2,2/1/3}, 5/{1/0/1,1/1/2,1/2/3}}{
+ \draw[step=1] (\ox,0) grid (\ox+3,3);
+ \foreach \c/\r/\k in \cells { \fill[fakec!25] (\ox+\c+0.5,\r+0.5) circle (0.38); \node[font=\scriptsize] at (\ox+\c+0.5,\r+0.5) {\k}; }
+}
+\node[font=\scriptsize] at (1.5,-0.6) {all in row 1}; \node[font=\scriptsize] at (6.5,-0.6) {all in column 1};
+\begin{scope}[xshift=10.5cm,yshift=0.2cm,every node/.style={circle,draw,inner sep=1pt,font=\scriptsize}]
+ \node (a1) at (0,2.4) {1}; \node (a2) at (2.2,2.4) {2}; \node (a3) at (1.1,0.4) {3};
+ \draw[-{Stealth}] (a1)--(a2); \draw[-{Stealth}] (a2)--(a3); \draw[-{Stealth}] (a3)--(a1);
+ \node (b1) at (3.8,2.4) {1}; \node (b2) at (6,2.4) {2}; \node (b3) at (4.9,0.4) {3};
+ \draw[-{Stealth}] (b2)--(b1); \draw[-{Stealth}] (b3)--(b2); \draw[-{Stealth}] (b1)--(b3);
+\end{scope}
+\node[font=\scriptsize] at (13.5,-0.6) {the two 3-cycles};
+\end{tikzpicture}
+\end{center}
+\end{tcolorbox}
+Two solutions, with rows $(1,0,2)$ and $(0,2,1)$ (columns $t-$rows $=(0,2,1)$ and $(1,0,2)$). Their sum is $\equiv0$ at $u=1$, but $F_t(1,1,\omega)=\omega^2+\omega=1\neq0$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\foreach \ox/\cells in {0/{0/1/1,2/0/2,1/2/3}, 5/{1/0/1,0/2/2,2/1/3}}{
+ \draw[step=1] (\ox,0) grid (\ox+3,3);
+ \foreach \c/\r/\k in \cells { \fill[gray!35] (\ox+\c+0.5,\r+0.5) circle (0.36); \node at (\ox+\c+0.5,\r+0.5) {\small \k}; }
+ \foreach \i in {0,1,2}{ \node[font=\scriptsize] at (\ox-0.35,\i+0.5) {\i}; \node[font=\scriptsize] at (\ox+\i+0.5,-0.4) {\i}; }
+}
+\node at (1.5,-1.2) {\small rows $(1,0,2)$}; \node at (6.5,-1.2) {\small rows $(0,2,1)$};
+\begin{scope}[xshift=11.2cm,yshift=0.2cm,every node/.style={circle,draw,inner sep=1.5pt,font=\small}]
+ \node (a1) at (0,2.4) {1}; \node (a2) at (2.2,2.4) {2}; \node (a3) at (1.1,0.4) {3};
+ \draw[dashed] (a1)--(a2); \draw[dashed] (a2)--(a3); \draw[-{Stealth}] (a3)--(a1);
+ \node (b1) at (4,2.4) {1}; \node (b2) at (6.2,2.4) {2}; \node (b3) at (5.1,0.4) {3};
+ \draw[-{Stealth}] (b2)--(b1); \draw[dashed] (b1)--(b3); \draw[-{Stealth}] (b3)--(b2);
+\end{scope}
+\node at (14.2,-1.2) {\small tournaments, scores $(1,2,3)$};
+\end{tikzpicture}
+
+{\small Left: the two solutions (stone numbers in their cells). Right: arrow = winner $\to$ loser, dashed = draw.}
+\end{center}
+
+\section{Second reading: tournaments with draws}
+Group the factors of $a(ux)a(x)=\prod_{i<j}(u_ix_i+u_jx_j)(x_i+x_j)$ by game:
+\[(u_ix_i+u_jx_j)(x_i+x_j)=u_i\,x_i^2+(u_i+u_j)\,x_ix_j+u_j\,x_j^2 .\]
+The three terms are: $i$ wins (2 points), draw (1 each), $j$ wins. Note where a draw comes from: $x_ix_j$ arises in two ways, $u_ix_i\cdot x_j$ ($i$ took the point in the row copy, $j$ in the column copy) and $u_jx_j\cdot x_i$ (the reverse), with weights $u_i$ and $u_j$. If $u_i=u_j$ the two ways have equal weight and cancel mod 2: that is why same-coloured players cannot draw. Collecting by tournament: \emph{each tournament with scores $t$ contributes the product over its games of $u_i$ ($i$ won), $u_j$ ($j$ won) or $u_i+u_j$ (draw)}, and $F_t(u)$ is the sum of these products. So $F_t(u)$ is also a \emph{weighted} count of tournaments with draws and score vector $t$. This is the same coefficient expanded per game instead of per stone, not a new fact.
+
+\section{Colours in $\F_4$}
+$\F_4=\{0,1,\omega,\omega^2\}$ with $\omega^2=\omega+1$; its nonzero elements are the cube roots of 1 ($u^3=1$), and $1+\omega+\omega^2=0$. Give each player a colour $u_k\in\{1,\omega,\omega^2\}$ and substitute $x_i=u_iy_i$:
+\begin{itemize}
+\item win: $u_ix_i^2=u_i^3y_i^2=y_i^2$ (weight 1);
+\item draw: $(u_i+u_j)x_ix_j=(u_i+u_j)u_iu_j\,y_iy_j$, which is $0$ if $u_i=u_j$ and $1$ otherwise (two different cube roots sum to the third, and $1\cdot\omega\cdot\omega^2=1$).
+\end{itemize}
+So, in the variables $y$,
+\[a(ux)a(x)=\prod_{i<j}\big(y_i^2+[u_i\neq u_j]\,y_iy_j+y_j^2\big)=\sum_t\tau_t(u)\,y^t,\]
+where $\tau_t(u)\in\{0,1\}$ is the parity of the number of tournaments with scores $t$ in which every draw is between different colours. On the other hand $x^t=\big(\prod_k u_k^{t_k}\big)y^t$, so $a(ux)a(x)=\sum_t F_t(u)\prod_ku_k^{t_k}\,y^t$. Comparing coefficients:
+\begin{thm}[Devin's Theorem 1] $\displaystyle F_t(u)=\tau_t(u)\prod_k u_k^{-t_k}$. In particular $F_t(u)\neq0\iff\tau_t(u)=1$.\end{thm}
+The factor $\prod u_k^{-t_k}$ only undoes the substitution; it is never 0. Equivalently: every tournament without a same-colour draw has the same weight $\prod_k u_k^{-t_k}$, and every other tournament has weight 0 (a factor $u_i+u_i=0$).
+
+\emph{Why $\F_4$.} In any field of characteristic 2 the draw weight $u_i+u_j$ vanishes exactly when $u_i=u_j$. What $\F_4$ adds is that after rescaling every surviving weight is exactly 1, so $F_t(u)$ becomes the parity of a \emph{set} of tournaments. In larger fields the draw weights are other field elements.
+
+\emph{Check} ($t=(1,2,3)$): $\prod u_k^{-t_k}=u_1^{-1}u_2^{-2}u_3^{-3}=u_1^2u_2$, and $F_t=u_1u_3^2+u_2^2u_3=u_1^2u_2\,(v+v^2)$ with $v=u_1u_2u_3$; $v+v^2$ is $0$ for $v=1$ and $1$ otherwise. So $\tau_t=1$ for 18 of the 27 colourings.
+
+\section{The chain}
+\begin{enumerate}
+\item Solutions of $t$ $\leftrightarrow$ monomials of $F_t(u)$ (generating functions).
+\item $F_t(u)\neq0$ for some $u$ $\Rightarrow$ a solution exists.
+\item Mod 2, $R(x)=\prod(x_i+x_j)$, so $F_t$ is a coefficient of a product over games.
+\item For a colouring $u\in\{1,\omega,\omega^2\}^n$: $F_t(u)\neq0\iff$ the number of tournaments with scores $t$ and draws only between different colours is odd.
+\end{enumerate}
+\textbf{Colouring form of the conjecture.} For every valid $t$ some 3-colouring gives an odd number of such tournaments. This implies the conjecture (it is a stronger statement); tested for $n\le15$.
+\end{document}

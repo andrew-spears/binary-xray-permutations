@@ -1,0 +1,12 @@
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,xcolor}
+\usepackage[most]{tcolorbox}
+\usetikzlibrary{arrows.meta}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}\newtheorem{defn}[thm]{Definition}\newtheorem{ex}[thm]{Example}
+\newcommand{\F}{\mathbb{F}}
+\definecolor{realc}{RGB}{15,110,86}\definecolor{fakec}{RGB}{200,60,50}\definecolor{pinc}{RGB}{216,90,48}\definecolor{hillA}{RGB}{29,158,117}\definecolor{hillB}{RGB}{127,119,221}
+\newtcolorbox{aside}[1][]{colback=white,colframe=black!35,boxrule=0.5pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fontupper=\small,#1}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+% young diagram: \yd{x}{y}{rows list}{cell}
+\newcommand{\yd}[4]{\foreach \r [count=\i from 0] in {#3}{\foreach \c in {1,...,\r}{\draw (#1+\c*#4-#4,#2-\i*#4) rectangle ++(#4,-#4);}}}
