@@ -13,6 +13,7 @@ carry 2026-11-23T00:42Z open 2026-11-23T00:42Z -
 centralonly 2026-11-23T21:05Z disproved 2026-11-23T21:05Z -
 centre 2026-11-23T11:01Z proved 2026-11-23T11:01Z -
 centro 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
+chainbound 2026-12-14T03:54Z disproved 2026-12-14T03:54Z -
 chainmachine 2026-11-24T04:01Z proved 2026-11-24T04:01Z -
 chainpeel 2026-11-23T00:42Z open 2026-11-23T00:42Z -
 closestpair 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -

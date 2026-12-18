@@ -1,0 +1,1 @@
+n=14: 28606 words; cobweb with isolated crossings fails on 0
