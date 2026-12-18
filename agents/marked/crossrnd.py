@@ -5,6 +5,8 @@ from hillrule import hillstarts
 from rank import rank2
 from rnd3 import rand_word
 n, cnt, seed = map(int, sys.argv[1:4]); rng = random.Random(seed); st = {}; done = 0
+if cnt > 0 and n < 8:
+    sys.exit("Two hills without a tight cut require length at least 8")
 while done < cnt:
     w = rand_word(n, rng); H = hillstarts(w)
     if len(H) != 2: continue
