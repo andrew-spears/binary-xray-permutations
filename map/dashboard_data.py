@@ -36,7 +36,7 @@ ROUTES = [
          summary="Whether the number of ways to place some of the stones is odd is given by a Littlewood–Richardson number (proved). An odd count is not zero, so this proves solvability for the rising-then-falling families and for words with one hill.",
          gap="A rule that names the stones to fix. In tests every arrangement has a split with odd counts, but no rule finds it, and the parity statements tried for a general middle each have a counterexample.",
          key="paritylr uni2 uni4 hill2 pintwo threehill freeend rrsplit oddsplit thirds",
-         nodes="paritylr oddsplit rrsplit uni2 uni4 pintwo l22sigma threehill freeend transfer hill2 hybridplain padextreme oddbridge oddprefix lrpos thirds rowhalf f4phase thirdsgap"),
+         nodes="paritylr oddsplit rrsplit uni2 uni4 pintwo l22sigma threehill freeend transfer hill2 hybridplain padextreme oddbridge oddprefix lrpos thirds rowhalf f4phase thirdsgap twocolour markedhills bandmin summitbox"),
     dict(id="shorten", name="Shortening induction", state="active",
          summary="Every arrangement except the evenly spaced one comes from a shorter one by one of three operations (proved). So the conjecture is equivalent to: each operation keeps solvability. The form about sets of hole patterns is false; the form about the number of solutions holds in tests.",
          gap="A proof that each operation never lowers the number of solutions. It is proved only at cuts of slack at most 1.",

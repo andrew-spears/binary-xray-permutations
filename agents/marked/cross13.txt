@@ -1,0 +1,7 @@
+n 6 rank hist {} rank-1 examples (word, rows used, cols used): []
+n 7 rank hist {} rank-1 examples (word, rows used, cols used): []
+n 8 rank hist {2: 1, 1: 1} rank-1 examples (word, rows used, cols used): [((2, 1, 0, -1, 1, 0, -1, -2), [1, 2, 3], [6, 7, 8])]
+n 9 rank hist {2: 11, 1: 1} rank-1 examples (word, rows used, cols used): [((2, 1, 0, -1, 0, 1, 0, -1, -2), [1, 4], [6, 9])]
+n 10 rank hist {2: 52, 3: 7, 1: 1} rank-1 examples (word, rows used, cols used): [((2, 1, 0, -1, 0, 0, 1, 0, -1, -2), [1, 2, 3], [8, 9, 10])]
+n 11 rank hist {2: 188, 3: 52, 1: 6} rank-1 examples (word, rows used, cols used): [((1, 2, 1, 0, -1, 0, -1, 1, 0, -1, -2), [2, 3, 4], [9, 10, 11]), ((2, 1, 0, -1, 0, 2, 1, 0, -1, -2, -2), [1, 2, 3], [8, 9, 10]), ((2, 1, 0, -1, 1, 0, 1, 0, -1, -2, -1), [1, 2, 3], [8, 9, 10])]
+n 12 rank hist {2: 645, 3: 252, 1: 17, 4: 13} rank-1 examples (word, rows used, cols used): [((1, 0, 2, 1, 0, -1, 0, -1, 1, 0, -1, -2), [3, 4, 5], [10, 11, 12]), ((1, 1, 2, 1, 0, -1, -1, -1, 1, 0, -1, -2), [3, 4, 5], [10, 11, 12]), ((1, 2, 1, 0, -1, -1, 1, 1, 0, -1, -2, -1), [2, 3, 4], [9, 10, 11])]
