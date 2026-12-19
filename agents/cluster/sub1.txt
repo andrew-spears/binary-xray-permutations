@@ -1,0 +1,11 @@
+639 test words
+L<=2: sizes [1, 8, 140, 0], failures 1
+   2 1 0 -1 2 2 1 0 -1 -2 -2 2 2 1 0 -1 -2 -2 2 2 1 0 -1 -2 -2 1 0 -1 -2
+L<=1: sizes [1, 8, 0, 0], failures 405
+   2 1 0 -1 0 0 2 1 0 -1 -2 0 1 0 -1 -2
+   2 1 0 -1 0 2 1 0 -1 -2 0 0 1 0 -1 -2
+   2 1 0 -1 0 2 1 0 -1 -2 0 1 0 0 -1 -2
+single: sizes [1, 7, 88, 1122], failures 0
+c<=1: sizes [1, 6, 38, 250], failures 0
+E>0: sizes [1, 7, 125, 2203], failures 0
+single,c<=1: sizes [1, 6, 38, 250], failures 0

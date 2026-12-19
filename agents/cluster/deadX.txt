@@ -1,0 +1,1 @@
+c<=1 X test {'words': 39, 'X states': 291, 'losing X': 0, 'X not in closure of starts': 0}
