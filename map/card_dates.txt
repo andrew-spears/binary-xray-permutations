@@ -4,6 +4,7 @@ alivedom 2026-11-23T14:20Z disproved 2026-11-23T14:20Z -
 anchor 2026-12-16T22:21Z empirical 2026-12-16T22:21Z -
 anyposet 2026-11-24T00:44Z proved 2026-11-24T00:44Z -
 at 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
+band33 2026-12-19T23:18Z proved 2026-12-19T23:18Z -
 bandmin 2026-12-15T04:09Z disproved 2026-12-15T04:09Z -
 blockinv 2026-11-23T15:35Z disproved 2026-11-23T15:35Z -
 blocktypes 2026-11-23T17:46Z empirical 2026-11-23T17:46Z -
@@ -42,6 +43,7 @@ fibre 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
 fixedpoint 2026-11-23T00:42Z proved 2026-11-23T00:42Z -
 flip 2026-11-23T13:53Z disproved 2026-11-23T14:11Z empirical
 forcing 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
+frame3 2026-12-19T23:18Z proved 2026-12-19T23:18Z -
 freeend 2026-11-23T19:17Z proved 2026-11-23T19:17Z -
 g1 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
 goodall 2026-12-07T18:56Z empirical 2026-12-07T18:56Z -
@@ -172,6 +174,8 @@ upone 2026-11-23T18:19Z proved 2026-11-23T18:50Z empirical
 ustatenbr 2026-12-06T23:38Z disproved 2026-12-06T23:38Z -
 vexillary 2026-11-24T00:36Z disproved 2026-11-24T00:36Z -
 weighted 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
+wrap3 2026-12-19T23:18Z proved 2026-12-19T23:18Z -
+wrap4any 2026-12-19T23:18Z disproved 2026-12-19T23:18Z -
 youngtail 2026-11-23T20:26Z disproved 2026-11-23T20:26Z -
 zerodim 2026-12-02T20:10Z empirical 2026-12-02T20:10Z -
 zeromix 2026-11-23T17:30Z empirical 2026-11-23T17:30Z -

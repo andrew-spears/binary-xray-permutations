@@ -201,7 +201,9 @@ T1.cross = q => !T1.nocross(q);
 // the most central arrangement: every diagonal from -floor(n/2) to floor(n/2), without 0 when n is even
 T1.centre = q => { const n = q.length, h = n >> 1; let d = -h; return diag(q).every(x => { if (d === 0 && n % 2 === 0) d++; return x === d++; }); };
 T1.l22 = q => mx(q) <= 2 && mn(q) >= -2;
-T1.proved = q => T1.nocross(q) || T1.uni(q) || T1.hill(q) || T1.l22(q) || T1.centre(q);
+T1.band33 = q => mx(q) <= 3 && mn(q) >= -3;
+T1.lift3 = q => { const i = q.findIndex(e => e >= 3); return i < 0 || !q.slice(i).some(e => e <= -3); };
+T1.proved = q => T1.lift3(q) || T1.band33(q) || T1.centre(q);
 const maxSlack = w => { let s = 0, m = 0; for (const e of w) { s += e; m = Math.max(m, s); } return m; };
 const whole = f => w => pieces(w).length === 1 && f(w);
 const FAM_TESTS = { all: w => true, tight: w => pieces(w).length > 1, notight: w => pieces(w).length === 1,
@@ -211,10 +213,11 @@ const FAM_TESTS = { all: w => true, tight: w => pieces(w).length > 1, notight: w
   centre: T1.centre, slack16: w => maxSlack(w) <= 16, sym: w => w.every((e, i) => e === -w[w.length - 1 - i]) };
 function why(q) { if (T1.even(q)) return q.length === 1 ? "a stone at its evenly spaced place" : "evenly spaced"; if (T1.l1(q)) return "every stone within one mark of evenly spaced";
   if (T1.upone(q)) return "no high stone, or no low stone"; if (T1.nocross(q)) return "every low stone comes before every high stone";
-  if (T1.uni(q)) return "rises then falls with small letters"; if (T1.hill(q)) return "a gentle beginning, one hill, a gentle end"; if (T1.l22(q)) return "every letter between −2 and 2 (outside proof)"; if (T1.centre(q)) return "the most central arrangement"; return null; }
+  if (T1.uni(q)) return "rises then falls with small letters"; if (T1.hill(q)) return "a gentle beginning, one hill, a gentle end"; if (T1.l22(q)) return "every letter between −2 and 2 (outside proof)";
+  if (T1.band33(q)) return "every letter between −3 and 3"; if (T1.lift3(q)) return "no letter ≥ 3 before a letter ≤ −3"; if (T1.centre(q)) return "the most central arrangement"; return null; }
 const WC = {}; const W = n => WC[n] ||= words(n);
 // seg: which part of the coverage bar an arrangement belongs to
-const SEG = [["rest", "In no proved family (solvable by computer search)", "var(--em)", .85], ["shape", "Rises then falls, one hill, or most central", "var(--pr)", .5], ["nocross", "No high stone before a low stone", "var(--pr)", 1], ["tight", "Splits at tight cuts into proved pieces", "var(--pr)", .72]];
+const SEG = [["rest", "Outside the listed families (solvable by computer search)", "var(--em)", .85], ["shape", "Two-unit gluing, letters in [−3, 3], or most central", "var(--pr)", .5], ["nocross", "No high stone before a low stone", "var(--pr)", 1], ["tight", "Splits at tight cuts into proved pieces", "var(--pr)", .72]];
 function seg(w) { const P = pieces(w); if (!P.every(T1.proved)) return "rest"; if (P.length > 1) return "tight"; return T1.nocross(w) ? "nocross" : "shape"; }
 const SC = {}; function stat(n) { if (SC[n]) return SC[n]; const c = { total: 0, tight: 0, nocross: 0, shape: 0, rest: 0 }; for (const w of W(n)) { c.total++; c[seg(w)]++; } return SC[n] = c; }
 function witness(D, budget = 300000) { const n = D.length, rows = Array(n + 1).fill(false), cols = Array(n + 2).fill(false), pts = [];
@@ -246,11 +249,11 @@ function solBoard(w) { const D = diag(w), n = D.length; if (n > 16) return ""; c
 const wordHTML = w => w.map(e => e >= 2 ? `<span class="hi">${fmt(e)}</span>` : e <= -2 ? `<span class="lo">${fmt(e)}</span>` : fmt(e)).join(" ");
 const parseWord = t => t.replace(/−/g, "-").trim().split(/[\s,]+/).map(Number);
 function verdict(w) { const P = pieces(w), ok = P.every(T1.proved), D = diag(w), b = solBoard(w), ms = maxSlack(w);
-  return `<div class="verdict"><p class="${ok ? "ok" : "no"}">${ok ? "Proved for this kind of arrangement" : "In none of the proved families"}</p>
+  return `<div class="verdict"><p class="${ok ? "ok" : "no"}">${ok ? "Proved for this kind of arrangement" : "Outside the listed families"}</p>
    <div class="two"><div>${bigBars(w)}</div><div>${b}</div></div>
    <p class="word">${wordHTML(w)}</p><p class="sub">Size ${w.length}. Diagonals ${D.map(d => (d > 0 ? "+" : "") + fmt(d)).join(", ")}. Largest ${T("slack", "slack")} ${ms}.${b ? " The board shows one solution, found by search." : ""}</p>
    ${P.length > 1 ? `<p>It splits into ${P.length} pieces at its tight cuts (dashed lines):</p>` : ""}
-   ${P.map(q => `<p><span class="word">${wordHTML(q)}</span>: ${why(q) ? `<span class="ok">${why(q)}</span>` : `<span class="no">a high stone before a low stone, in none of the proved families</span> (shaded: the open stretch)`}</p>`).join("")}
+   ${P.map(q => `<p><span class="word">${wordHTML(q)}</span>: ${why(q) ? `<span class="ok">${why(q)}</span>` : `<span class="no">outside the listed families</span> (shaded: first high to last low)`}</p>`).join("")}
    <p class="sub">${ok ? "" : (w.length <= 22 ? "It has a solution: every arrangement up to size 22 was checked by exhaustive search. " : ms <= 16 ? "It has a solution by the complete machine search for slack at most 16. " : "")}Member of: ${G.families.filter(f => f.test && FAM_TESTS[f.test](w)).map(f => `<button class="chip s-${f.status}" data-fam="${f.id}"><span class="dot"></span>${esc(f.name)}</button>`).join(" ")}</p></div>`; }
 
 // ---------- glossary links: the first use of a project term on a page links to its entry ----------
@@ -343,7 +346,7 @@ function families() {
   const famBox = f => { const k = f.test ? ws.filter(FAM_TESTS[f.test]).length : null, ex = f.example ? parseWord(f.example) : null;
     return `<button class="item fam s-${f.status}" data-fam="${f.id}"><b>${esc(f.name)}</b>${ex ? glyph(ex, Math.min(6, 60 / ex.length), 26) : "<span></span>"}<span class="t" style="grid-column:1/-1">${esc(f.text)}</span><span class="meta">${chip(f.status, FST[f.status])}${k === null ? "" : `<span class="chip">${k} of ${ws.length} at size ${n}</span>`}</span></button>`; };
   const famItem = f => `<li>${famBox(f)}${kids(f.id).length ? `<ul class="tree">${kids(f.id).map(famItem).join("")}</ul>` : ""}</li>`;
-  const small = []; for (let m = 4; m <= 9 && small.length < 12; m++) for (const w of W(m)) if (pieces(w).length === 1 && !T1.proved(w) && small.length < 12) small.push(w);
+  const small = []; for (let m = 4; m <= 12 && small.length < 12; m++) for (const w of W(m)) if (pieces(w).length === 1 && !T1.proved(w) && small.length < 12) small.push(w);
   return `<h2 style="margin-top:6px">How much is proved</h2><p class="sub">Share of all valid arrangements of each size that are of a kind with a written proof. Every arrangement up to size 22 has a solution by exhaustive search; the bars are about proofs.</p>
   <div class="bars">${bars}</div><div class="legend">${SEG.slice().reverse().map(([, t, col, op]) => `<span><i style="background:${col};opacity:${op}"></i>${t}</span>`).join("")}</div>
   <h2>Family tree</h2><p class="sub">Each box is a kind of arrangement, and the boxes under it are special cases. The small picture is an example: one bar per stone, showing how far it sits above or below its ${T("evenly", "evenly spaced place")} (<span class="hi">${T("highlow", "high")}</span>: two or more above, <span class="lo">low</span>: two or more below). Tap a box for details.</p>
@@ -355,7 +358,7 @@ function families() {
   <div id="atlasout"></div>
   <h2 id="look">Look up an arrangement</h2><p class="sub">Type its ${T("letter", "letters")}: for each stone in order of diagonals, how many marks it sits above (+) or below (−) its evenly spaced place. Example: 2 1 0 0 -1 -2</p>
   <input type="text" id="lookup" placeholder="2 1 0 0 -1 -2" aria-label="Letters of an arrangement" autocomplete="off" autocapitalize="off"><div id="lookout"></div>
-  <h2>Smallest arrangements in no proved family</h2><p class="sub">No ${T("tightcut", "tight cut")} and in none of the proved families. All of them have solutions.</p>
+  <h2>Smallest arrangements outside the listed families</h2><p class="sub">No ${T("tightcut", "tight cut")} and in none of the families counted above. All of them have solutions.</p>
   ${small.map(w => `<button class="row" data-word="${w.join(" ")}">${glyph(w, 6, 26)}<span class="word">${wordHTML(w)}<small>size ${w.length}</small></span></button>`).join("")}`;
 }
 function atlas() { const out = $("atlasout"); if (!out) return; $("an").textContent = AN; $("af").value = AF;

@@ -611,6 +611,30 @@ nodes = [
       "Builds on the cards on letters between −2 and 2 and on smallest counterexamples. Two solved blocks can trade one or two units between chosen stones in different blocks without disturbing the other targets: expose the two stones on a shifted path, reverse the segment between them, transpose the core. With this, a cut of slack 1 or 2 inside a smallest counterexample can always be repaired, and the steep-before-steep restriction follows. Claim: no letter ≥ 3 before a letter ≤ −3 implies solvable.",
       proof="Devin's proof, agents/lift/REPORT.md (PR #34); not yet read by a second reader. The construction is checked on every valid word through n = 15 (python3 agents/lift/construct.py 15).",
       refs="agents/lift/REPORT.md, construct.py, third.py"),
+    N("wrap3", "goal", "Add 3 and −3 using just two sums of the interior", "proved",
+      "If a permutation on 0…m−1 has cell sums containing (2,3), (2,4), (2,5), (3,4) or (3,5), there is a permutation on 0…m+1 with those original sums increased by 2 and two new sums 3 and 2m−1. Multiplicities are allowed.",
+      "Set aside the two named cells. A path reversal preserves sums but changes which rows and columns are free. Even without knowing how the paths connect, the holes can always be moved to fit both the removed cells and the two new ones for these five pairs.",
+      example="For sums 3 and 5 on a board of size 10, the worked example in the report uses three reversals. Before translating both coordinates up one, the four inserted cells are (−1,2), (2,1), (6,−1), (8,9).",
+      proof="Record the exceptions to each of the four boundary intervals. Try shifts from −3 through 3. For every possible pairing of sources with sinks, some path leads to a state one step closer to filling. Finite check: all 55 initial states win within four steps, independently of m.",
+      refs="agents/endcycle/REPORT.md §2, reverse.py"),
+    N("band33", "goal", "Every word with letters between −3 and 3 is solvable", "proved",
+      "Every valid word with all letters in [−3, 3] has a permutation witness, with no restriction on slack or number of hills.",
+      "When all cuts have slack at least three, the extreme letters must be 3 and −3. Deleting both leaves a smaller valid word, and the first two interior sums let us put the ends back. Together with the low-cut rule this solves every valid word in [−3, 3].",
+      example="3 3 3 2 1 0 −1 −2 −1 −2 −3 −3 has zero-based permutation 3 9 6 2 8 11 5 0 1 10 7 4.",
+      proof="Induct on length, starting with 0. At minimum slack 0, 1 or 2, move the end sums apart by that amount and split at the minimum. Both children stay valid and bounded, and two-unit gluing restores the ends. Otherwise remove 3 and −3. The next two letters must be 2 then 1–3, or 3 then 2–3, exactly the cases of the two-sum extension.",
+      evidence="Computer-assisted proof; constructive replay on every such word through size 15. Not independently reviewed.",
+      refs="agents/endcycle/REPORT.md §1, solve.py; agents/lift/REPORT.md §2"),
+    N("frame3", "goal", "Add descending stairs of arbitrary height around a solved word", "proved",
+      "For every positive b and every solved W, adjoining 3b, 3b−1, …, b+1 on the left and −b−1, …, −3b on the right gives a solved word.",
+      "Shift the middle columns to make room. Reversing one path changes one missing site at each end. A local pairing then fills both ends, for every stair size and every solved middle.",
+      example="For b = 2, put 6 5 4 3 and −3 −4 −5 −6 around 2 1 0 1 0 −1 −1 −2. A zero-based permutation is 11 6 4 5 15 12 14 2 7 1 13 10 0 3 8 9.",
+      proof="Of 5b paths, at most b start too low and b finish too high. Reversing a good one leaves at each end the list 0…4b−1 with one x replaced by x+b, after reflection on the right. Pair complementary bands of length b using a cyclic shift on a central interval in one pair and a word in [−1,1] in the other, then orient the cycles.",
+      refs="agents/endcycle/FRAME.md, frame.py"),
+    N("wrap4any", "goal", "Sums 3 and 4 suffice to add 4 and −4 even with repetitions", "disproved",
+      "Every permutation on 0…m−1 whose sums include 3 and 4 extends to size m+2 with all sums increased by 2 and extra sums 4 and 2m−2.",
+      "The unrestricted two-sum analogue fails with repeated sums. This does not refute a binary extension.",
+      example="At m = 7 the permutation 3 2 1 6 0 5 4 gives 3 3 3 4 9 10 10. No size-9 permutation gives 4 5 5 5 6 11 12 12 12.",
+      refs="agents/endcycle/examples.py"),
     N("mincut3", "goal", "In a smallest counterexample, consecutive dips to slack 3 are far apart", "proved",
       "If a smallest counterexample has minimum inner slack 3, then between two consecutive positions of slack 3 the slack reaches at least 11.",
       "Builds on 'No letter ≥ 3 before a letter ≤ −3: always solvable'. A three-unit transfer across a cut of slack 3 can be blocked only by two specific supports; path-pairing plus finite SAT checks exclude close repeated minima. Claim: consecutive slack-3 minima need a peak of at least 11 between them.",
@@ -624,8 +648,8 @@ nodes = [
     N("endcycle", "goal", "Some solution puts the two extreme stones on one cycle", "empirical",
       "Read a solution as a graph on 0…n−1 with an edge {row, column} per stone. For every solvable arrangement without a tight cut and n ≥ 3, some solution puts the stones with the smallest and the largest target on the same nontrivial cycle.",
       "Builds on the cards on smallest counterexamples. If true, induct on total inner slack: lower the first target by 1 and raise the last by 1 (still valid and unsplit, smaller slack), take a solution of that with both ends on one cycle, cut those two edges, and reconnect the two paths with the original targets. With 'No letter ≥ 3 before…' this would prove the conjecture. Claim: the two extreme stones can always share a cycle.",
-      evidence="Tested: all 19,715 unsplit words at n = 13 (even with both extremes on the only nontrivial cycle); a finite machine check at every length with peak slack ≤ 13. A two-pin criterion proves it for some families (e.g. 3 M −3 with M in [−2, 2], at most two hills, minimum slack ≥ 3) and certifies 9,295 of the 12,294 size-15 words with all inner slacks ≥ 3. Arbitrary pairs of stones cannot always share a cycle (n = 6, targets 4 and 6 of 1 2 5 6 7 9 after a move).",
-      refs="agents/rare/REPORT.md §2–§3 (pins.py, paths.py)"),
+      evidence="Tested for all unsplit words of sizes 3–15 with both ends touching the boundary by reserving two rows and two columns. At n = 13 both extremes can even lie on the only nontrivial cycle (separate test); a finite machine check covers every length with peak slack ≤ 13. A two-pin criterion proves it for some families. Arbitrary pairs of stones cannot always share a cycle (n = 6).",
+      refs="agents/rare/REPORT.md §2–§3 (pins.py, paths.py); agents/endcycle/examples.py"),
     N("anchor", "goal", "Every arrangement has a solution with its lowest stone at an end of its diagonal", "empirical",
       "Every valid word has a solution in which the stone with the smallest label sits in row 1 or column 1 (I1). Stronger, also tested: the largest-label stone can at the same time be in row n or column n (I3).",
       "Builds on the card 'A smallest counterexample starts with a letter ≥ 3…'. Promotion needs the smaller word's lowest stone in row 1 (after a transpose); for first letter ≤ 2 the label forces it, beyond that it is exactly I1. So I1 for every word gives the conjecture for every word ending in −1 or starting with 1, whatever the other letters. Promotion and compression always output solutions with I3 (their new extreme edges touch vertices 1 and n), so I3 has the shape of an induction invariant; the extension theorem does not keep it. Claim: every valid word has a solution with I1.",
@@ -1172,6 +1196,10 @@ e("jones22", "jonesmin", "related", "The same four cases, run with minimality in
 e(["jonesmin", "anchor"], "notight", "related", "I1 for every word removes the case 'last letter −1' with first letter ≥ 3; what is left starts ≥ 2 and ends ≤ −2.", "unchecked")
 e(["jones22", "jonesmin"], "lift3", "related", "The same four cases plus a one- and two-unit transfer between blocks.", "unchecked")
 e("lift3", "mincut3", "related", "Narrows the slack-3 cuts left in a smallest counterexample.", "unchecked")
+e("wrap3", "band33", "related", "Handles the high-slack step; the low cuts use two-unit gluing.")
+e("band33", "jones22", "implies", "Restrict to letters in [−2, 2].")
+e("frame3", "wrap3", "related", "The staircase uses more outer letters but allows arbitrary height.")
+e("wrap4any", "wrap3", "related", "The analogous extension at four fails with repetitions.")
 e(["lift3", "endcycle"], "conj", "implies", "Induction on total inner slack: lower the ends by one, solve, reconnect along the shared cycle.", "unchecked")
 e("compchain", "anchor", "related", "The chain needs the compatible form of the anchor at every step.", "unchecked")
 e("chainany", "compchain", "related", "The choice-free version of the chain; false at n = 5.", "unchecked")
