@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-19",
  "areas": [
   {
    "id": "families",
@@ -28,8 +28,8 @@
    "name": "The conjecture and its reductions",
    "state": "open",
    "summary": "The statement itself, and the proved reduction to arrangements with no tight cut: at a tight cut an arrangement splits into two smaller ones whose solutions glue together.",
-   "gap": "The conjecture is open. It has been checked by exhaustive search up to size 22.",
-   "key": "conj tightcut notight jones22 jonesmin anchor"
+   "gap": "The conjecture is open (checked up to size 22). A smallest counterexample must have every inner slack ≥ 3, a letter ≥ 3 before a letter ≤ −3, and slack-3 dips at least 11 apart. The end-cycle claim (tested to size 13) would finish it.",
+   "key": "conj tightcut notight jones22 jonesmin lift3 endcycle"
   },
   {
    "id": "cuts",
@@ -149,6 +149,16 @@
    "kind": "result",
    "id": "jones22",
    "text": "Outside result (JD-Jones-ASES/x-ray-lean, Lean-checked): every valid word with letters between −2 and 2 is solvable, at every slack, by a four-case induction on the end stones. The same cases show a smallest counterexample must start with a letter ≥ 3 or end with one ≤ −3. Replayed here for n ≤ 13."
+  },
+  {
+   "kind": "result",
+   "id": "lift3",
+   "text": "Every word with no letter ≥ 3 before a letter ≤ −3 is solvable, and a smallest counterexample has every inner slack ≥ 3 (Devin's proof, checked by construction through size 15; not yet read by a second reader)."
+  },
+  {
+   "kind": "lead",
+   "id": "endcycle",
+   "text": "If every solvable unsplit arrangement has a solution with its two extreme stones on one cycle, the conjecture follows by induction on the slack. Tested for every arrangement up to size 13."
   },
   {
    "kind": "lead",
@@ -5440,7 +5450,7 @@
    "intuition": "This is Notes 3.4, 4.2, 4.3 and 5.2. The notation itself (arrows g →ᵉ h, walks g →ʷ h, images S·w and w·T, the reachable set ∅·x, the completion set y·∅, meets and covers, gᵀ, g*, w̄) is defined in Notes §2–§4, with figures; this card keeps the proofs and the checks. In one sentence each: a solution passes through one pattern at every cut, so w = xy is solvable exactly when ∅·x and y·∅ share a pattern; turning a board by 180° turns a walk g →ʷ h into a walk hᵀ →^{w̄} gᵀ, so every question about endings is a question about beginnings; reflecting a board in its main diagonal swaps the two diagrams and keeps every arrow; and a family chosen in advance that satisfies the step condition stays inside every reachable set, although single walks inside it can die. Below: a real arrow, its mirror and its swap, each checked against the graph. [[fig:labs/figs.html#mirror 348]] Claim: at any cut a word is solvable exactly when the reachable set and the completion set meet; the mirror law and the swap law hold; and a family that satisfies the step condition lies inside every reachable set.",
    "statement": "With the arrows, walks and images of Notes 2.4, 2.5, 3.1 and the symmetries gᵀ, g*, w̄ of Notes 4.1: (1) Cut identity (Notes 3.4): for every word w and every way of writing it as w = xy, ∅ →ʷ ∅ ⟺ ∅·x ∩ y·∅ ≠ ∅. (2) Mirror law (Notes 4.3): g →ʷ h ⟺ hᵀ →^{w̄} gᵀ; hence w·T = (Tᵀ·w̄)ᵀ and y·∅ = (∅·ȳ)ᵀ. (3) Swap law (Notes 4.2): g →ʷ h ⟺ g* →ʷ h*. (4) Families (Notes 5.2): if sets G(s) of patterns of slack s, with G(0) = {∅}, satisfy the step condition G(s + e) ⊆ G(s)·e for every s ≥ 0 and every letter e of a set L with s + e ≥ 0, then G(σ(x)) ⊆ ∅·x for every word x with letters in L and all slacks ≥ 0.",
    "example": "w = 1 1 0 −1 −1 (n = 5), cut after x = 1 1 (slack 2), y = 0 −1 −1.\n∅·x = {2 | −, 11 | −, − | 2, − | 11}; 1 | 1 is missing.\nȳ = 1 1 0 and ∅·ȳ = all five patterns of slack 2, so y·∅ = (∅·ȳ)ᵀ = all five.\n∅·x ∩ y·∅ has four patterns, so w is solvable.\nA walk that dies: after 1 1 1 0 −1 the reachable set is {2 | −, 11 | −, 1 | 1, − | 2, − | 11}, and 2 | − has no arrow labelled −2.",
-   "proof": "(1) Split a solution at the cut; conversely join a walk ∅ →ˣ g to a walk g →ʸ ∅. (4) Induction along x: G(σ(x) + e) ⊆ G(σ(x))·e ⊆ (∅·x)·e = ∅·(xe). (3) The step rule only asks that the new row r and the new column c satisfy r + c = target, which is symmetric in rows and columns. (2) Both sides compose along words (the reversed word of xy is ȳ x̄), so one letter suffices. Rotating a partial placement by 180° reverses the order of its stones, changes the sign of every letter, and turns the used rows and columns into the complement read from the other corner, which transposes both diagrams; this is the argument of agents/universal/REPORT.md §1, written there for completion sets in older notation (A(y) = conj F(−reverse y) there means y·∅ = (∅·ȳ)ᵀ; docs/notation.md translates). The arrow-level statement was written down by an AI session; the computer check below covers every arrow from a pattern of slack ≤ 7.",
+   "proof": "(1) Split a solution at the cut; conversely join a walk ∅ →ˣ g to a walk g →ʸ ∅. (4) Induction along x: G(σ(x) + e) ⊆ G(σ(x))·e ⊆ (∅·x)·e = ∅·(xe). (3) The step rule only asks that the new row r and the new column c satisfy r + c = target, which is symmetric in rows and columns. (2) Both sides compose along words (the reversed word of xy is ȳ x̄), so one letter suffices. Rotating a partial placement by 180° reverses the order of its stones, changes the sign of every letter, and turns the used rows and columns into the complement read from the other corner, which transposes both diagrams; this is the argument of agents/universal/REPORT.md §1, written there for completion sets in older notation (A(y) = conj F(−reverse y) there means y·∅ = (∅·ȳ)ᵀ). The arrow-level statement was written down by an AI session; the computer check below covers every arrow from a pattern of slack ≤ 7.",
    "evidence": "Mirror and swap laws checked on all 5,112 arrows from patterns of slack ≤ 7 with letters −4…4, and the mirror law also in the other direction on 4,979 arrows (python3 agents/notation/laws.py, under a second; the machine is the bead rule of the lab). The example sets were computed with the same code (agents/notation/dimfrac.py).",
    "refs": "docs/notes.md §3–§5; agents/universal/REPORT.md §1; agents/notation/laws.py",
    "vis": {
@@ -5789,6 +5799,58 @@
    "route": "goal",
    "added": "2026-12-16T22:21Z",
    "since": "2026-12-16T22:21Z"
+  },
+  {
+   "id": "lift3",
+   "area": "goal",
+   "title": "No letter ≥ 3 before a letter ≤ −3: always solvable",
+   "status": "proved",
+   "intuition": "Builds on the cards on letters between −2 and 2 and on smallest counterexamples. Two solved blocks can trade one or two units between chosen stones in different blocks without disturbing the other targets: expose the two stones on a shifted path, reverse the segment between them, transpose the core. With this, a cut of slack 1 or 2 inside a smallest counterexample can always be repaired, and the steep-before-steep restriction follows. Claim: no letter ≥ 3 before a letter ≤ −3 implies solvable.",
+   "statement": "Every valid word in which no letter ≥ 3 comes before a letter ≤ −3 is solvable, at every slack. Moreover a smallest counterexample to the conjecture has every inner slack at least 3.",
+   "proof": "Devin's proof, agents/lift/REPORT.md (PR #34); not yet read by a second reader. The construction is checked on every valid word through n = 15 (python3 agents/lift/construct.py 15).",
+   "refs": "agents/lift/REPORT.md, construct.py, third.py",
+   "route": "goal",
+   "added": "2026-12-19T23:01Z",
+   "since": "2026-12-19T23:01Z"
+  },
+  {
+   "id": "mincut3",
+   "area": "goal",
+   "title": "In a smallest counterexample, consecutive dips to slack 3 are far apart",
+   "status": "proved",
+   "intuition": "Builds on 'No letter ≥ 3 before a letter ≤ −3: always solvable'. A three-unit transfer across a cut of slack 3 can be blocked only by two specific supports; path-pairing plus finite SAT checks exclude close repeated minima. Claim: consecutive slack-3 minima need a peak of at least 11 between them.",
+   "statement": "If a smallest counterexample has minimum inner slack 3, then between two consecutive positions of slack 3 the slack reaches at least 11.",
+   "proof": "Devin's proofs, agents/threecut, agents/escape, agents/minima (PRs #35–#37), with large finite checks (353,340,508 partial placements; 160,010,838 middles); not yet read by a second reader.",
+   "refs": "agents/threecut/REPORT.md, agents/escape/REPORT.md, agents/minima/REPORT.md",
+   "route": "goal",
+   "added": "2026-12-19T23:01Z",
+   "since": "2026-12-19T23:01Z"
+  },
+  {
+   "id": "rarefibres",
+   "area": "goal",
+   "title": "Only P_n has exactly two solutions among unsplit arrangements",
+   "status": "proved",
+   "intuition": "Small fibres are where the conjecture is tight. Evenness of W(D) away from the evenly spaced arrangement follows from the F₄ identity with all colours equal; the mod-4 classification counts tournaments with the help of the least number of pins. Claim: the list of arrangements with W ≡ 2 mod 4 above is complete.",
+   "statement": "Among arrangements without a tight cut, W(D) = 2 exactly for P_n (word 1 0…0 −1), and W(D) ≡ 2 (mod 4) exactly for the words 2^a 1 0^b −1 (−2)^a up to padding with zeros. Every W(D) is even except for the evenly spaced arrangement.",
+   "proof": "Devin's counting argument, agents/rare/COUNT.md (PR #38); not yet read by a second reader. Matches exhaustive fibre counts for n ≤ 13 (C(n−1, 2) arrangements with W = 2, all tight-cut splits of P_k blocks).",
+   "refs": "agents/rare/COUNT.md, fibres.cpp, check.py",
+   "route": "goal",
+   "added": "2026-12-19T23:01Z",
+   "since": "2026-12-19T23:01Z"
+  },
+  {
+   "id": "endcycle",
+   "area": "goal",
+   "title": "Some solution puts the two extreme stones on one cycle",
+   "status": "empirical",
+   "intuition": "Builds on the cards on smallest counterexamples. If true, induct on total inner slack: lower the first target by 1 and raise the last by 1 (still valid and unsplit, smaller slack), take a solution of that with both ends on one cycle, cut those two edges, and reconnect the two paths with the original targets. With 'No letter ≥ 3 before…' this would prove the conjecture. Claim: the two extreme stones can always share a cycle.",
+   "statement": "Read a solution as a graph on 0…n−1 with an edge {row, column} per stone. For every solvable arrangement without a tight cut and n ≥ 3, some solution puts the stones with the smallest and the largest target on the same nontrivial cycle.",
+   "evidence": "Tested: all 19,715 unsplit words at n = 13 (even with both extremes on the only nontrivial cycle); a finite machine check at every length with peak slack ≤ 13. A two-pin criterion proves it for some families (e.g. 3 M −3 with M in [−2, 2], at most two hills, minimum slack ≥ 3) and certifies 9,295 of the 12,294 size-15 words with all inner slacks ≥ 3. Arbitrary pairs of stones cannot always share a cycle (n = 6, targets 4 and 6 of 1 2 5 6 7 9 after a move).",
+   "refs": "agents/rare/REPORT.md §2–§3 (pins.py, paths.py)",
+   "route": "goal",
+   "added": "2026-12-19T23:01Z",
+   "since": "2026-12-19T23:01Z"
   },
   {
    "id": "anchor",
@@ -7575,6 +7637,33 @@
    "kind": "related",
    "status": "unchecked",
    "why": "I1 for every word removes the case 'last letter −1' with first letter ≥ 3; what is left starts ≥ 2 and ends ≤ −2."
+  },
+  {
+   "from": [
+    "jones22",
+    "jonesmin"
+   ],
+   "to": "lift3",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "The same four cases plus a one- and two-unit transfer between blocks."
+  },
+  {
+   "from": "lift3",
+   "to": "mincut3",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Narrows the slack-3 cuts left in a smallest counterexample."
+  },
+  {
+   "from": [
+    "lift3",
+    "endcycle"
+   ],
+   "to": "conj",
+   "kind": "implies",
+   "status": "unchecked",
+   "why": "Induction on total inner slack: lower the ends by one, solve, reconnect along the shared cycle."
   },
   {
    "from": "compchain",

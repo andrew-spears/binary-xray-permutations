@@ -14,9 +14,9 @@
 ROUTES = [
     dict(id="goal", name="The conjecture and its reductions", state="open",
          summary="The statement itself, and the proved reduction to arrangements with no tight cut: at a tight cut an arrangement splits into two smaller ones whose solutions glue together.",
-         gap="The conjecture is open. It has been checked by exhaustive search up to size 22.",
-         key="conj tightcut notight jones22 jonesmin anchor",
-         nodes="conj notight tightcut jones22 jonesmin anchor compchain chainany"),
+         gap="The conjecture is open (checked up to size 22). A smallest counterexample must have every inner slack ≥ 3, a letter ≥ 3 before a letter ≤ −3, and slack-3 dips at least 11 apart. The end-cycle claim (tested to size 13) would finish it.",
+         key="conj tightcut notight jones22 jonesmin lift3 endcycle",
+         nodes="conj notight tightcut jones22 jonesmin lift3 mincut3 rarefibres endcycle anchor compchain chainany"),
     dict(id="cuts", name="One hole pattern for both halves", state="active",
          summary="Cut an arrangement in two and look for a hole pattern (a board with some rows and columns already used) that the first part can reach and the second part can finish from. The largest proved family comes from this: an explicit set of hole patterns stays inside the reachable set, one letter at a time. A weight on the hole patterns reduces the whole conjecture to one inequality per slack (proved), and an explicit weight passes it up to slack 24. Definitions and the proved steps: Notes §5–§8.",
          gap="The middle of a word, from the first high stone to the last low stone. The claim that the middle joins one explicit set of hole patterns to another (BRIDGE: some walk goes from the first set into the second) holds for every word up to size 13; the proof for letters up to 1 does not extend to it, and the stronger form in which every pattern of the second set is reached is false.",
@@ -92,6 +92,10 @@ ROUTES = [
 HIGHLIGHTS = [
     dict(kind="result", id="jones22",
          text="Outside result (JD-Jones-ASES/x-ray-lean, Lean-checked): every valid word with letters between −2 and 2 is solvable, at every slack, by a four-case induction on the end stones. The same cases show a smallest counterexample must start with a letter ≥ 3 or end with one ≤ −3. Replayed here for n ≤ 13."),
+    dict(kind="result", id="lift3",
+         text="Every word with no letter ≥ 3 before a letter ≤ −3 is solvable, and a smallest counterexample has every inner slack ≥ 3 (Devin's proof, checked by construction through size 15; not yet read by a second reader)."),
+    dict(kind="lead", id="endcycle",
+         text="If every solvable unsplit arrangement has a solution with its two extreme stones on one cycle, the conjecture follows by induction on the slack. Tested for every arrangement up to size 13."),
     dict(kind="lead", id="anchor",
          text="Every arrangement up to size 13 has a solution with its lowest stone at an end of its diagonal (row 1 or column 1). Proved for all sizes, this would extend the outside four-case proof to every word ending in −1, whatever its other letters."),
     dict(kind="lead", id="bridge",
