@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "areas": [
   {
    "id": "families",
@@ -29,7 +29,7 @@
    "state": "open",
    "summary": "The statement itself, and the proved reduction to arrangements with no tight cut: at a tight cut an arrangement splits into two smaller ones whose solutions glue together.",
    "gap": "The conjecture is open. It has been checked by exhaustive search up to size 22.",
-   "key": "conj tightcut notight"
+   "key": "conj tightcut notight jones22 jonesmin anchor"
   },
   {
    "id": "cuts",
@@ -145,6 +145,16 @@
   }
  ],
  "highlights": [
+  {
+   "kind": "result",
+   "id": "jones22",
+   "text": "Outside result (JD-Jones-ASES/x-ray-lean, Lean-checked): every valid word with letters between −2 and 2 is solvable, at every slack, by a four-case induction on the end stones. The same cases show a smallest counterexample must start with a letter ≥ 3 or end with one ≤ −3. Replayed here for n ≤ 13."
+  },
+  {
+   "kind": "lead",
+   "id": "anchor",
+   "text": "Every arrangement up to size 13 has a solution with its lowest stone at an end of its diagonal (row 1 or column 1). Proved for all sizes, this would extend the outside four-case proof to every word ending in −1, whatever its other letters."
+  },
   {
    "kind": "lead",
    "id": "bridge",
@@ -5754,6 +5764,72 @@
    "since": "2026-12-14T03:54Z"
   },
   {
+   "id": "jones22",
+   "area": "goal",
+   "title": "Every word with letters between −2 and 2 is solvable (Jones, outside result)",
+   "status": "proved",
+   "intuition": "Outside result: JD-Jones-ASES/x-ray-lean (Sept 2026, Lean-checked, written with Codex, no human review claimed). Strong induction on n after splitting tight cuts, so the first letter is 1 or 2 and the last is −1 or −2. Last letter −1: lower the first label by one and drop the last stone; the smaller word's lowest stone is forced to (1,1), (1,2) or (2,1), and 'promotion' (delete that cell, shift every other cell one row up and one column right, add two edges, orient the cycles) gives the word back. First letter 1: mirror. First 2 and last −2 with all inner slacks ≥ 2: drop both end stones, subtract 2 from the rest, and use the extension theorem ({3, 2n+1} ∪ (L + 2) is realizable when L is). Some inner slack 1: move the end labels outward by one, which creates a tight cut, solve the blocks, and 'compress' back. The extreme labels always force the cells the operations need. Claim: every valid word with letters in [−2, 2] is solvable.",
+   "statement": "Every valid word whose letters all lie in [−2, 2] is solvable, at every slack and with any number of hills. Labels: cell (r, c) has label r + c − 1; the letters are d_i = l_i − (2i − 1), the same as our e_i.",
+   "proof": "PROOF.md §4 of github.com/JD-Jones-ASES/x-ray-lean, formalised in Lean there. Read and checked by Devin; independent replay of the construction in agents/anchor/jones.py: every admissible word in [−2, 2] for n ≤ 13 (29,418 at n = 13) and 50 random words at n = 30 (python3 agents/anchor/jones.py 12, about a minute).",
+   "evidence": "Contains the cards uni2, hill2 and pintwo, and settles the aim of threehill and of the pinned-split and marked-stone lines (PRs #31, #32).",
+   "refs": "https://github.com/JD-Jones-ASES/x-ray-lean (PROOF.md); agents/anchor/REPORT.md §0",
+   "route": "goal",
+   "added": "2026-12-16T22:21Z",
+   "since": "2026-12-16T22:21Z"
+  },
+  {
+   "id": "jonesmin",
+   "area": "goal",
+   "title": "A smallest counterexample starts with a letter ≥ 3 or ends with one ≤ −3",
+   "status": "proved",
+   "intuition": "Outside result (same source as the card on letters between −2 and 2). The four cases of that proof never use the inner letters: they need only that the smaller words are solvable, which minimality gives, and that the extreme labels (≤ 3 and ≥ 2n − 3) force the end stones onto the edge of the board. Claim: a least counterexample has d₁ ≥ 3 or d_n ≤ −3.",
+   "statement": "If the conjecture fails, a counterexample of least size has first letter ≥ 3 or last letter ≤ −3 (equivalently, after the mirror, smallest label ≥ 4).",
+   "proof": "PROOF.md §5 of github.com/JD-Jones-ASES/x-ray-lean ('A least-counterexample restriction'), formalised in Lean there; read and checked by Devin.",
+   "refs": "https://github.com/JD-Jones-ASES/x-ray-lean; agents/anchor/REPORT.md §0",
+   "route": "goal",
+   "added": "2026-12-16T22:21Z",
+   "since": "2026-12-16T22:21Z"
+  },
+  {
+   "id": "anchor",
+   "area": "goal",
+   "title": "Every arrangement has a solution with its lowest stone at an end of its diagonal",
+   "status": "empirical",
+   "intuition": "Builds on the card 'A smallest counterexample starts with a letter ≥ 3…'. Promotion needs the smaller word's lowest stone in row 1 (after a transpose); for first letter ≤ 2 the label forces it, beyond that it is exactly I1. So I1 for every word gives the conjecture for every word ending in −1 or starting with 1, whatever the other letters. Promotion and compression always output solutions with I3 (their new extreme edges touch vertices 1 and n), so I3 has the shape of an induction invariant; the extension theorem does not keep it. Claim: every valid word has a solution with I1.",
+   "statement": "Every valid word has a solution in which the stone with the smallest label sits in row 1 or column 1 (I1). Stronger, also tested: the largest-label stone can at the same time be in row n or column n (I3).",
+   "evidence": "Tested: every primitive admissible word for n ≤ 13 (19,715 at n = 13) has solutions with I1 and with I3. The compatible form (cells (1, l₁) and (l_n − n + 1, n), or both transposed) fails only for 1 0…0 −1 with n even and for 2 1 0 0 −1 −2. Recheck: python3 agents/anchor/anchor2.py 12 (about a minute).",
+   "refs": "agents/anchor/REPORT.md §1 (anchor.py, anchor2.py)",
+   "route": "goal",
+   "added": "2026-12-16T22:21Z",
+   "since": "2026-12-16T22:21Z"
+  },
+  {
+   "id": "compchain",
+   "area": "goal",
+   "title": "The conjecture follows if anchors survive a chain of compressions",
+   "status": "empirical",
+   "intuition": "Builds on the cards on anchors and on letters between −2 and 2. Compression lowers the slack by one at fixed n and needs compatible anchors; its output always has anchors at both ends, and they are compatible exactly when the walk x → q(x) + 2 from the column after the lowest stone reaches the highest stone's row before it leaves the board (easy; agents/anchor/REPORT.md §2). With j = 1 this is the fourth case of Jones' proof. Claim: the chain works for every word without tight cut, apart from the listed exceptions.",
+   "statement": "For a word without tight cut let j be its smallest inner slack and N the word with first label lowered by j and last raised by j; N has a tight cut and the word is N compressed j times. Claim (tested): some solution of N keeps compatible anchors (cells (1, l₁) and (l_n − n + 1, n), or both transposed) through the first j − 1 compressions, except for words that the extension theorem handles and the word 3 2 1 0 0 −1 −2 −3.",
+   "evidence": "Tested n ≤ 12, all orientations searched: fails for 1, 2, 2, 2, 4 words at n = 6, 8, 10, 11, 12. Every failure with first letter 2 and last −2 has j = 2, so the extension theorem covers it; the only word left is 3 2 1 0 0 −1 −2 −3. Recheck: python3 agents/anchor/chain.py 10 (about 2 minutes).",
+   "refs": "agents/anchor/REPORT.md §2 (chain.py, chain12.txt)",
+   "route": "goal",
+   "added": "2026-12-16T22:21Z",
+   "since": "2026-12-16T22:21Z"
+  },
+  {
+   "id": "chainany",
+   "area": "goal",
+   "title": "Any anchored solution of the split word survives the compression chain",
+   "status": "disproved",
+   "intuition": "Builds on the card 'The conjecture follows if anchors survive a chain of compressions'. If any anchored solution worked, the chain would be an induction with no choices. Claim: every anchored solution of N survives.",
+   "statement": "For every word without tight cut, every solution of N (the word moved to its first tight cut) with compatible anchors keeps them through the compression chain.",
+   "evidence": "False from n = 5: 2 1 0 −1 −2 survives for 1 of its 2 anchored solutions, the centre word 4 3 2 1 0 −1 −2 −3 −4 for 3 of 28, and 2 1 0 0 −1 −2 for none. So the chain needs a rule that chooses the block solutions, and the choice depends on the whole word. Requiring compatible anchors after promotion fails the same way. Recheck: python3 agents/anchor/chainall.py 9 (about a minute).",
+   "refs": "agents/anchor/REPORT.md §2 (chainall.py, closure.py)",
+   "route": "goal",
+   "added": "2026-12-16T22:21Z",
+   "since": "2026-12-16T22:21Z"
+  },
+  {
    "id": "thirds",
    "area": "ideas",
    "title": "Fix every third row: some set of stones fills exactly those rows in an odd number of solutions",
@@ -7454,6 +7530,65 @@
    "kind": "related",
    "status": "unchecked",
    "why": "The simplest bounded form of the handoff; it fails on words with long runs of zeros between hills."
+  },
+  {
+   "from": "jones22",
+   "to": "pintwo",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Gives the solvability part of this card; the odd count with two pinned stones is not covered."
+  },
+  {
+   "from": "jones22",
+   "to": "uni2",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Gives the solvability part of this card; the odd count with one pinned stone is not covered."
+  },
+  {
+   "from": "jones22",
+   "to": "hill2",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Overlaps: the hill2 words whose beginning and end also stay in [−2, 2]."
+  },
+  {
+   "from": "jones22",
+   "to": "threehill",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Settles the [−2, 2] class that the bounded handoff was meant to prove, without pins."
+  },
+  {
+   "from": "jones22",
+   "to": "jonesmin",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "The same four cases, run with minimality instead of the letter bound."
+  },
+  {
+   "from": [
+    "jonesmin",
+    "anchor"
+   ],
+   "to": "notight",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "I1 for every word removes the case 'last letter −1' with first letter ≥ 3; what is left starts ≥ 2 and ends ≤ −2."
+  },
+  {
+   "from": "compchain",
+   "to": "anchor",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "The chain needs the compatible form of the anchor at every step."
+  },
+  {
+   "from": "chainany",
+   "to": "compchain",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "The choice-free version of the chain; false at n = 5."
   },
   {
    "from": "goodall",

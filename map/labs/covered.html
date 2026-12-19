@@ -84,6 +84,7 @@ function classify(q){ const mx=Math.max(...q), mn=Math.min(...q);
     let j=i; while (j<q.length && q[j]>=0 && q[j]<=2) j++;
     let k=j; while (k<q.length && q[k]<=0 && q[k]>=-2) k++;
     if (q.slice(k).every(e=>e>=-1)) return {ok:true, why:"a gentle beginning, one hill with letters between −2 and 2, a gentle end (one chosen stone)"}; }
+  if (mx<=2 && mn>=-2) return {ok:true, why:"every letter between −2 and 2 (outside proof, JD-Jones-ASES/x-ray-lean)"};
   { const n=q.length, h=n>>1; let d=-h;   // the most central arrangement: diagonals -h..h, without 0 when n is even
     if (diag(q).every(x=>{ if (d===0 && n%2===0) d++; return x===d++; })) return {ok:true, why:"the most central arrangement (folds into a Skolem pairing)"}; }
   return {ok:false, why:"a high stone comes before a low stone", lo:fh, hi:ll}; }

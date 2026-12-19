@@ -15,8 +15,8 @@ ROUTES = [
     dict(id="goal", name="The conjecture and its reductions", state="open",
          summary="The statement itself, and the proved reduction to arrangements with no tight cut: at a tight cut an arrangement splits into two smaller ones whose solutions glue together.",
          gap="The conjecture is open. It has been checked by exhaustive search up to size 22.",
-         key="conj tightcut notight",
-         nodes="conj notight tightcut"),
+         key="conj tightcut notight jones22 jonesmin anchor",
+         nodes="conj notight tightcut jones22 jonesmin anchor compchain chainany"),
     dict(id="cuts", name="One hole pattern for both halves", state="active",
          summary="Cut an arrangement in two and look for a hole pattern (a board with some rows and columns already used) that the first part can reach and the second part can finish from. The largest proved family comes from this: an explicit set of hole patterns stays inside the reachable set, one letter at a time. A weight on the hole patterns reduces the whole conjecture to one inequality per slack (proved), and an explicit weight passes it up to slack 24. Definitions and the proved steps: Notes §5–§8.",
          gap="The middle of a word, from the first high stone to the last low stone. The claim that the middle joins one explicit set of hole patterns to another (BRIDGE: some walk goes from the first set into the second) holds for every word up to size 13; the proof for letters up to 1 does not extend to it, and the stronger form in which every pattern of the second set is reached is false.",
@@ -90,6 +90,10 @@ ROUTES = [
 ]
 
 HIGHLIGHTS = [
+    dict(kind="result", id="jones22",
+         text="Outside result (JD-Jones-ASES/x-ray-lean, Lean-checked): every valid word with letters between −2 and 2 is solvable, at every slack, by a four-case induction on the end stones. The same cases show a smallest counterexample must start with a letter ≥ 3 or end with one ≤ −3. Replayed here for n ≤ 13."),
+    dict(kind="lead", id="anchor",
+         text="Every arrangement up to size 13 has a solution with its lowest stone at an end of its diagonal (row 1 or column 1). Proved for all sizes, this would extend the outside four-case proof to every word ending in −1, whatever its other letters."),
     dict(kind="lead", id="bridge",
          text="What is left after the proved families: the stretch from the first high stone to the last low stone. The claim that this stretch joins one explicit set of hole patterns to another (some walk goes from the first set into the second) holds for every word up to size 13. Together with the proved family it would give the conjecture."),
     dict(kind="lead", id="cutcore",
