@@ -49,9 +49,8 @@ That is the conjecture (Bebeacua–Mansour–Postnikov–Severini 2005, Conjectu
 | `map/dashboard_data.py` | both | Curated text for the dashboard: the routes (each card is in exactly one), the highlights on the front page, the families. |
 | `map/bundle.py` | humans | Writes the whole dashboard as one HTML file that can be sent as an attachment. |
 | `docs/claims-map-guide.md` | both | **Principles and rules for the graph. Read before adding anything.** |
-| `docs/state.md` | agents | Dense research state: every result with its range and script, the open lines, and what's ruled out and why. |
-| `docs/research-practices.md` | both | How we run and record experiments. |
-| `docs/delegation-queue.md` | agents | Side tasks for outside agents, and how to report. |
+| `docs/notes.md` | both | Definitions and numbered results of the machine route (shown in the dashboard's Notes tab; cards cite "Notes 3.2"). |
+| `docs/lecture-notes/` | humans | Short PDF write-ups of the main threads, with pictures. |
 | `agents/` | agents | Code and outputs from every experiment, one folder per investigation (see `agents/SETUP.md` for the shared definitions). |
 
 ## Opening the dashboard
@@ -82,6 +81,6 @@ The full version is in `docs/claims-map-guide.md`.
 ### Working conventions
 
 - **Standing reductions:** only D with no tight cut matter (tight cuts split), and D and −D are equivalent (transpose the board).
-- **Recording experiments:** every experiment gets a folder in `agents/` and a line in `docs/state.md`. The line gives the exact question, the range, whether the check was exhaustive, the smallest counterexample, and the script name.
-- **Reporting:** return HIT (a precise claim with its range and a recheck command) or NOTHING (see `docs/delegation-queue.md`). A rule that is right 90% of the time is not a hit.
-- **Updating the graph:** add or change nodes in `map/build.py`, put each new card's id in one route in `map/dashboard_data.py`, run `python3 map/build.py`, check that the pictures are valid witnesses, and keep the statement, status and evidence consistent with `docs/state.md`.
+- **Recording experiments:** every experiment gets a folder in `agents/` with a `REPORT.md`: the exact question, the range, whether the check was exhaustive, the smallest counterexample, and the recheck command. Results that change what we believe also become dashboard cards.
+- **Reporting:** a report is a HIT (a precise claim with its range and a recheck command) or NOTHING. A rule that is right 90% of the time is not a hit.
+- **Updating the graph:** add or change nodes in `map/build.py`, put each new card's id in one route in `map/dashboard_data.py`, run `python3 map/build.py`, check that the pictures are valid witnesses, and keep the route summaries in `map/dashboard_data.py` current: the dashboard is the record of where the project stands.

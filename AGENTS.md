@@ -1,26 +1,25 @@
 # Instructions for agents (Devin, Claude, others)
 
-1. Read, in this order:
-   - `docs/lecture-notes/` (PDFs) for a readable introduction to the main threads: the machine, pins and hills, the F₄ tournament identity
-   - `docs/notes.md` first if your work touches the machine route (hole patterns, words, reachable sets, families, cuts, weights, BRIDGE): it defines every concept of that route, with numbers that cards cite as "Notes 3.2"
-   - `README.md`
-   - `docs/claims-map-guide.md` (the principles; mandatory)
-   - `docs/state.md`
-   - `docs/notation.md` only to read old reports: it maps older names (F(x), A(y), conj, interface state, …) to the notes
-   - `map/graph.json`
-2. To choose what to work on: the "Current frontier" paragraph at the top of `docs/state.md` §4 and the latest round (Round 3, tasks T10–T13) in `docs/delegation-queue.md`. You may pick a different direction if you argue in one paragraph why it is more promising.
-3. Before starting a line of work, find its node in `map/graph.json`. Check its status, its evidence, and its red children: specific attempts that already failed, with counterexamples. Don't redo a red child without a new idea.
-4. Report each task as **HIT** or **NOTHING**, using the format in `docs/delegation-queue.md`. A HIT states a precise claim, its exact range, and a recheck command that runs in under 10 minutes.
-5. If you change the graph:
-   - edit `map/build.py`, add each new card's id to one route in `map/dashboard_data.py`, and run `python3 map/build.py`;
-   - make every new node a single precise statement, with exposition first and the claim at the end of `intuition`;
-   - when an attempted rule fails, add it as a red child; leave the parent open;
-   - follow the invariant / start / step template for inductions;
-   - make sure every board picture is a valid witness of its D;
-   - update the matching line in `docs/state.md`.
-6. Put code and outputs in `agents/<task-name>/`. Shared definitions and helper code are listed in `agents/SETUP.md`.
-7. Definitions that are easy to get wrong:
-   - **Minimal move:** stones at a < b, with a+1 and b−1 empty and every mark strictly between occupied, move to a+1 and b−1. Moves with b = a+3 alone reach nothing from the start.
-   - **Valid:** Landau holds, with equality at k = n.
-   - **No tight cut:** strict inequality for every k < n.
-   - **Mirror:** D ~ −D.
+## How the project runs
+- **Devin** does the research: experiments and proofs, each in its own folder `agents/<task>/` with a `REPORT.md`, delivered as a pull request.
+- **Claude** reviews and merges the pull requests, keeps the dashboard and notes consistent, and explains results to Andrew.
+- **Andrew** reads the dashboard (https://andrew-spears.github.io/binary-xray-permutations/) and Claude's explanations. He does not read markdown state files, so there are none: the dashboard is the record of where things stand.
+
+## Where things are
+- `map/` — the dashboard. Cards in `map/build.py`; routes (each with a summary and the open gap) in `map/dashboard_data.py`; `python3 map/build.py` rebuilds `graph.json`. Rules for cards: `docs/claims-map-guide.md`.
+- `docs/notes.md` — definitions and numbered results of the machine route (cards cite "Notes 3.2"; build.py checks the citations).
+- `docs/lecture-notes/` — readable PDF introductions (machine, pins and hills, F₄ tournaments).
+- `agents/` — one folder per investigation: code, outputs, `REPORT.md`. Shared helpers: `agents/SETUP.md`.
+
+## When you finish a piece of work
+1. Write `agents/<task>/REPORT.md`: HIT (precise claim, exact range, recheck command under 10 minutes) or NOTHING. Mark what is proved, what is tested, and what is open.
+2. If it changes what we believe, update the dashboard: add or edit cards in `map/build.py` (one precise statement each; failed rules become red children; the parent stays open), put new card ids in one route in `map/dashboard_data.py`, update that route's summary and gap, run `python3 map/build.py`.
+3. Open a pull request against `main`.
+
+## Choosing what to work on
+The routes in `map/dashboard_data.py` (state "active") and their gaps are the frontier. Before starting, find the relevant card and its red children: don't redo a failed attempt without a new idea.
+
+## Definitions that are easy to get wrong
+- **Minimal move:** stones at a < b, with a+1 and b−1 empty and every mark strictly between occupied, move to a+1 and b−1.
+- **Valid:** Landau holds, with equality at k = n. **No tight cut:** strict inequality for every k < n.
+- **Mirror:** D ~ −D (transpose). Only D without a tight cut matter.
