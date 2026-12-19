@@ -3,6 +3,7 @@ alivebox 2026-11-23T14:26Z disproved 2026-11-23T14:26Z -
 alivedom 2026-11-23T14:20Z disproved 2026-11-23T14:20Z -
 anyposet 2026-11-24T00:44Z proved 2026-11-24T00:44Z -
 at 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
+bandmin 2026-12-15T04:09Z disproved 2026-12-15T04:09Z -
 blockinv 2026-11-23T15:35Z disproved 2026-11-23T15:35Z -
 blocktypes 2026-11-23T17:46Z empirical 2026-11-23T17:46Z -
 boundedframes 2026-11-23T09:09Z open 2026-11-23T09:09Z -
@@ -71,6 +72,7 @@ lrpos 2026-11-23T17:24Z disproved 2026-11-23T17:24Z -
 ly 2026-11-23T00:42Z proved 2026-11-23T00:42Z -
 majdim 2026-11-23T16:40Z empirical 2026-11-23T16:40Z -
 majred 2026-12-02T20:10Z proved 2026-12-02T20:10Z -
+markedhills 2026-12-15T04:09Z empirical 2026-12-15T04:09Z -
 maxupset 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
 meet 2026-11-23T12:51Z disproved 2026-11-23T12:51Z -
 meminv 2026-11-23T16:46Z empirical 2026-11-23T16:46Z -
@@ -133,6 +135,7 @@ stable 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
 start 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
 sum2 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
 summary 2026-11-23T11:40Z disproved 2026-11-23T11:40Z -
+summitbox 2026-12-15T04:24Z disproved 2026-12-15T04:24Z -
 sym 2026-11-23T00:42Z open 2026-11-23T00:42Z -
 symeven 2026-11-23T00:42Z open 2026-11-23T00:42Z -
 symframes 2026-11-23T10:04Z disproved 2026-11-23T10:04Z -
@@ -150,6 +153,7 @@ transfer 2026-11-23T19:27Z proved 2026-11-23T19:27Z -
 twice 2026-11-23T11:40Z empirical 2026-11-23T11:40Z -
 twoblock 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
 twochains 2026-11-24T01:01Z disproved 2026-11-24T01:01Z -
+twocolour 2026-12-15T04:09Z proved 2026-12-15T04:09Z -
 twoends 2026-11-23T14:31Z empirical 2026-11-23T14:31Z -
 twoplusone 2026-11-24T04:01Z disproved 2026-11-24T04:01Z -
 twotourn 2026-11-23T20:26Z disproved 2026-11-23T20:26Z -
