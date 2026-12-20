@@ -77,13 +77,13 @@ def release(cells, h):
             for i, (a, b) in cells.items()}
 
 
-def check(f, g, core):
+def check(f, g, core, plan=schedule):
     mid = tuple(c-i for i, c in enumerate(core))
     e = f + mid + tuple(-a for a in reversed(g))
     n = len(e)
     a = b = tuple(range(n))
     log = []
-    for op, y, idx in schedule(f, g):
+    for op, y, idx in plan(f, g):
         log.append((op, y, idx, a, b))
         if op == 'push':
             assert a[-1] == n-1 and n-1 in b
