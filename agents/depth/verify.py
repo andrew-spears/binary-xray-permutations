@@ -33,9 +33,9 @@ def valid(w):
     return min(accumulate(w)) >= 0 and all(b >= a-1 for a, b in zip(w, w[1:]))
 
 
-def rules():
+def rules(filename='rules.txt'):
     table = {}
-    for line in (HERE / 'rules.txt').read_text().splitlines():
+    for line in (HERE / filename).read_text().splitlines():
         w, v = (tuple(map(int, part.split())) for part in line.split(':'))
         assert valid(w) and valid(v) and v[0] <= 2 and w not in table
         assert len(w) == len(v) and sum(w) == sum(v)
