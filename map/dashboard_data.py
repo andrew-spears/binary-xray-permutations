@@ -171,7 +171,7 @@ FAMILIES = [
          text="Letters at most 1, then a stretch of letters 0 to 2, then a stretch of letters −2 to 0, then letters at least −1."),
     dict(id="onehigh", group="tree", name="Exactly one high stone", status="tested", card="onehigh", parent="cross", test="onehigh", example="1 2 1 0 -1 -2 -1",
          text="One letter is 2 and no letter is larger. Solvable if a statement about hole patterns after a 2 holds in general; that statement is tested only."),
-    dict(id="rest", group="tree", name="Outside the listed families", status="open", card="bridge", parent="cross", test="rest", example="4 3 2 1 0 -1 -1 -2 -3 -3",
+    dict(id="rest", group="tree", name="Outside the listed families", status="open", card="bridge", parent="cross", test="rest", example="5 4 3 2 1 0 -1 -2 -3 -4 -3 -2",
          text="A letter ≥ 3 before a letter ≤ −3, some letter outside [−4, 4], and not the most central arrangement. Other specialised constructions may still apply."),
     dict(id="even", group="other", name="Evenly spaced", status="proved", card=None, parent=None, test="even", example="0 0 0 0 0",
          text="A stone on every other mark: every letter is 0. It has exactly one solution, and every other arrangement is reached from it by minimal moves. It is tight at every cut."),

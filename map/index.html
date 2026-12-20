@@ -340,6 +340,11 @@ function overview() {
 }
 function covRow(n) { const c = stat(n); return `<span>size ${n}</span><span class="bar" title="${c.total} arrangements">${SEG.map(([k, , col, op]) => `<i style="width:${100 * c[k] / c.total}%;background:${col};opacity:${op}"></i>`).join("")}</span><span>${pct(c.total - c.rest, c.total)}% of ${c.total.toLocaleString("en")}</span>`; }
 let AN = 8, AF = "";
+const atlasLimit = () => AF === "rest" ? 13 : 10;
+function selectFamily(id) {
+  AF = id;
+  AN = AF === "rest" ? 12 : Math.min(AN, atlasLimit());
+}
 function families() {
   let bars = ""; for (let n = 4; n <= 13; n++) bars += covRow(n);
   const n = 9, ws = W(n), kids = id => G.families.filter(f => f.group === "tree" && f.parent === id);
@@ -449,7 +454,7 @@ function openCard(id, tab) { const n = byId[id], r = routeById[n.route];
     else { body.className = "pbody"; body.innerHTML = explain(n); body.scrollTop = 0; } };
   S.querySelectorAll(".tab").forEach(b => b.onclick = () => show(b.dataset.tab)); show(tab && n.vis ? "v" : "d"); }
 function openFam(f) { const ex = f.example ? parseWord(f.example) : null, t = f.test && FAM_TESTS[f.test], card = f.card && byId[f.card];
-  let rows = ""; if (t) for (let n = 5; n <= 11; n++) { const ws = W(n), k = ws.filter(t).length; rows += `<tr><th>size ${n}</th><td>${k.toLocaleString("en")}</td><td>of ${ws.length.toLocaleString("en")}</td><td>${pct(k, ws.length)}%</td></tr>`; }
+  let rows = ""; if (t) for (let n = 5; n <= 12; n++) { const ws = W(n), k = ws.filter(t).length; rows += `<tr><th>size ${n}</th><td>${k.toLocaleString("en")}</td><td>of ${ws.length.toLocaleString("en")}</td><td>${pct(k, ws.length)}%</td></tr>`; }
   const kids = G.families.filter(x => x.parent === f.id), par = f.parent && famById[f.parent];
   S.innerHTML = `<div class="phead"><button class="pbtn" data-close aria-label="Close">×</button><div class="chips">${chip(f.status, FST[f.status])}<span class="chip">Family</span></div><h2>${esc(f.name)}</h2></div><div class="pbody">
    <p class="lead">${(linkCtx(), link(esc(f.text)))}</p>${f.check ? `<div class="gap"><b>Who checked the proof</b>${esc(f.check)}</div>` : ""}
@@ -502,12 +507,12 @@ document.addEventListener("click", e => { const t = e.target;
     labNext = !!c.dataset.lab; return sheet(c.dataset.card); }
   const f = t.closest("[data-fam]"); if (f) return sheet("f." + f.dataset.fam);
   if (t.closest("[data-close]")) return sheet("");
-  const at = t.closest("[data-atlas]"); if (at) { AF = at.dataset.atlas; nav("#/families"); atlas(); return setTimeout(() => $("atlas").scrollIntoView(), 0); }
-  const an = t.closest("[data-an]"); if (an) { AN = Math.max(4, Math.min(10, AN + +an.dataset.an)); return atlas(); }
+  const at = t.closest("[data-atlas]"); if (at) { selectFamily(at.dataset.atlas); nav("#/families"); atlas(); return setTimeout(() => $("atlas").scrollIntoView(), 0); }
+  const an = t.closest("[data-an]"); if (an) { AN = Math.max(4, Math.min(atlasLimit(), AN + +an.dataset.an)); return atlas(); }
   const w = t.closest("[data-word]"); if (w) { $("lookup").value = w.dataset.word; lookup(w.dataset.word); $("look").scrollIntoView({ behavior: "smooth" }); } });
 document.addEventListener("input", e => { const t = e.target; if (t.id === "lookup") lookup(t.value);
   if (t.id === "q") { Q = t.value; fillCards(); } if (t.id === "st") { ST = t.value; fillCards(); } if (t.id === "rt") { RT = t.value; fillCards(); }
-  if (t.id === "sort") { SORT = t.value; fillCards(); } if (t.id === "lab") { LAB = t.checked; fillCards(); } if (t.id === "af") { AF = t.value; atlas(); } });
+  if (t.id === "sort") { SORT = t.value; fillCards(); } if (t.id === "lab") { LAB = t.checked; fillCards(); } if (t.id === "af") { selectFamily(t.value); atlas(); } });
 addEventListener("keydown", e => { if (e.key === "Escape" && !S.hidden) sheet(""); });
 addEventListener("message", e => { if (e.data && "graphCard" in e.data && cur && cur.startsWith("graph/")) { const id = byId[e.data.graphCard] ? e.data.graphCard : ""; cur = "graph/" + id; try { history.replaceState(null, "", "#/graph" + (id ? "/" + id : "")); } catch (err) {} } });
 window.DASH = { W, T1, FAM_TESTS, stat, parseWord, pieces, openCard, openFam, VIEWS };   // for checks from the console

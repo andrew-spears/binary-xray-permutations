@@ -405,7 +405,7 @@
    "card": "bridge",
    "parent": "cross",
    "test": "rest",
-   "example": "4 3 2 1 0 -1 -1 -2 -3 -3",
+   "example": "5 4 3 2 1 0 -1 -2 -3 -4 -3 -2",
    "text": "A letter ≥ 3 before a letter ≤ −3, some letter outside [−4, 4], and not the most central arrangement. Other specialised constructions may still apply."
   },
   {

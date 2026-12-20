@@ -119,7 +119,7 @@ function render(){ $("nv").textContent=n; $("wv").textContent=`${wi+1} / ${W.len
   $("verdict").innerHTML=h;
   const k=OK.filter(x=>x).length;
   $("tally").textContent=`Size ${n}: ${k} of ${W.length} arrangements are of a kind with a proof (${Math.round(100*k/W.length)}%).`; }
-function setN(m){ n=Math.max(3,Math.min(10,m)); W=words(n); OK=W.map(proved); $("op").disabled=OK.every(Boolean); wi=Math.floor(Math.random()*W.length); render(); }
+function setN(m){ n=Math.max(3,Math.min(12,m)); W=words(n); OK=W.map(proved); $("op").disabled=OK.every(Boolean); wi=Math.floor(Math.random()*W.length); render(); }
 $("np").onclick=()=>setN(n-1); $("nn").onclick=()=>setN(n+1);
 $("wp").onclick=()=>{ wi=(wi+W.length-1)%W.length; render(); }; $("wn").onclick=()=>{ wi=(wi+1)%W.length; render(); };
 $("wr").onclick=()=>{ wi=Math.floor(Math.random()*W.length); render(); };
