@@ -51,7 +51,7 @@
   <div class="dset" id="dset" style="text-align:center"></div>
   <div class="verdict" id="verdict"></div>
   <p class="tally" id="tally"></p>
-  <p class="legend"><b>What is proved.</b> A piece has a proof at every size if no letter ≥ 3 comes before a letter ≤ −3, if all letters lie between −3 and 3, or if it is the most central arrangement of its size. The board shows one solution; all arrangements this small were checked by computer.</p>
+  <p class="legend"><b>What is proved.</b> A piece has a proof at every size if no letter ≥ 3 comes before a letter ≤ −3, if all letters lie between −4 and 4, or if it is the most central arrangement of its size. The board shows one solution; all arrangements this small were checked by computer.</p>
   <p class="legend"><b>What is left.</b> Some pieces fall outside these three families. More specialised proofs may still apply.</p>
 </main>
 <script>
@@ -85,7 +85,7 @@ function classify(q){ const mx=Math.max(...q), mn=Math.min(...q);
     let k=j; while (k<q.length && q[k]<=0 && q[k]>=-2) k++;
     if (q.slice(k).every(e=>e>=-1)) return {ok:true, why:"a gentle beginning, one hill with letters between −2 and 2, a gentle end (one chosen stone)"}; }
   if (mx<=2 && mn>=-2) return {ok:true, why:"every letter between −2 and 2 (outside proof, JD-Jones-ASES/x-ray-lean)"};
-  if (mx<=3 && mn>=-3) return {ok:true, why:"every letter between −3 and 3"};
+  if (mx<=4 && mn>=-4) return {ok:true, why:"every letter between −4 and 4"};
   const first3=q.findIndex(e=>e>=3);
   if (first3<0 || !q.slice(first3).some(e=>e<=-3)) return {ok:true, why:"no letter ≥ 3 before a letter ≤ −3"};
   { const n=q.length, h=n>>1; let d=-h;   // the most central arrangement: diagonals -h..h, without 0 when n is even

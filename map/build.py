@@ -624,6 +624,22 @@ nodes = [
       proof="Induct on length, starting with 0. At minimum slack 0, 1 or 2, move the end sums apart by that amount and split at the minimum. Both children stay valid and bounded, and two-unit gluing restores the ends. Otherwise remove 3 and −3. The next two letters must be 2 then 1–3, or 3 then 2–3, exactly the cases of the two-sum extension.",
       evidence="Computer-assisted proof; constructive replay on every such word through size 15. Not independently reviewed.",
       refs="agents/endcycle/REPORT.md §1, solve.py; agents/lift/REPORT.md §2"),
+    N("band44", "goal", "Every word with letters between −4 and 4 is solvable", "proved",
+      "Every valid word in [−4, 4] has a permutation witness, at every length and slack.",
+      "Move the extreme sums apart by three, solve, and reserve a few cells at both ends. Reversing paths moves the holes until the cells fit with the original sums. Together with low-cut gluing, this solves the entire band [−4, 4].",
+      example="4 3 2 1 0 −1 −2 −3 −4 has zero-based permutation 8 6 3 1 7 5 0 2 4.",
+      proof="Induct on length then total internal slack, starting at 0. For minimum slack ≤2 split after lowering and use two-unit gluing. Otherwise lower by three and restore by a finite game. For 35 cases every path pairing admits a move decreasing depth. Computer-assisted; not independently reviewed.",
+      evidence="9,849 initial states; at most 66 reversals. Replayed for every valid word in the band through size 15.",
+      refs="agents/bothends/REPORT.md, check.py, solve.py"),
+    N("halfdepth", "goal", "Holes can be confined to the last half-slack sites", "proved",
+      "Any partial placement of M cells at slack s can be changed, keeping sums, to cover every row and column below M−ceil(s/2).",
+      "A hole deeper than half the slack leaves no room in the budget for a second hole next to it. Reverse a shifted path from its neighbor. Every new hole is shallower, so iteration confines all holes to depth ceil(s/2).",
+      refs="agents/bothends/STAIRS.md §1"),
+    N("stairpair", "goal", "Pair the remaining incidences into consecutive sums", "empirical",
+      "For m=2p−1 and p≥1, any 2m integers in 0..m+p−1 with sum m² and multiplicities at most two can be paired to give sums p..3p−2.",
+      "After the half-depth step these are exactly the bounds needed to add one staircase to an arbitrary partial placement. The proposed pairing would exclude any such interval of sums in a least counterexample.",
+      evidence="Exhaustive for p=1..17, including 78,379 multisets at p=17.",
+      refs="agents/bothends/STAIRS.md §§2–3, stairs.py"),
     N("frame3", "goal", "Add descending stairs of arbitrary height around a solved word", "proved",
       "For every positive b and every solved W, adjoining 3b, 3b−1, …, b+1 on the left and −b−1, …, −3b on the right gives a solved word.",
       "Shift the middle columns to make room. Reversing one path changes one missing site at each end. A local pairing then fills both ends, for every stair size and every solved middle.",
@@ -1198,6 +1214,8 @@ e(["jones22", "jonesmin"], "lift3", "related", "The same four cases plus a one- 
 e("lift3", "mincut3", "related", "Narrows the slack-3 cuts left in a smallest counterexample.", "unchecked")
 e("wrap3", "band33", "related", "Handles the high-slack step; the low cuts use two-unit gluing.")
 e("band33", "jones22", "implies", "Restrict to letters in [−2, 2].")
+e("band44", "band33", "implies", "Restrict to letters in [−3, 3].")
+e("halfdepth", "stairpair", "related", "A bound on the sites left for pairing.")
 e("frame3", "wrap3", "related", "The staircase uses more outer letters but allows arbitrary height.")
 e("wrap4any", "wrap3", "related", "The analogous extension at four fails with repetitions.")
 e(["lift3", "endcycle"], "conj", "implies", "Induction on total inner slack: lower the ends by one, solve, reconnect along the shared cycle.", "unchecked")

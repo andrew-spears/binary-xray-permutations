@@ -13,10 +13,10 @@
 
 ROUTES = [
     dict(id="goal", name="The conjecture and its reductions", state="open",
-         summary="Tight cuts split the arrangement. Cuts of slack 1 or 2 also allow gluing. A two-sum extension handles the remaining step when every letter lies between −3 and 3.",
-         gap="The conjecture is open (checked up to size 22). A smallest counterexample needs a letter outside [−3, 3], every inner slack ≥ 3 and a peak of at least 11 between consecutive visits to 3. The end-cycle claim (tested through size 15) would finish it.",
-         key="conj tightcut notight jones22 jonesmin lift3 band33 endcycle",
-         nodes="conj notight tightcut jones22 jonesmin lift3 mincut3 wrap3 band33 frame3 wrap4any rarefibres endcycle anchor compchain chainany"),
+         summary="Cuts of slack 0, 1 or 2 allow gluing. A three-unit transfer handles the remaining step when every letter lies between −4 and 4.",
+         gap="The conjecture is open (checked up to size 22). A smallest counterexample needs a letter outside [−4, 4], every inner slack ≥ 3 and a peak of at least 11 between consecutive visits to 3. The end-cycle claim (tested through size 15) would finish it.",
+         key="conj tightcut notight jones22 jonesmin lift3 band44 endcycle",
+         nodes="conj notight tightcut jones22 jonesmin lift3 mincut3 wrap3 band33 band44 halfdepth stairpair frame3 wrap4any rarefibres endcycle anchor compchain chainany"),
     dict(id="cuts", name="One hole pattern for both halves", state="active",
          summary="Cut an arrangement in two and look for a hole pattern (a board with some rows and columns already used) that the first part can reach and the second part can finish from. The largest proved family comes from this: an explicit set of hole patterns stays inside the reachable set, one letter at a time. A weight on the hole patterns reduces the whole conjecture to one inequality per slack (proved), and an explicit weight passes it up to slack 24. Definitions and the proved steps: Notes §5–§8.",
          gap="The middle of a word, from the first high stone to the last low stone. The claim that the middle joins one explicit set of hole patterns to another (BRIDGE: some walk goes from the first set into the second) holds for every word up to size 13; the proof for letters up to 1 does not extend to it, and the stronger form in which every pattern of the second set is reached is false.",
@@ -90,8 +90,8 @@ ROUTES = [
 ]
 
 HIGHLIGHTS = [
-    dict(kind="result", id="band33",
-         text="Every valid word with letters between −3 and 3 is solvable. Adding back the outer stones takes at most four path reversals in the high-slack case (computer-assisted proof; not independently reviewed)."),
+    dict(kind="result", id="band44",
+         text="Every valid word with letters between −4 and 4 is solvable. A three-unit transfer uses at most 66 path reversals in the high-slack case (computer-assisted proof; not independently reviewed)."),
     dict(kind="result", id="jones22",
          text="Outside result (JD-Jones-ASES/x-ray-lean, Lean-checked): every valid word with letters between −2 and 2 is solvable, at every slack, by a four-case induction on the end stones. The same cases show a smallest counterexample must start with a letter ≥ 3 or end with one ≤ −3. Replayed here for n ≤ 13."),
     dict(kind="result", id="lift3",
@@ -162,7 +162,7 @@ FAMILIES = [
     dict(id="l1", group="tree", name="Every stone within one mark of evenly spaced", status="proved", card="l1", parent="upone", test="l1", example="1 0 1 0 -1 -1", check=_AI,
          text="Every letter is −1, 0 or 1. Proved for every size and slack by an induction that keeps an explicit set of hole patterns inside every reachable set (Notes 5.4)."),
     dict(id="cross", group="tree", name="A high stone before a low stone", status="open", card="bridge", parent="notight", test="cross", example="3 2 1 0 0 0 -1 -2 -3",
-         text="Everything not covered by the family above. The coverage bars also count words with no letter ≥ 3 before a letter ≤ −3, words in [−3, 3], and the most central arrangement."),
+         text="Everything not covered by the family above. The coverage bars also count words with no letter ≥ 3 before a letter ≤ −3, words in [−4, 4], and the most central arrangement."),
     dict(id="uni", group="tree", name="Rises then falls, small letters", status="proved", card="uni4", parent="cross", test="uni", example="2 1 0 0 -1 -2",
          check="Hand proofs by AI sessions. The counts were checked by brute force up to size 10.",
          text="All positive letters come before all negative ones, with at most 2 above and 4 below, or at most 4 above and 2 below. Proved by fixing one or two chosen stones and showing that the number of ways to place the rest is odd."),
@@ -172,7 +172,7 @@ FAMILIES = [
     dict(id="onehigh", group="tree", name="Exactly one high stone", status="tested", card="onehigh", parent="cross", test="onehigh", example="1 2 1 0 -1 -2 -1",
          text="One letter is 2 and no letter is larger. Solvable if a statement about hole patterns after a 2 holds in general; that statement is tested only."),
     dict(id="rest", group="tree", name="Outside the listed families", status="open", card="bridge", parent="cross", test="rest", example="4 3 2 1 0 -1 -1 -2 -3 -3",
-         text="A letter ≥ 3 before a letter ≤ −3, some letter outside [−3, 3], and not the most central arrangement. Other specialised constructions may still apply."),
+         text="A letter ≥ 3 before a letter ≤ −3, some letter outside [−4, 4], and not the most central arrangement. Other specialised constructions may still apply."),
     dict(id="even", group="other", name="Evenly spaced", status="proved", card=None, parent=None, test="even", example="0 0 0 0 0",
          text="A stone on every other mark: every letter is 0. It has exactly one solution, and every other arrangement is reached from it by minimal moves. It is tight at every cut."),
     dict(id="small", group="other", name="Size at most 22", status="computer", card="conj", parent=None, test=None, example="",

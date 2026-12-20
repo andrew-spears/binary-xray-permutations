@@ -5,6 +5,7 @@ anchor 2026-12-16T22:21Z empirical 2026-12-16T22:21Z -
 anyposet 2026-11-24T00:44Z proved 2026-11-24T00:44Z -
 at 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
 band33 2026-12-19T23:18Z proved 2026-12-19T23:18Z -
+band44 2026-12-20T00:08Z proved 2026-12-20T00:08Z -
 bandmin 2026-12-15T04:09Z disproved 2026-12-15T04:09Z -
 blockinv 2026-11-23T15:35Z disproved 2026-11-23T15:35Z -
 blocktypes 2026-11-23T17:46Z empirical 2026-11-23T17:46Z -
@@ -51,6 +52,7 @@ goodwitness 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
 grammar 2026-11-23T10:51Z disproved 2026-11-23T10:51Z -
 greedy 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
 gstep 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
+halfdepth 2026-12-20T00:08Z proved 2026-12-20T00:08Z -
 hallanypath 2026-11-24T04:01Z disproved 2026-11-24T04:01Z -
 hallevery 2026-11-24T04:01Z disproved 2026-11-24T04:01Z -
 hallnear 2026-11-24T04:01Z empirical 2026-11-24T04:01Z -
@@ -143,6 +145,7 @@ simorder 2026-11-23T15:25Z disproved 2026-11-23T15:25Z -
 slack16 2026-11-23T11:40Z empirical 2026-11-23T11:40Z -
 slackB 2026-11-23T11:40Z open 2026-11-23T11:40Z -
 stable 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
+stairpair 2026-12-20T00:08Z empirical 2026-12-20T00:08Z -
 start 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
 sum2 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
 summary 2026-11-23T11:40Z disproved 2026-11-23T11:40Z -

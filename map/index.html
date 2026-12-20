@@ -201,9 +201,9 @@ T1.cross = q => !T1.nocross(q);
 // the most central arrangement: every diagonal from -floor(n/2) to floor(n/2), without 0 when n is even
 T1.centre = q => { const n = q.length, h = n >> 1; let d = -h; return diag(q).every(x => { if (d === 0 && n % 2 === 0) d++; return x === d++; }); };
 T1.l22 = q => mx(q) <= 2 && mn(q) >= -2;
-T1.band33 = q => mx(q) <= 3 && mn(q) >= -3;
+T1.band44 = q => mx(q) <= 4 && mn(q) >= -4;
 T1.lift3 = q => { const i = q.findIndex(e => e >= 3); return i < 0 || !q.slice(i).some(e => e <= -3); };
-T1.proved = q => T1.lift3(q) || T1.band33(q) || T1.centre(q);
+T1.proved = q => T1.lift3(q) || T1.band44(q) || T1.centre(q);
 const maxSlack = w => { let s = 0, m = 0; for (const e of w) { s += e; m = Math.max(m, s); } return m; };
 const whole = f => w => pieces(w).length === 1 && f(w);
 const FAM_TESTS = { all: w => true, tight: w => pieces(w).length > 1, notight: w => pieces(w).length === 1,
@@ -214,10 +214,10 @@ const FAM_TESTS = { all: w => true, tight: w => pieces(w).length > 1, notight: w
 function why(q) { if (T1.even(q)) return q.length === 1 ? "a stone at its evenly spaced place" : "evenly spaced"; if (T1.l1(q)) return "every stone within one mark of evenly spaced";
   if (T1.upone(q)) return "no high stone, or no low stone"; if (T1.nocross(q)) return "every low stone comes before every high stone";
   if (T1.uni(q)) return "rises then falls with small letters"; if (T1.hill(q)) return "a gentle beginning, one hill, a gentle end"; if (T1.l22(q)) return "every letter between −2 and 2 (outside proof)";
-  if (T1.band33(q)) return "every letter between −3 and 3"; if (T1.lift3(q)) return "no letter ≥ 3 before a letter ≤ −3"; if (T1.centre(q)) return "the most central arrangement"; return null; }
+  if (T1.band44(q)) return "every letter between −4 and 4"; if (T1.lift3(q)) return "no letter ≥ 3 before a letter ≤ −3"; if (T1.centre(q)) return "the most central arrangement"; return null; }
 const WC = {}; const W = n => WC[n] ||= words(n);
 // seg: which part of the coverage bar an arrangement belongs to
-const SEG = [["rest", "Outside the listed families (solvable by computer search)", "var(--em)", .85], ["shape", "Two-unit gluing, letters in [−3, 3], or most central", "var(--pr)", .5], ["nocross", "No high stone before a low stone", "var(--pr)", 1], ["tight", "Splits at tight cuts into proved pieces", "var(--pr)", .72]];
+const SEG = [["rest", "Outside the listed families (solvable by computer search)", "var(--em)", .85], ["shape", "Two-unit gluing, letters in [−4, 4], or most central", "var(--pr)", .5], ["nocross", "No high stone before a low stone", "var(--pr)", 1], ["tight", "Splits at tight cuts into proved pieces", "var(--pr)", .72]];
 function seg(w) { const P = pieces(w); if (!P.every(T1.proved)) return "rest"; if (P.length > 1) return "tight"; return T1.nocross(w) ? "nocross" : "shape"; }
 const SC = {}; function stat(n) { if (SC[n]) return SC[n]; const c = { total: 0, tight: 0, nocross: 0, shape: 0, rest: 0 }; for (const w of W(n)) { c.total++; c[seg(w)]++; } return SC[n] = c; }
 function witness(D, budget = 300000) { const n = D.length, rows = Array(n + 1).fill(false), cols = Array(n + 2).fill(false), pts = [];

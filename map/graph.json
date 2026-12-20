@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "areas": [
   {
    "id": "families",
@@ -27,9 +27,9 @@
    "id": "goal",
    "name": "The conjecture and its reductions",
    "state": "open",
-   "summary": "Tight cuts split the arrangement. Cuts of slack 1 or 2 also allow gluing. A two-sum extension handles the remaining step when every letter lies between −3 and 3.",
-   "gap": "The conjecture is open (checked up to size 22). A smallest counterexample needs a letter outside [−3, 3], every inner slack ≥ 3 and a peak of at least 11 between consecutive visits to 3. The end-cycle claim (tested through size 15) would finish it.",
-   "key": "conj tightcut notight jones22 jonesmin lift3 band33 endcycle"
+   "summary": "Cuts of slack 0, 1 or 2 allow gluing. A three-unit transfer handles the remaining step when every letter lies between −4 and 4.",
+   "gap": "The conjecture is open (checked up to size 22). A smallest counterexample needs a letter outside [−4, 4], every inner slack ≥ 3 and a peak of at least 11 between consecutive visits to 3. The end-cycle claim (tested through size 15) would finish it.",
+   "key": "conj tightcut notight jones22 jonesmin lift3 band44 endcycle"
   },
   {
    "id": "cuts",
@@ -147,8 +147,8 @@
  "highlights": [
   {
    "kind": "result",
-   "id": "band33",
-   "text": "Every valid word with letters between −3 and 3 is solvable. Adding back the outer stones takes at most four path reversals in the high-slack case (computer-assisted proof; not independently reviewed)."
+   "id": "band44",
+   "text": "Every valid word with letters between −4 and 4 is solvable. A three-unit transfer uses at most 66 path reversals in the high-slack case (computer-assisted proof; not independently reviewed)."
   },
   {
    "kind": "result",
@@ -360,7 +360,7 @@
    "parent": "notight",
    "test": "cross",
    "example": "3 2 1 0 0 0 -1 -2 -3",
-   "text": "Everything not covered by the family above. The coverage bars also count words with no letter ≥ 3 before a letter ≤ −3, words in [−3, 3], and the most central arrangement."
+   "text": "Everything not covered by the family above. The coverage bars also count words with no letter ≥ 3 before a letter ≤ −3, words in [−4, 4], and the most central arrangement."
   },
   {
    "id": "uni",
@@ -406,7 +406,7 @@
    "parent": "cross",
    "test": "rest",
    "example": "4 3 2 1 0 -1 -1 -2 -3 -3",
-   "text": "A letter ≥ 3 before a letter ≤ −3, some letter outside [−3, 3], and not the most central arrangement. Other specialised constructions may still apply."
+   "text": "A letter ≥ 3 before a letter ≤ −3, some letter outside [−4, 4], and not the most central arrangement. Other specialised constructions may still apply."
   },
   {
    "id": "even",
@@ -5848,6 +5848,46 @@
    "since": "2026-12-19T23:18Z"
   },
   {
+   "id": "band44",
+   "area": "goal",
+   "title": "Every word with letters between −4 and 4 is solvable",
+   "status": "proved",
+   "intuition": "Move the extreme sums apart by three, solve, and reserve a few cells at both ends. Reversing paths moves the holes until the cells fit with the original sums. Together with low-cut gluing, this solves the entire band [−4, 4].",
+   "statement": "Every valid word in [−4, 4] has a permutation witness, at every length and slack.",
+   "example": "4 3 2 1 0 −1 −2 −3 −4 has zero-based permutation 8 6 3 1 7 5 0 2 4.",
+   "proof": "Induct on length then total internal slack, starting at 0. For minimum slack ≤2 split after lowering and use two-unit gluing. Otherwise lower by three and restore by a finite game. For 35 cases every path pairing admits a move decreasing depth. Computer-assisted; not independently reviewed.",
+   "evidence": "9,849 initial states; at most 66 reversals. Replayed for every valid word in the band through size 15.",
+   "refs": "agents/bothends/REPORT.md, check.py, solve.py",
+   "route": "goal",
+   "added": "2026-12-20T00:08Z",
+   "since": "2026-12-20T00:08Z"
+  },
+  {
+   "id": "halfdepth",
+   "area": "goal",
+   "title": "Holes can be confined to the last half-slack sites",
+   "status": "proved",
+   "intuition": "A hole deeper than half the slack leaves no room in the budget for a second hole next to it. Reverse a shifted path from its neighbor. Every new hole is shallower, so iteration confines all holes to depth ceil(s/2).",
+   "statement": "Any partial placement of M cells at slack s can be changed, keeping sums, to cover every row and column below M−ceil(s/2).",
+   "refs": "agents/bothends/STAIRS.md §1",
+   "route": "goal",
+   "added": "2026-12-20T00:08Z",
+   "since": "2026-12-20T00:08Z"
+  },
+  {
+   "id": "stairpair",
+   "area": "goal",
+   "title": "Pair the remaining incidences into consecutive sums",
+   "status": "empirical",
+   "intuition": "After the half-depth step these are exactly the bounds needed to add one staircase to an arbitrary partial placement. The proposed pairing would exclude any such interval of sums in a least counterexample.",
+   "statement": "For m=2p−1 and p≥1, any 2m integers in 0..m+p−1 with sum m² and multiplicities at most two can be paired to give sums p..3p−2.",
+   "evidence": "Exhaustive for p=1..17, including 78,379 multisets at p=17.",
+   "refs": "agents/bothends/STAIRS.md §§2–3, stairs.py",
+   "route": "goal",
+   "added": "2026-12-20T00:08Z",
+   "since": "2026-12-20T00:08Z"
+  },
+  {
    "id": "frame3",
    "area": "goal",
    "title": "Add descending stairs of arbitrary height around a solved word",
@@ -7729,6 +7769,20 @@
    "kind": "implies",
    "status": "proved",
    "why": "Restrict to letters in [−2, 2]."
+  },
+  {
+   "from": "band44",
+   "to": "band33",
+   "kind": "implies",
+   "status": "proved",
+   "why": "Restrict to letters in [−3, 3]."
+  },
+  {
+   "from": "halfdepth",
+   "to": "stairpair",
+   "kind": "related",
+   "status": "proved",
+   "why": "A bound on the sites left for pairing."
   },
   {
    "from": "frame3",
