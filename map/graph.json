@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "areas": [
   {
    "id": "families",
@@ -29,7 +29,7 @@
    "state": "open",
    "summary": "Cuts of slack 0, 1 or 2 allow gluing. A three-unit transfer handles the remaining step when every letter lies between −4 and 4.",
    "gap": "The conjecture is open (checked up to size 22). A smallest counterexample needs a letter outside [−4, 4], every inner slack ≥ 3 and a peak of at least 11 between consecutive visits to 3. The end-cycle claim (tested through size 15) would finish it.",
-   "key": "conj tightcut notight jones22 jonesmin lift3 band44 endcycle"
+   "key": "conj tightcut notight jones22 jonesmin lift3 band44 endcycle slidered slide"
   },
   {
    "id": "cuts",
@@ -145,6 +145,11 @@
   }
  ],
  "highlights": [
+  {
+   "kind": "lead",
+   "id": "slide",
+   "text": "One open lemma would prove the whole conjecture: two empty lines (row x, column y) can move one step inward when the smallest target exceeds x. Proved reduction (PR #52); the lemma holds on every board through n = 16."
+  },
   {
    "kind": "result",
    "id": "band44",
@@ -5902,6 +5907,102 @@
    "since": "2026-12-19T23:18Z"
   },
   {
+   "id": "armsasym",
+   "area": "goal",
+   "title": "Unequal arms around any solved middle: at least 2^(p−1) right arms",
+   "status": "proved",
+   "intuition": "Builds on 'Add descending stairs of arbitrary height around a solved word'. One side asks for releases one at a time, the other pays several at once in a batch of path reversals. Claim: every composition of p gives a working right arm.",
+   "statement": "For any solved M and p ≥ 1, the word p, p−1, …, 1, M, R is solvable for at least 2^(p−1) different right arms R, one for each composition of p: a part k contributes −1, −2, …, −(k−1) followed by h−k+1 copies of −k, where h is p minus the earlier parts.",
+   "example": "5 = 3 + 2 gives 5 4 3 2 1 M −1 −2 −3 −3 −3 −1 −2, with at least 144 times as many solutions as M.",
+   "proof": "Devin's proof, agents/asym/REPORT.md (PR #47), with a general batching rule; not yet read by a second reader.",
+   "refs": "agents/asym/REPORT.md, batch.py",
+   "route": "goal",
+   "added": "2026-12-21T01:22Z",
+   "since": "2026-12-21T01:22Z"
+  },
+  {
+   "id": "armscarry",
+   "area": "goal",
+   "title": "One carry joins a left arm to any right arm of 1s and 2s",
+   "status": "proved",
+   "intuition": "Builds on 'Unequal arms around any solved middle'. Reduce from the outside in; the right side keeps a single outstanding coordinate, and each payment from the left places some right stones before it and some after. No bound on the letters inside M.",
+   "statement": "Let F be nonnegative with drops at most one and last letter at most one, and G any string of 1s and 2s with the same total. Then F M (−reverse G) is solvable for every solved M.",
+   "example": "5 4 3 2 1 M −1 −2 −2 −1 −2 −1 −2 −2 −2.",
+   "proof": "Devin's proof, agents/carry/REPORT.md (PR #48); not yet read by a second reader.",
+   "refs": "agents/carry/REPORT.md, wrap.py",
+   "route": "goal",
+   "added": "2026-12-21T01:22Z",
+   "since": "2026-12-21T01:22Z"
+  },
+  {
+   "id": "armsmany",
+   "area": "goal",
+   "title": "k carries: arms ending in k, k−1, …, 1",
+   "status": "proved",
+   "intuition": "Builds on 'One carry joins a left arm to any right arm of 1s and 2s'. Keep k outstanding coordinates; only their spread (at most 3) matters, and a parity walk picks which one survives at the end.",
+   "statement": "For every k ≥ 2: if F and G are positive arms with equal totals, both ending in k, k−1, …, 1, with F otherwise using letters k to k+3 (drops at most one) and G letters k or k+1, then F M (−reverse G) is solvable for every solved M.",
+   "proof": "Devin's proof, agents/carry/MANY.md (PR #49); not yet read by a second reader.",
+   "refs": "agents/carry/MANY.md, many.py",
+   "route": "goal",
+   "added": "2026-12-21T01:22Z",
+   "since": "2026-12-21T01:22Z"
+  },
+  {
+   "id": "armssync",
+   "area": "goal",
+   "title": "Two clocks: arms of 1s, 2s and 3s with solved blocks inserted after every 1",
+   "status": "proved",
+   "intuition": "Builds on the one-carry and k-carry cards. Read both arms at one unit of area per tick and pay with path reversals chosen using both arms at once. The induction runs over a finite set of states (76 basis sets, 221 transitions), independent of length.",
+   "statement": "Let F and G be positive words in 1, 2, 3 with drops at most one, each ending in 1, with equal totals. Then F M (−reverse G) is solvable for every solved M, and after every 1 on either arm one may insert any solved block. So a smallest counterexample has no such decomposition.",
+   "example": "F = 2 1 1 1 1, G = 3 2 1: pay 2, L, pay 1, L, R, pay 1, L, pay 1, L, R, pay 1, L, R.",
+   "proof": "Devin's finite-state proof, agents/sync/REPORT.md (PR #51); python3 agents/sync/clock.py checks it. Not yet read by a second reader.",
+   "refs": "agents/sync/REPORT.md, clock.py, replay.py",
+   "route": "goal",
+   "added": "2026-12-21T01:22Z",
+   "since": "2026-12-21T01:22Z"
+  },
+  {
+   "id": "slidered",
+   "area": "goal",
+   "title": "The conjecture and G1 follow from one two-hole slide lemma",
+   "status": "proved",
+   "intuition": "Induction on size. Tight cuts split. Otherwise move the two holes outward by one: that lowers the slack by one exactly at the cuts between them, so the outer board is valid and smaller in slack. Solve it and slide back. G1 reduces to the two-hole boards by placing the smallest stone and reversing one path.",
+   "statement": "Let B(x, y) be the n × n board without row x and column y. If the Slide lemma holds (solvable on B(x−1, y+1) implies solvable on B(x, y) for the same targets, whenever 0 < x < y < n−1 and the smallest target exceeds x), then G1 and the full conjecture hold.",
+   "proof": "Devin's proof, agents/slide/REPORT.md (PR #52); the G1 lift is replayed through m = 10 by agents/slide/lift.py. Not yet read by a second reader.",
+   "refs": "agents/slide/REPORT.md, lift.py",
+   "route": "goal",
+   "added": "2026-12-21T01:22Z",
+   "since": "2026-12-21T01:22Z"
+  },
+  {
+   "id": "slide",
+   "area": "goal",
+   "title": "Slide: two holes can move one step inward when the smallest target exceeds the low hole",
+   "status": "empirical",
+   "intuition": "Builds on 'The conjecture and G1 follow from one two-hole slide lemma'. It is the one-unit version of the trade-back in the ±4 proof, stated for every board with no letter bound. It is existential: the new solution need not come from the old one. Claim: the guarded slide always works.",
+   "statement": "For 0 < x < y < n−1 and smallest target > x: if the targets are solvable on B(x−1, y+1), they are solvable on B(x, y).",
+   "example": "Rows and columns 1–6, targets 5 6 7 8 9 (zero-based: holes x = 2, y = 3, smallest target 3 > 2). Outer board, row 2 and column 5 empty: stones (1,4) (3,6) (4,2) (5,3) (6,1). Slid board, row 3 and column 4 empty: stones (1,5) (2,6) (4,1) (5,2) (6,3). Slacks go from 3 4 4 3 to 3 5 5 3: only the cuts between the holes change.",
+   "evidence": "Every strict guarded two-hole board through n = 16 is solvable (10,535,460 guarded instances at n = 16). Recheck: g++ -O3 -std=c++17 agents/slide/check.cpp -o /tmp/slide && /tmp/slide.",
+   "refs": "agents/slide/REPORT.md, check.cpp",
+   "route": "goal",
+   "added": "2026-12-21T01:22Z",
+   "since": "2026-12-21T01:22Z"
+  },
+  {
+   "id": "slideparity",
+   "area": "goal",
+   "title": "Without the guard, slides can fail by parity",
+   "status": "proved",
+   "intuition": "Builds on 'Slide'. The unit excess and deficit at the two cuts force which coordinates the middle uses, and then odd sums need an equal number of even and odd coordinates, which fails. The guard rules out the first cut. Failed slides are not counterexamples to the conjecture.",
+   "statement": "If two internal cuts i ≤ x < y ≤ j have slack one, i, x, y, j have the same parity, and every target between the cuts is odd, then B(x, y) has no solution. Through n = 16 this explains every failure of an unguarded slide.",
+   "example": "Rows and columns 1–5, targets 3 5 7 9: with row 1 and column 5 empty the stones (2,1) (3,2) (4,3) (5,4) work; with row 2 and column 4 empty there is no solution. The guard fails here (zero-based smallest target 1 is not > x = 1).",
+   "proof": "Devin's proof, agents/slide/REPORT.md; the converse is only checked (33,218 impossible instances at n = 16, all explained).",
+   "refs": "agents/slide/REPORT.md",
+   "route": "goal",
+   "added": "2026-12-21T01:22Z",
+   "since": "2026-12-21T01:22Z"
+  },
+  {
    "id": "wrap4any",
    "area": "goal",
    "title": "Sums 3 and 4 suffice to add 4 and −4 even with repetitions",
@@ -7783,6 +7884,72 @@
    "kind": "related",
    "status": "proved",
    "why": "A bound on the sites left for pairing."
+  },
+  {
+   "from": "frame3",
+   "to": "armsasym",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Unequal arms generalise the matched stairs."
+  },
+  {
+   "from": "armsasym",
+   "to": "armscarry",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Same batching of path reversals; one carry on the right."
+  },
+  {
+   "from": "armscarry",
+   "to": "armsmany",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "k carries instead of one."
+  },
+  {
+   "from": [
+    "armscarry",
+    "armsmany"
+   ],
+   "to": "armssync",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Two clocks schedule both arms at once."
+  },
+  {
+   "from": "slide",
+   "to": "slidered",
+   "kind": "implies",
+   "status": "unchecked",
+   "why": "Hole-moving induction on size and slack."
+  },
+  {
+   "from": "slidered",
+   "to": "conj",
+   "kind": "implies",
+   "status": "unchecked",
+   "why": "Proved reduction (PR #52)."
+  },
+  {
+   "from": "slidered",
+   "to": "g1",
+   "kind": "implies",
+   "status": "unchecked",
+   "why": "Place the smallest stone, reverse one path."
+  },
+  {
+   "from": "slideparity",
+   "to": "slide",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Shows the guard is needed; failures without it are not counterexamples."
+  },
+  {
+   "from": "band44",
+   "to": "slide",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Same push-out, solve, trade-back shape; Slide is the uniform one-unit version."
   },
   {
    "from": "frame3",
