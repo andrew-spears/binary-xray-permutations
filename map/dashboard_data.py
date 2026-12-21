@@ -90,6 +90,8 @@ ROUTES = [
 ]
 
 HIGHLIGHTS = [
+    dict(kind="lead", id="slide",
+         text="One open lemma would prove the whole conjecture: two empty lines (row x, column y) can move one step inward when the smallest target exceeds x. Proved reduction (PR #52); the lemma holds on every board through n = 16."),
     dict(kind="result", id="band44",
          text="Every valid word with letters between −4 and 4 is solvable. A three-unit transfer uses at most 66 path reversals in the high-slack case (computer-assisted proof; not independently reviewed)."),
     dict(kind="result", id="jones22",

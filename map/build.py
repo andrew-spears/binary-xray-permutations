@@ -646,6 +646,46 @@ nodes = [
       example="For b = 2, put 6 5 4 3 and −3 −4 −5 −6 around 2 1 0 1 0 −1 −1 −2. A zero-based permutation is 11 6 4 5 15 12 14 2 7 1 13 10 0 3 8 9.",
       proof="Of 5b paths, at most b start too low and b finish too high. Reversing a good one leaves at each end the list 0…4b−1 with one x replaced by x+b, after reflection on the right. Pair complementary bands of length b using a cyclic shift on a central interval in one pair and a word in [−1,1] in the other, then orient the cycles.",
       refs="agents/endcycle/FRAME.md, frame.py"),
+    N("armsasym", "goal", "Unequal arms around any solved middle: at least 2^(p−1) right arms", "proved",
+      "For any solved M and p ≥ 1, the word p, p−1, …, 1, M, R is solvable for at least 2^(p−1) different right arms R, one for each composition of p: a part k contributes −1, −2, …, −(k−1) followed by h−k+1 copies of −k, where h is p minus the earlier parts.",
+      "Builds on 'Add descending stairs of arbitrary height around a solved word'. One side asks for releases one at a time, the other pays several at once in a batch of path reversals. Claim: every composition of p gives a working right arm.",
+      example="5 = 3 + 2 gives 5 4 3 2 1 M −1 −2 −3 −3 −3 −1 −2, with at least 144 times as many solutions as M.",
+      proof="Devin's proof, agents/asym/REPORT.md (PR #47), with a general batching rule; not yet read by a second reader.",
+      refs="agents/asym/REPORT.md, batch.py"),
+    N("armscarry", "goal", "One carry joins a left arm to any right arm of 1s and 2s", "proved",
+      "Let F be nonnegative with drops at most one and last letter at most one, and G any string of 1s and 2s with the same total. Then F M (−reverse G) is solvable for every solved M.",
+      "Builds on 'Unequal arms around any solved middle'. Reduce from the outside in; the right side keeps a single outstanding coordinate, and each payment from the left places some right stones before it and some after. No bound on the letters inside M.",
+      example="5 4 3 2 1 M −1 −2 −2 −1 −2 −1 −2 −2 −2.",
+      proof="Devin's proof, agents/carry/REPORT.md (PR #48); not yet read by a second reader.",
+      refs="agents/carry/REPORT.md, wrap.py"),
+    N("armsmany", "goal", "k carries: arms ending in k, k−1, …, 1", "proved",
+      "For every k ≥ 2: if F and G are positive arms with equal totals, both ending in k, k−1, …, 1, with F otherwise using letters k to k+3 (drops at most one) and G letters k or k+1, then F M (−reverse G) is solvable for every solved M.",
+      "Builds on 'One carry joins a left arm to any right arm of 1s and 2s'. Keep k outstanding coordinates; only their spread (at most 3) matters, and a parity walk picks which one survives at the end.",
+      proof="Devin's proof, agents/carry/MANY.md (PR #49); not yet read by a second reader.",
+      refs="agents/carry/MANY.md, many.py"),
+    N("armssync", "goal", "Two clocks: arms of 1s, 2s and 3s with solved blocks inserted after every 1", "proved",
+      "Let F and G be positive words in 1, 2, 3 with drops at most one, each ending in 1, with equal totals. Then F M (−reverse G) is solvable for every solved M, and after every 1 on either arm one may insert any solved block. So a smallest counterexample has no such decomposition.",
+      "Builds on the one-carry and k-carry cards. Read both arms at one unit of area per tick and pay with path reversals chosen using both arms at once. The induction runs over a finite set of states (76 basis sets, 221 transitions), independent of length.",
+      example="F = 2 1 1 1 1, G = 3 2 1: pay 2, L, pay 1, L, R, pay 1, L, pay 1, L, R, pay 1, L, R.",
+      proof="Devin's finite-state proof, agents/sync/REPORT.md (PR #51); python3 agents/sync/clock.py checks it. Not yet read by a second reader.",
+      refs="agents/sync/REPORT.md, clock.py, replay.py"),
+    N("slidered", "goal", "The conjecture and G1 follow from one two-hole slide lemma", "proved",
+      "Let B(x, y) be the n × n board without row x and column y. If the Slide lemma holds (solvable on B(x−1, y+1) implies solvable on B(x, y) for the same targets, whenever 0 < x < y < n−1 and the smallest target exceeds x), then G1 and the full conjecture hold.",
+      "Induction on size. Tight cuts split. Otherwise move the two holes outward by one: that lowers the slack by one exactly at the cuts between them, so the outer board is valid and smaller in slack. Solve it and slide back. G1 reduces to the two-hole boards by placing the smallest stone and reversing one path.",
+      proof="Devin's proof, agents/slide/REPORT.md (PR #52); the G1 lift is replayed through m = 10 by agents/slide/lift.py. Not yet read by a second reader.",
+      refs="agents/slide/REPORT.md, lift.py"),
+    N("slide", "goal", "Slide: two holes can move one step inward when the smallest target exceeds the low hole", "empirical",
+      "For 0 < x < y < n−1 and smallest target > x: if the targets are solvable on B(x−1, y+1), they are solvable on B(x, y).",
+      "Builds on 'The conjecture and G1 follow from one two-hole slide lemma'. It is the one-unit version of the trade-back in the ±4 proof, stated for every board with no letter bound. It is existential: the new solution need not come from the old one. Claim: the guarded slide always works.",
+      example="Rows and columns 1–6, targets 5 6 7 8 9 (zero-based: holes x = 2, y = 3, smallest target 3 > 2). Outer board, row 2 and column 5 empty: stones (1,4) (3,6) (4,2) (5,3) (6,1). Slid board, row 3 and column 4 empty: stones (1,5) (2,6) (4,1) (5,2) (6,3). Slacks go from 3 4 4 3 to 3 5 5 3: only the cuts between the holes change.",
+      evidence="Every strict guarded two-hole board through n = 16 is solvable (10,535,460 guarded instances at n = 16). Recheck: g++ -O3 -std=c++17 agents/slide/check.cpp -o /tmp/slide && /tmp/slide.",
+      refs="agents/slide/REPORT.md, check.cpp"),
+    N("slideparity", "goal", "Without the guard, slides can fail by parity", "proved",
+      "If two internal cuts i ≤ x < y ≤ j have slack one, i, x, y, j have the same parity, and every target between the cuts is odd, then B(x, y) has no solution. Through n = 16 this explains every failure of an unguarded slide.",
+      "Builds on 'Slide'. The unit excess and deficit at the two cuts force which coordinates the middle uses, and then odd sums need an equal number of even and odd coordinates, which fails. The guard rules out the first cut. Failed slides are not counterexamples to the conjecture.",
+      example="Rows and columns 1–5, targets 3 5 7 9: with row 1 and column 5 empty the stones (2,1) (3,2) (4,3) (5,4) work; with row 2 and column 4 empty there is no solution. The guard fails here (zero-based smallest target 1 is not > x = 1).",
+      proof="Devin's proof, agents/slide/REPORT.md; the converse is only checked (33,218 impossible instances at n = 16, all explained).",
+      refs="agents/slide/REPORT.md"),
     N("wrap4any", "goal", "Sums 3 and 4 suffice to add 4 and −4 even with repetitions", "disproved",
       "Every permutation on 0…m−1 whose sums include 3 and 4 extends to size m+2 with all sums increased by 2 and extra sums 4 and 2m−2.",
       "The unrestricted two-sum analogue fails with repeated sums. This does not refute a binary extension.",
@@ -1216,6 +1256,15 @@ e("wrap3", "band33", "related", "Handles the high-slack step; the low cuts use t
 e("band33", "jones22", "implies", "Restrict to letters in [−2, 2].")
 e("band44", "band33", "implies", "Restrict to letters in [−3, 3].")
 e("halfdepth", "stairpair", "related", "A bound on the sites left for pairing.")
+e("frame3", "armsasym", "related", "Unequal arms generalise the matched stairs.", "unchecked")
+e("armsasym", "armscarry", "related", "Same batching of path reversals; one carry on the right.", "unchecked")
+e("armscarry", "armsmany", "related", "k carries instead of one.", "unchecked")
+e(["armscarry", "armsmany"], "armssync", "related", "Two clocks schedule both arms at once.", "unchecked")
+e("slide", "slidered", "implies", "Hole-moving induction on size and slack.", "unchecked")
+e("slidered", "conj", "implies", "Proved reduction (PR #52).", "unchecked")
+e("slidered", "g1", "implies", "Place the smallest stone, reverse one path.", "unchecked")
+e("slideparity", "slide", "related", "Shows the guard is needed; failures without it are not counterexamples.", "unchecked")
+e("band44", "slide", "related", "Same push-out, solve, trade-back shape; Slide is the uniform one-unit version.", "unchecked")
 e("frame3", "wrap3", "related", "The staircase uses more outer letters but allows arbitrary height.")
 e("wrap4any", "wrap3", "related", "The analogous extension at four fails with repetitions.")
 e(["lift3", "endcycle"], "conj", "implies", "Induction on total inner slack: lower the ends by one, solve, reconnect along the shared cycle.", "unchecked")
