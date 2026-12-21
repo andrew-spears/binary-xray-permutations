@@ -16,7 +16,7 @@ def check(t, cells, rows, cols):
     assert sorted(c for _, c in cells) == sorted(cols)
 
 
-def partial(t):
+def partial(t, extend):
     """Lower to a square, then restore the individual labels by shifted paths."""
     n = len(t)
     d = list(t)
@@ -30,6 +30,12 @@ def partial(t):
     axis = frozenset(range(n))
     edges = list(solve(axis, axis, tuple(d)))
     check(d, edges, axis, axis)
+    if extend:
+        edges.append((n, n))
+        d.append(2*n)
+        marks.append(n)
+        t += (2*n+1,)
+        n += 1
     for j in reversed(marks):
         while True:
             row = {r: i for i, (r, c) in enumerate(edges)}
@@ -63,58 +69,56 @@ def partial(t):
     return edges
 
 
-def pad(high, h, L, K):
+def pad(high, h, L, K, M):
     assert len(high) == 2*K and sum(high) == K*(2*L-K-1)+h
+    a, b = L-K, L-K+2
+    for x in a, b:
+        high.remove(x)
+        high.remove(x)
+    edges = [(0, a), (0, b), (a, b)]
     even, odd = ([x for x in high if x % 2 == b] for b in range(2))
     low = set()
-    edges = []
-    if h % 2:
-        x = odd.pop()
-        y = next(y for y in even if y+1 != x)
-        even.remove(y)
-        low.update([0, 1])
-        edges.extend([(0, 1), (0, x), (1, y)])
-    else:
-        x, y = min(odd), max(odd)
-        odd.remove(x)
-        odd.remove(y)
-        low.add(0)
-        edges.extend([(0, x), (0, y)])
-    used = set(map(sum, edges))
+    used = set()
     for group in odd, even:
         a = len(group)//2
+        assert len(group) == 2*a and a >= 2
         for x, y in zip(group[:a], group[a:]):
             assert x != y
-            u = next(i for i in range(1-x%2, 10*K, 2)
+            u = next(i for i in range(L-1-M-10*K+1-x%2, L-1-M, 2)
                      if i not in low and x+i not in used and y+i not in used)
             low.add(u)
             edges.extend([(u, x), (u, y)])
             used.update([u+x, u+y])
-    edges.extend((i, i) for i in range(L-K) if i not in low)
+    edges.extend((i, i) for i in range(1, L-K) if i not in low)
     assert len(edges) == L
     return sorted(edges, key=sum)
 
 
 def embed(t, h):
     m = len(t)
-    K = h+6
-    L = 100*K+1-h%2
+    rev = partial(tuple(2*m-1-s for s in reversed(t)), h % 2)
+    if h % 2:
+        m, h, t = m+1, h+1, (0,) + tuple(s+2 for s in t)
+    K = h+8
+    M = 40*K*K
+    L = 4*M+1
     H = L-1+h
     n = L+m
-    rev = partial(tuple(2*m-1-s for s in reversed(t)))
     tail = [(n-1-r, n-1-c) for r, c in reversed(rev)]
     spare = Counter({i: 2 for i in range(n)})
     spare.subtract(x for e in tail for x in e)
     assert min(spare.values()) >= 0
     high = [x for x in spare.elements() if x >= L-K]
-    edges = pad(high, h, L, K) + tail
+    edges = pad(high, h, L, K, M) + tail
     sums = list(map(sum, edges))
     assert sums == sorted(set(sums))
     assert sums[L:] == [2*L-1+s for s in t]
     cells = orient(edges)
     check(sums, cells, range(n), range(n))
     assert cells[sums.index(H)] == (H//2, H//2)
-    assert sum(r != c for r, c in cells) <= m+2*K+1
+    p = dict(cells)
+    assert {p[0], p[p[0]]} == {L-K, L-K+2} and p[p[p[0]]] == 0
+    assert all(p[i] == i for i in range(1, L-1-M-10*K))
     sums.remove(H)
     base = [2*i+1+(i >= H) for i in range(n-1)]
     slack = list(accumulate(x-y for x, y in zip(sums, base)))
