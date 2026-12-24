@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-24",
  "areas": [
   {
    "id": "families",
@@ -27,9 +27,33 @@
    "id": "goal",
    "name": "The conjecture and its reductions",
    "state": "open",
-   "summary": "Cuts of slack 0, 1 or 2 allow gluing. A three-unit transfer handles the remaining step when every letter lies between −4 and 4.",
-   "gap": "The conjecture is open (checked up to size 22). A smallest counterexample needs a letter outside [−4, 4], every inner slack ≥ 3 and a peak of at least 11 between consecutive visits to 3. The end-cycle claim (tested through size 15) would finish it.",
-   "key": "conj tightcut notight jones22 jonesmin lift3 band44 endcycle slidered slide"
+   "summary": "What a smallest counterexample must look like. Cuts of slack 0, 1 or 2 allow gluing, every word with letters between −4 and 4 is solvable, one of the first six letters must be at least 5 and one of the last six at most −5, a steep climb must come before a steep descent, and no large or light group of closely spaced sums is allowed. Whole families of frames around solved words are solvable.",
+   "gap": "The conjecture is open (checked up to size 22). Taken together, the restrictions above rule out every unsplit arrangement through size 14 and leave 11 of 223,971 at size 15, 873 of 2,651,771 at size 17 and 50,548 of 32,436,016 at size 19, a share that grows with the size. The first one left is 3 5 4 3 2 1 0 1 0 −1 −2 −3 −4 −5 −4. Most of these proofs are Devin's and have not been read by a second reader.",
+   "key": "conj tightcut notight jones22 lift3 band44 bigends excess gapcuts densesub endcycle"
+  },
+  {
+   "id": "trade",
+   "name": "Trading one unit between the extremes",
+   "state": "active",
+   "summary": "Move the smallest and largest targets one unit apart, solve that easier word, then bring them back. This one-unit trade is always possible if the first and last vertex of the solution's graph share a cycle (proved). It also seems to be possible from every solution without moving any coordinate by more than two (every solution through size 13).",
+   "gap": "Either show that some solution always joins the first and last vertex in one cycle, or show that radius two is always enough. Either one gives the conjecture. Rules that make the trade by local swaps have traps, and some trades must move stones all over the board.",
+   "key": "unittransfer boundarycycle radiustwo consecmargins tokenswaps"
+  },
+  {
+   "id": "farthest",
+   "name": "Solutions farthest from the diagonal",
+   "state": "active",
+   "summary": "Look for the solution whose stones lie farthest from the main diagonal. Its total distance should equal a simple minimum over ways to cut the word. This is proved for fractional solutions at every size, and for whole solutions when a best way to cut uses slack at most 8. It holds in every test through size 18.",
+   "gap": "Whole solutions when every best cut has slack above 8. The finite proof does not extend to unbounded slack, and a maximal solution cannot be kept up to date by local changes.",
+   "key": "distmax distfrac distcut8 disttwo"
+  },
+  {
+   "id": "onehole",
+   "name": "Boards with one or two missing lines",
+   "state": "active",
+   "summary": "Placing one extreme stone leaves a board with one missing column, so the same question on one-hole boards (G1) would give the conjecture. Moving two holes one step inward (Slide) would be enough for that. Both hold in every test. Slide is settled when some cut between the holes has slack 1, and in most cases of slack 2 and 3.",
+   "gap": "Slide when the slack between the holes is larger, or when a small slack occurs only next to the start. For G1 directly: show that some solution has the stone of largest sum on the path that starts at the hole.",
+   "key": "slidered slide slidestep g1 g1expose onerepeat"
   },
   {
    "id": "cuts",
@@ -109,7 +133,7 @@
    "state": "stalled",
    "summary": "Remove one row at a time, and keep a test that says whether the smaller board with holes still has a placement. The parity test is exact on every board tested; the simpler sum test is exact with one missing column in tests and false with two.",
    "gap": "A proof that the parity test is exact, and a way to choose the cell to peel. Each fixed rule for the choice has a counterexample.",
-   "key": "parity peel start g1 chainpeel"
+   "key": "parity peel start chainpeel"
   },
   {
    "id": "algebra",
@@ -147,8 +171,38 @@
  "highlights": [
   {
    "kind": "lead",
+   "id": "radiustwo",
+   "text": "From any solution, trading one unit between the smallest and the largest target seems possible without moving any coordinate by more than two. True for every solution through size 13 (5.4 million at size 13). For all sizes this gives the conjecture."
+  },
+  {
+   "kind": "lead",
+   "id": "distmax",
+   "text": "The largest total distance from the diagonal has a simple formula. Proved for fractional solutions at every size, and for whole ones when a best cut has slack at most 8; true for every arrangement through size 18. For all sizes this gives the conjecture."
+  },
+  {
+   "kind": "lead",
    "id": "slide",
-   "text": "One open lemma would prove the whole conjecture: two empty lines (row x, column y) can move one step inward when the smallest target exceeds x. Proved reduction (PR #52); the lemma holds on every board through n = 16."
+   "text": "Two empty lines (row x, column y) can move one step inward when the smallest target exceeds x. This one lemma would give the conjecture (proved reduction). It holds on every board through size 16, and is settled when some cut between the holes has slack 1."
+  },
+  {
+   "kind": "lead",
+   "id": "boundarycycle",
+   "text": "If every solvable unsplit arrangement has a solution whose graph joins the first and last vertex in one cycle, the conjecture follows. Tested through size 15."
+  },
+  {
+   "kind": "result",
+   "id": "bigends",
+   "text": "A smallest counterexample has a letter ≥ 5 among its first six and one ≤ −5 among its last six (Devin's computer-assisted proof; checker rerun, not yet read by a second reader)."
+  },
+  {
+   "kind": "result",
+   "id": "excess",
+   "text": "Every word without a steep climb before a steep descent is solvable, with no bound on the letters (Devin's computer-assisted proof; checker rerun, not yet read by a second reader)."
+  },
+  {
+   "kind": "result",
+   "id": "densereplace",
+   "text": "Any group of closely spaced sums in a solution can be spread out while the rest stay fixed. A short hand proof; it gives the two new restrictions on a smallest counterexample that remove the most cases."
   },
   {
    "kind": "result",
@@ -159,16 +213,6 @@
    "kind": "result",
    "id": "jones22",
    "text": "Outside result (JD-Jones-ASES/x-ray-lean, Lean-checked): every valid word with letters between −2 and 2 is solvable, at every slack, by a four-case induction on the end stones. The same cases show a smallest counterexample must start with a letter ≥ 3 or end with one ≤ −3. Replayed here for n ≤ 13."
-  },
-  {
-   "kind": "result",
-   "id": "lift3",
-   "text": "Every word with no letter ≥ 3 before a letter ≤ −3 is solvable, and a smallest counterexample has every inner slack ≥ 3 (Devin's proof, checked by construction through size 15; not yet read by a second reader)."
-  },
-  {
-   "kind": "lead",
-   "id": "endcycle",
-   "text": "If every solvable unsplit arrangement has a solution with its two extreme stones on one cycle, the conjecture follows by induction on the slack. Tested for every unsplit arrangement of sizes 3–15."
   },
   {
    "kind": "lead",
@@ -5043,7 +5087,7 @@
    ],
    "statement": "Rows 1…m, columns {1…m+1} ∖ {c}, t_k = d_k + m − k: a placement exists ⇔ Σ_{i≤k} t_i ≥ C(k,2) + max(0, k+1−c) for all k, with equality at k = m.",
    "evidence": "Sufficiency verified by computer for m ≤ 15 (Devin).",
-   "route": "parity",
+   "route": "onehole",
    "added": "2026-11-23T00:42Z",
    "since": "2026-11-23T00:42Z"
   },
@@ -5886,7 +5930,7 @@
    "status": "empirical",
    "intuition": "After the half-depth step these are exactly the bounds needed to add one staircase to an arbitrary partial placement. The proposed pairing would exclude any such interval of sums in a least counterexample.",
    "statement": "For m=2p−1 and p≥1, any 2m integers in 0..m+p−1 with sum m² and multiplicities at most two can be paired to give sums p..3p−2.",
-   "evidence": "Exhaustive for p=1..17, including 78,379 multisets at p=17.",
+   "evidence": "Exhaustive for p=1..17, including 78,379 multisets at p=17. The use it was meant for, excluding such a run of sums in a least counterexample, is now proved for every p in another way (card 'A smallest counterexample has no large or light dense part').",
    "refs": "agents/bothends/STAIRS.md §§2–3, stairs.py",
    "route": "goal",
    "added": "2026-12-20T00:08Z",
@@ -5970,7 +6014,7 @@
    "statement": "Let B(x, y) be the n × n board without row x and column y. If the Slide lemma holds (solvable on B(x−1, y+1) implies solvable on B(x, y) for the same targets, whenever 0 < x < y < n−1 and the smallest target exceeds x), then G1 and the full conjecture hold.",
    "proof": "Devin's proof, agents/slide/REPORT.md (PR #52); the G1 lift is replayed through m = 10 by agents/slide/lift.py. Not yet read by a second reader.",
    "refs": "agents/slide/REPORT.md, lift.py",
-   "route": "goal",
+   "route": "onehole",
    "added": "2026-12-21T01:22Z",
    "since": "2026-12-21T01:22Z"
   },
@@ -5984,7 +6028,7 @@
    "example": "Rows and columns 1–6, targets 5 6 7 8 9 (zero-based: holes x = 2, y = 3, smallest target 3 > 2). Outer board, row 2 and column 5 empty: stones (1,4) (3,6) (4,2) (5,3) (6,1). Slid board, row 3 and column 4 empty: stones (1,5) (2,6) (4,1) (5,2) (6,3). Slacks go from 3 4 4 3 to 3 5 5 3: only the cuts between the holes change.",
    "evidence": "Every strict guarded two-hole board through n = 16 is solvable (10,535,460 guarded instances at n = 16). Recheck: g++ -O3 -std=c++17 agents/slide/check.cpp -o /tmp/slide && /tmp/slide.",
    "refs": "agents/slide/REPORT.md, check.cpp",
-   "route": "goal",
+   "route": "onehole",
    "added": "2026-12-21T01:22Z",
    "since": "2026-12-21T01:22Z"
   },
@@ -5994,13 +6038,442 @@
    "title": "Without the guard, slides can fail by parity",
    "status": "proved",
    "intuition": "Builds on 'Slide'. The unit excess and deficit at the two cuts force which coordinates the middle uses, and then odd sums need an equal number of even and odd coordinates, which fails. The guard rules out the first cut. Failed slides are not counterexamples to the conjecture.",
-   "statement": "If two internal cuts i ≤ x < y ≤ j have slack one, i, x, y, j have the same parity, and every target between the cuts is odd, then B(x, y) has no solution. Through n = 16 this explains every failure of an unguarded slide.",
+   "statement": "If two internal cuts i ≤ x < y ≤ j have slack one, i, x, y, j have the same parity, and every target between the cuts is odd, then B(x, y) has no solution.",
    "example": "Rows and columns 1–5, targets 3 5 7 9: with row 1 and column 5 empty the stones (2,1) (3,2) (4,3) (5,4) work; with row 2 and column 4 empty there is no solution. The guard fails here (zero-based smallest target 1 is not > x = 1).",
    "proof": "Devin's proof, agents/slide/REPORT.md; the converse is only checked (33,218 impossible instances at n = 16, all explained).",
    "refs": "agents/slide/REPORT.md",
-   "route": "goal",
+   "route": "onehole",
    "added": "2026-12-21T01:22Z",
    "since": "2026-12-21T01:22Z"
+  },
+  {
+   "id": "bigends",
+   "area": "goal",
+   "title": "A smallest counterexample has a letter ≥ 5 near its start and one ≤ −5 near its end",
+   "status": "proved",
+   "intuition": "Builds on 'No letter ≥ 3 before a letter ≤ −3: always solvable'. Take a word that starts gently. Swap its first few letters for others with the same length and the same total, chosen so that the new word starts with 0, 1 or 2; such a word is solvable when all shorter ones are. Then repair the first few stones and leave every other target alone. This works whatever the rest of the word is. Claim: only a start with a letter 5 or more in the first six positions escapes, and the same at the other end.",
+   "statement": "If a shortest counterexample to the conjecture exists, then one of its first six letters is at least 5 and one of its last six letters is at most −5.",
+   "example": "Replace the letters 3 3 3 3 by 0 5 4 3, that is the sums 3 5 7 9 by 0 7 8 9 (counted from 0). From any solution of the new word, at most five path switches give back the sums 3 5 7 9.",
+   "proof": "Devin's computer-assisted proof, agents/depth/REPORT.md (PR #42): 97 substitution rules, each checked against every way the unknown part can pair the paths. The checker was rerun (python3 agents/depth/verify.py, 30 seconds). Not yet read by a second reader.",
+   "refs": "agents/depth/REPORT.md, rules.txt, verify.py",
+   "route": "goal",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "excess",
+   "area": "goal",
+   "title": "No steep climb before a steep descent: always solvable",
+   "status": "proved",
+   "intuition": "Builds on 'No letter ≥ 3 before a letter ≤ −3: always solvable', which forbids single letters; this one forbids whole runs, so it covers more words. A run is steep when its letters exceed 2 by at least 5 in total. Claim: a word is solvable unless a steep climb comes before a steep descent. No letter bound and no length bound.",
+   "statement": "Call a run of consecutive letters a steep climb if its sum is at least twice its length plus 5, and a steep descent if the negated run is a steep climb. Every valid word without a steep climb followed by a disjoint steep descent has a solution.",
+   "example": "5 4 3 has sum 12 ≥ 2·3 + 5 = 11, so it is a steep climb. 4 3 3 has sum 10 and is not.",
+   "proof": "Devin's computer-assisted proof, agents/depth/EXCESS.md (PR #43), by the same substitution method with 90 rules. The checker was rerun (python3 agents/depth/excess.py, 13 seconds). Not yet read by a second reader.",
+   "refs": "agents/depth/EXCESS.md, excess.txt, excess.py",
+   "route": "goal",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "densereplace",
+   "area": "goal",
+   "title": "Any dense part of a solution can be spread out",
+   "status": "proved",
+   "intuition": "Take two stones with equal or neighbouring sums. One of them can always go down by one while the other goes up by one: reverse the piece of path between them. If the move comes out the wrong way round, the pair has got longer, so repeating must stop. Chaining such moves spreads a clump of sums out as far as we like while the gaps stay at most 2. Claim: any dense spread-out version of a solvable list is solvable.",
+   "statement": "Call a sorted list dense if neighbours differ by at most 2 (equal values allowed). In any solution, a sublist of the sums can be replaced by any dense list of the same length and total whose sorted prefix sums are not larger; the new list has a solution. In particular every dense list of length n with total n(n − 1), sums counted from 0, has a solution, with any repeats.",
+   "example": "Start from n copies of the sum n − 1 (the anti-diagonal). For n = 4 the sums 3 3 3 3 spread to 0 2 4 6 (the main diagonal), or to 1 2 4 5.",
+   "proof": "Hand proof by Devin, agents/firing/REPORT.md §1–2 (PR #66). Claude read these two sections and found no gap.",
+   "evidence": "Also checked directly: every dense list is solvable for n ≤ 11 (Devin) and, by a separate program, for n ≤ 9.",
+   "refs": "agents/firing/REPORT.md §1–2, fire.py",
+   "route": "goal",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "densethree",
+   "area": "goal",
+   "title": "Lists with gaps of at most 3, repeats allowed, are always solvable",
+   "status": "disproved",
+   "intuition": "Gap 2 is the limit once repeats are allowed.",
+   "statement": "Every sorted list of sums that passes Landau and has neighbours differing by at most 3, repeats allowed, has a solution.",
+   "example": "n = 9, sums counted from 0: 5 5 5 5 8 11 11 11 11. Reflect the columns: all steps but one are ±3, and three classes of three rows each need a fixed point, but there is only one.",
+   "refs": "agents/firing/REPORT.md §2",
+   "route": "goal",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "gapcuts",
+   "area": "goal",
+   "title": "Solvable if the slack at every large gap is small",
+   "status": "proved",
+   "intuition": "Builds on 'Any dense part of a solution can be spread out'. Inside a block the gaps are at most 2, so only the block's total and rough shape matter, not each sum. So the work is to share out the rows and columns between the blocks. Each cut trades some with its two neighbours, using only the nearer half of each block, so the trades never collide. Claim: this works when the slack at each large gap is at most half the product of the block lengths beside it.",
+   "statement": "Split a valid list of distinct sums at every gap larger than 2. If at each such cut twice the slack is at most the product of the lengths of the two neighbouring blocks, the list has a solution. With at most one large gap the condition always holds.",
+   "example": "The condition fails for the sums 1 3 4 7 10 11 12 13 14 15 (counted from 0) at the gap after 4: slack 2, block lengths 3 and 1.",
+   "proof": "Hand proof by Devin, agents/firing/REPORT.md §3 (PR #66). Not yet read line by line by a second reader.",
+   "evidence": "Covers 77% of unsplit arrangements at size 15 and 49% at size 19 (agents/survivors). Solutions built for every qualifying list with a large gap through n = 13.",
+   "refs": "agents/firing/REPORT.md §3",
+   "route": "goal",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "densesub",
+   "area": "goal",
+   "title": "A smallest counterexample has no large or light dense part",
+   "status": "proved",
+   "intuition": "Builds on 'Any dense part of a solution can be spread out'. Place the q other stones first. Pair the free rows and columns from the outside in, which gives sums that are nearly equal, and spread them out to the sums we want. Claim: this always works if the dense part is large, or if its total is small.",
+   "statement": "In a shortest counterexample, take any r of the sums (counted from 0) whose neighbours differ by at most 2, and let q be the number of other sums. Then r < 2q − 1, and the r sums total more than r², also after reflecting the board.",
+   "example": "p, p + 1, …, 3p − 2 is a dense run of r = 2p − 1 sums with total exactly r², so no shortest counterexample contains it, for any p.",
+   "proof": "Hand proof by Devin, agents/absorb/REPORT.md (PR #67). Not yet read line by line by a second reader.",
+   "evidence": "Replayed for every qualifying subset through n = 10.",
+   "refs": "agents/absorb/REPORT.md, replay.py",
+   "route": "goal",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "framecount",
+   "area": "goal",
+   "title": "A matched frame around a solved word multiplies the number of solutions",
+   "status": "proved",
+   "intuition": "Builds on 'Add descending stairs of arbitrary height around a solved word'. Add the two matched letters a and −a at the ends, on a board whose first row and last column are used several times, then undo the repeats by reversing one path at a time. Each letter a leaves a + 1 free choices. Claim: every matched frame works around every solved middle, and the counts multiply.",
+   "statement": "Let F be a word of nonnegative letters with drops of at most one and last letter at most 1. For every solved word M, the word F M (−reverse F) has at least W(M) · ∏(a + 1) solutions, the product over the letters a of F.",
+   "example": "3 2 2 1 around 1 0 −1 1 0 −1: at least 4 · 3 · 3 · 2 = 72 times as many solutions as the middle.",
+   "proof": "Hand proof by Devin, agents/margins/REPORT.md (PR #46), replayed for all frames through size 10. Not yet read by a second reader.",
+   "refs": "agents/margins/REPORT.md, wrap.py",
+   "route": "goal",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "unittransfer",
+   "area": "goal",
+   "title": "If the first and last vertex share a cycle, every one-unit trade works",
+   "status": "proved",
+   "intuition": "Builds on 'Some solution puts the two extreme stones on one cycle'. Give the first stone a token saying 'I need +1'. It swaps an endpoint x with an endpoint x + 1 of another stone, which repairs it and hands the token on. The other stone sends a 'need −1' token the same way. If the tokens meet they cancel. One can always be steered to vertex n − 1, the other to 0. Claim: if those two vertices are on one cycle, the tokens can be made to meet.",
+   "statement": "Read a solution as a graph on 0…n−1 with an edge {row, column} per stone. If 0 and n − 1 lie on one cycle, then for any two stones there is a solution in which the first stone's sum is one larger, the second's is one smaller, and all other sums are unchanged.",
+   "proof": "Hand proof by Devin, agents/boundary/REPORT.md (PR #45), replayed for every pair of stones on every such permutation through n = 7. Not yet read by a second reader.",
+   "refs": "agents/boundary/REPORT.md, transfer.py",
+   "route": "trade",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "boundarycycle",
+   "area": "goal",
+   "title": "Some solution joins the first and last vertex in one cycle",
+   "status": "empirical",
+   "intuition": "Builds on 'If the first and last vertex share a cycle, every one-unit trade works'. The question no longer names particular stones, only the two corner vertices of the graph. If it holds, the conjecture follows: move the two extreme targets one unit apart, solve that word by induction, trade the unit back. Claim: some solution always joins the two vertices.",
+   "statement": "Read a solution as a graph on 0…n−1 with an edge {row, column} per stone. Every solvable valid word without a tight cut has a solution in which 0 and n − 1 lie on one cycle.",
+   "evidence": "Every unsplit word of sizes 3–15 (the stronger test behind 'Some solution puts the two extreme stones on one cycle' also makes both ends touch the boundary).",
+   "refs": "agents/boundary/REPORT.md; agents/rare/REPORT.md §3",
+   "route": "trade",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "consecmargins",
+   "area": "goal",
+   "title": "Landau suffices on any margins with consecutive values",
+   "status": "empirical",
+   "intuition": "Builds on 'Some solution joins the first and last vertex in one cycle'. A row number may now be used several times, as long as no number is skipped. The ordinary board is the case with no repeats, and the case with row 0 and column n − 1 used twice is the question about the shared cycle. Claim: the prefix test is still exact.",
+   "statement": "Let A and B be sorted integer lists of length n whose neighbours differ by 0 or 1 (the row numbers and column numbers to use, repeats allowed). Distinct sorted sums D can be realized with these rows and columns exactly when every prefix sum of D is at least that of A + B, with equal totals.",
+   "evidence": "All margins and all sums at sizes 2–10 (391,462 cases at size 10). The fractional version is proved (agents/distance/REPORT.md).",
+   "refs": "agents/margins/REPORT.md, consecutive.py",
+   "route": "trade",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "radiustwo",
+   "area": "moves",
+   "title": "From any solution, trading one unit between the extremes moves no coordinate by more than two",
+   "status": "empirical",
+   "intuition": "Induction on slack needs one trade: solve the word with its two extreme targets one unit further apart, then bring them back. How much of the board must change? Many stones may have to move, but perhaps none of them far. Claim: moving each coordinate by at most two is always enough, from every starting solution. For all sizes this gives the conjecture.",
+   "statement": "Take any solution of a valid list of distinct sums. Raise the smallest sum by one and lower the largest by one, and suppose the result is again valid with distinct sums. Then it has a solution in which every stone, read as an unordered pair {row, column}, has both coordinates within 2 of where they were.",
+   "example": "n = 7, counted from 0: {1,1} {0,4} {2,3} {0,6} {3,4} {2,6} {5,5} has sums 2 4 5 6 7 8 10. The target 3 4 5 6 7 8 9 cannot be reached by moving coordinates by at most 1, and can by at most 2.",
+   "evidence": "Every starting solution at every size up to 13 (5,394,435 at size 13, not counting the direction of cycles); radius one is enough for all but 27,282 of those. The question is Devin's, the test Claude's. Does not depend on the conjecture. Recheck: g++ -O3 agents/survivors/radius.cpp -o /tmp/r && /tmp/r 12.",
+   "refs": "agents/survivors/REPORT.md §2; agents/radius/REPORT.md",
+   "route": "trade",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "radiusone",
+   "area": "moves",
+   "title": "Moving each coordinate by at most one is enough",
+   "status": "disproved",
+   "intuition": "The unit steps must sometimes be two.",
+   "statement": "The same statement with 1 in place of 2.",
+   "example": "n = 7, counted from 0: {1,1} {0,4} {2,3} {0,6} {3,4} {2,6} {5,5}, target 3 4 5 6 7 8 9.",
+   "refs": "agents/survivors/REPORT.md §2; agents/radius/REPORT.md",
+   "route": "trade",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "farmotion",
+   "area": "moves",
+   "title": "Some one-unit trades must disturb the whole board",
+   "status": "proved",
+   "intuition": "Builds on 'From any solution, trading one unit between the extremes moves no coordinate by more than two'. So a repair can need small steps by a number of stones that grows with the board. A repair rule that looks only near the two ends cannot work from every solution. Claim: such boards exist at arbitrarily large sizes.",
+   "statement": "For every N = 6m with m ≥ 40 there is a solution on 0…N with distinct sums such that, after raising the smallest sum by one and lowering the largest by one, every solution differs from it by a total coordinate movement of at least 2N − 76, and some solution moves no coordinate by more than 2.",
+   "proof": "Hand proof with constant-size tables by Devin, agents/radius/REPORT.md (PR #76). Not yet read by a second reader.",
+   "refs": "agents/radius/REPORT.md, replay.py",
+   "route": "trade",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "tokenreach",
+   "area": "moves",
+   "title": "A one-unit error can visit whole cycles, and two errors cancel exactly when their regions meet",
+   "status": "proved",
+   "intuition": "Builds on 'If the first and last vertex share a cycle, every one-unit trade works'. This is the exact criterion, for every solution and every pair of stones. Claim: each error owns a region made of whole cycles, and the trade succeeds by swaps exactly when the two regions overlap.",
+   "statement": "In a solution read as a graph of edges {row, column}, let a +1 error travel by swapping an endpoint x with an endpoint x + 1 of another edge, and a −1 error likewise with x − 1. The set of edges an error can visit is a union of whole cycles. A +1 and a −1 error can cancel by such swaps exactly when their two sets share an edge.",
+   "proof": "Hand proof by Devin, agents/boundary/SUPPORT.md (PR #65), compared with a full search on all permutations through size 6. Not yet read by a second reader.",
+   "refs": "agents/boundary/SUPPORT.md, support.py",
+   "route": "trade",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "tokenswaps",
+   "area": "moves",
+   "title": "Local swaps can always carry out the one-unit trade between the extremes",
+   "status": "disproved",
+   "intuition": "Each kind of starting solution tried has a trap: two regions of the board that the errors cannot leave. Other solutions of the same sums may still work.",
+   "statement": "From every solution, the trade of one unit between the smallest and the largest sum can be completed by swaps of neighbouring endpoints, exchanging two stones whose sums are temporarily equal, and exchanges among at most three stones that keep their sums.",
+   "example": "Swaps alone fail from a solution at size 11; swaps with exchanges of equal stones at size 19, and at size 58 even from a solution of largest total distance. With exchanges among three stones as well they fail at size 241 and beyond.",
+   "refs": "agents/boundary/REPORT.md; agents/firing/REPORT.md §4; agents/optimaltrap/REPORT.md; agents/radius/REPORT.md",
+   "route": "trade",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "slackdegree",
+   "area": "moves",
+   "title": "The slack counts the path moves available",
+   "status": "proved",
+   "intuition": "Cut a solution after its first m stones. The slack at the cut has a second meaning: it is the number of ways to change the first part by one path reversal, over all mirror lines at once. Claim: that number is exactly the slack, whatever the placement.",
+   "statement": "Take m labelled sums with total m(m − 1) + s, placed in distinct rows and distinct columns 0, 1, 2, … with no upper bound. Join two placements if reversing one shifted path turns one into the other. Every placement has exactly s neighbours, with s different pairs (set of rows used, set of columns used), and no such pair accounts for more than 1/(s + 1) of a connected component.",
+   "example": "One stone with sum s: its s + 1 cells are all joined to each other, so each has s neighbours.",
+   "proof": "Hand proof by Devin, agents/regular/REPORT.md (PR #55), replayed for all lists of up to 5 sums from 0 to 7. Not yet read by a second reader.",
+   "refs": "agents/regular/REPORT.md, replay.py",
+   "route": "trade",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "distmax",
+   "area": "algebra",
+   "title": "The largest total distance from the diagonal is a partition minimum",
+   "status": "empirical",
+   "intuition": "Instead of asking for any solution, ask for the one whose stones lie farthest from the main diagonal. A maximum is easier to aim at, and here it has an exact formula. Each way of cutting the word gives an upper bound; the best cut should be attained. Claim: some solution reaches the bound. In particular a solution exists, so this contains the conjecture.",
+   "statement": "For valid distinct sums with slacks σ_1, …, σ_{n−1}, the largest value of Σ |row − column| over all solutions exists and equals the minimum, over all ways to cut 1…n into consecutive parts, of Σ ⌊(part length)²/2⌋ + 2 Σ (slack at each cut).",
+   "example": "Letters 1 0 −1 (sums 1 2 3 counted from 0, slacks 1 1). No cut: ⌊9/2⌋ = 4. One cut: 2 + 0 + 2 = 4. The solution with columns 1 2 0 has distances 1 + 1 + 2 = 4.",
+   "evidence": "Every unsplit arrangement through size 18 (9,240,766 at size 18); tight ones follow by gluing. Checked by a separate brute-force program through size 9. The upper bound is proved.",
+   "refs": "agents/distance/REPORT.md, STRIP.md, replay.cpp",
+   "route": "farthest",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "distfrac",
+   "area": "algebra",
+   "title": "The distance formula is exact for fractional solutions",
+   "status": "proved",
+   "intuition": "Builds on 'The largest total distance from the diagonal is a partition minimum'. In a fractional solution each stone is spread over several cells of its diagonal and each row and column holds total weight one. Claim: with that freedom the formula always holds. What is left is rounding to whole stones.",
+   "statement": "For valid distinct sums, the largest total distance Σ |row − column| over fractional solutions equals the partition minimum.",
+   "proof": "Hand proof by Devin, agents/distance/REPORT.md and STRIP.md (PRs #69, #70): averages of monotone lattice paths. Not yet read by a second reader.",
+   "refs": "agents/distance/REPORT.md, paths.py",
+   "route": "farthest",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "distcut8",
+   "area": "algebra",
+   "title": "The distance formula holds when some best partition cuts at slack at most 8",
+   "status": "proved",
+   "intuition": "Builds on 'The largest total distance from the diagonal is a partition minimum'. The best cuts tell which rows and columns each part may use. Only neighbouring parts interact, across one cut, so a finite list of situations at a cut is enough for every length. Claim: with slack at most 8 at the cuts, no situation gets stuck.",
+   "statement": "For valid distinct sums, if some partition attaining the minimum has slack at most 8 at each of its cuts, a solution attains the largest total distance. There is no bound on the length, the number of parts or the slack inside the parts.",
+   "proof": "Devin's computer-assisted proof, agents/distance/LANES.md (PR #73): 18,636,495 states, rerun in 32 seconds. Not yet read by a second reader.",
+   "refs": "agents/distance/LANES.md, lanes.cpp",
+   "route": "farthest",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "disttwo",
+   "area": "algebra",
+   "title": "The distance formula holds when some best partition has two parts and cut slack at most 24",
+   "status": "proved",
+   "intuition": "Builds on 'The largest total distance from the diagonal is a partition minimum'. With one cut the question depends only on two partitions of the cut slack, not on the size of the board. Claim: all such pairs work up to slack 24.",
+   "statement": "For valid distinct sums, if some partition attaining the minimum has exactly two parts and slack at most 24 at the cut, a solution attains the largest total distance.",
+   "proof": "Devin's computer-assisted proof, agents/distance/DECKS.md (PR #72): all 3,753,830 pairs, rerun in 25 seconds. Not yet read by a second reader.",
+   "refs": "agents/distance/DECKS.md, decks.cpp",
+   "route": "farthest",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "diststrip",
+   "area": "algebra",
+   "title": "The distance formula holds when the best partition has short parts",
+   "status": "proved",
+   "intuition": "Builds on 'The largest total distance from the diagonal is a partition minimum'. Short parts mean the solution lives in a narrow strip of small rectangles, and rounding can be followed from one rectangle to the next by a finite machine. Claim: the machine never gets stuck.",
+   "statement": "For valid distinct sums, if some partition attaining the minimum has all parts of length at most 5, a solution attains the largest total distance.",
+   "proof": "Devin's computer-assisted proof, agents/distance/STRIP.md (PR #70): 287,578 states, rerun in 70 seconds. Not yet read by a second reader.",
+   "refs": "agents/distance/STRIP.md, strip.cpp",
+   "route": "farthest",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "distlocal",
+   "area": "algebra",
+   "title": "A distance-maximal solution can be updated by changing a bounded number of stones",
+   "status": "disproved",
+   "intuition": "Small changes at the end can force changes all along the board, at least two stones in every middle block. Giving up two units of distance makes the change local again.",
+   "statement": "There is a constant c such that whenever two valid lists of distinct sums of the same size differ by one unit between two of their last five stones, some distance-maximal solutions of the two differ in at most c stones.",
+   "example": "Size 11 + 5k: at least 4 + 2k stones must change.",
+   "refs": "agents/rigid/REPORT.md, replay.py",
+   "route": "farthest",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "slidestep",
+   "area": "peeling",
+   "title": "Slide is settled at cuts of slack 1, and at most cuts of slack 2 and 3",
+   "status": "proved",
+   "intuition": "Builds on 'Slide: two holes can move one step inward…'. If the slack between the holes is small at some cut, cut the board there. Solve one side, let the end of a path in it decide which of a few shapes the other side must have, and show that all of those shapes are solvable. So a proof of Slide only has to treat boards whose slack between the holes is larger, or small only very close to the start. Claim: slack 1, 2 and 3 reduce to smaller cases as listed.",
+   "statement": "Assume the one-hole statement G1 and the guarded two-hole statement on smaller boards, and the latter on boards of the same size with smaller total slack. Then an unsplit guarded board B(x, y) with 0 < x < y < n − 1 is solvable if, among the cuts k with x ≤ k ≤ y, the smallest slack is 1; or is 2 and occurs at some k ≥ 3; or is 3 and occurs at some k ≥ 5.",
+   "proof": "Hand proofs by Devin with small finite bases, agents/slide/UNIT.md, DOUBLE.md, TRIPLE.md (PRs #53, #54, #56), replayed through n = 13. Not yet read by a second reader.",
+   "refs": "agents/slide/UNIT.md, DOUBLE.md, TRIPLE.md",
+   "route": "onehole",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "slideonepath",
+   "area": "peeling",
+   "title": "One path reversal always carries out the slide",
+   "status": "disproved",
+   "intuition": "The path can end at the wrong hole.",
+   "statement": "For every guarded board B(x, y) such that it and B(x−1, y+1) are both unsplit, every solution of B(x−1, y+1) becomes one of B(x, y) by reversing the shifted path that starts at x.",
+   "example": "n = 5, counted from 0, x = 1, y = 2, sums 2 3 5 7: the outer board, turned so that row 3 and column 0 are missing, has only the solution (0,2) (1,4) (2,1) (4,3), and its path from 1 ends at the wrong place. The slid board is still solvable.",
+   "refs": "agents/slide/UNIT.md",
+   "route": "onehole",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "g1expose",
+   "area": "peeling",
+   "title": "Some solution has the marked stone on the right path",
+   "status": "empirical",
+   "intuition": "Builds on 'Moving the hole by one column is a bijection'. A marked stone on that path can be lowered by one while the hole moves one column right. So if the stone with the largest sum can always be put on the path, the hole can be walked in from the edge and G1 follows by induction. Claim: some solution always has the marked stone there.",
+   "statement": "Rows 0…m−1, columns 0…m except h, with 0 ≤ h < m. Let one stone be marked, and suppose that the list of sums passes the G1 test for hole h, that the list with the marked sum lowered by one passes it for hole h + 1, and that both lists are distinct. Then some solution for hole h has the marked stone on the path from h to m of arcs row → column.",
+   "evidence": "Every such pair through m = 14 (28,477,042 at m = 14). For the smallest or largest stone one fixed choice of the two free columns, the closest possible pair, always works.",
+   "refs": "agents/slide/FLOW.md, ports.cpp",
+   "route": "onehole",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "g1flow",
+   "area": "peeling",
+   "title": "Moving the hole by one column is a bijection",
+   "status": "proved",
+   "intuition": "Take the marked stone off the board. What is left fits both holes, and the two ways of putting a stone back are the two boards. So nothing is lost in either direction. Claim: the two kinds of solutions match one to one.",
+   "statement": "Rows 0…m−1, columns 0…m except a hole h, with 0 ≤ h < m, and one marked stone. The solutions for hole h with the marked stone on the path from h to m of arcs row → column are in bijection with the solutions for hole h + 1, marked sum one smaller, with the marked stone on the path from h to −1 of arcs row → column − 1.",
+   "proof": "Hand proof by Devin, agents/slide/FLOW.md (PR #64), replayed through m = 7. Not yet read by a second reader.",
+   "refs": "agents/slide/FLOW.md, flow.py",
+   "route": "onehole",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "g1mean",
+   "area": "peeling",
+   "title": "The largest stone leans to the right on average",
+   "status": "empirical",
+   "intuition": "Builds on 'Some solution has the marked stone on the right path'. Solutions where the largest stone is off that path cancel in pairs, by turning its cycle round. So a nonzero average shows that some solution has it on the path. Claim: the average is positive. This would give G1.",
+   "statement": "Rows 0…m−1, columns 0…m except h with h < m. If the sums are distinct, a solution exists and the largest sum is at least 2 above the next, then the average of column − row for the largest stone, over all solutions, is positive.",
+   "evidence": "Every such case through m = 13 (742,900 at m = 13).",
+   "refs": "agents/boundary/SUPPORT.md, bias.cpp",
+   "route": "onehole",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "looppin",
+   "area": "peeling",
+   "title": "In a long solved board, one middle stone can be moved to the edge",
+   "status": "open",
+   "intuition": "This is G1 in another form: the starting board is already solved, and almost all of it is trivial. The question is only whether one stone can be pushed from the middle of the board to its edge, on boards as long as we like. Claim: for a fixed pair of ends it can, at arbitrarily large lengths.",
+   "statement": "Fix a permutation of a bounded number of end vertices in which 0 lies on a triangle {0, u, u + 2}, and fill an arbitrarily long middle with stones on the main diagonal. Let H, even and larger than u + 2, be a sum at fixed distance from n − 1. If for all large n (with H even) the sums are distinct and the board passes Landau after putting the stone of sum H in cell (0, H), then for arbitrarily large n some solution has that stone in cell (0, H).",
+   "evidence": "Not tested at the lengths needed. The equivalence with G1 is proved in agents/slide/SPARSE.md (PR #63); not yet read by a second reader.",
+   "refs": "agents/slide/SPARSE.md, sparse.py",
+   "route": "onehole",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "onerepeat",
+   "area": "peeling",
+   "title": "At most one repeated sum",
+   "status": "empirical",
+   "intuition": "Builds on 'Each diagonal used at most twice', of which it is a small part. It turns out to be exactly what is needed to know how many rows and columns are skipped at a cut. Claim: one repeated sum does no harm.",
+   "statement": "Every sorted list of n sums that passes Landau and has at most one value used twice, all others once, has a solution.",
+   "evidence": "Contained in the exhaustive check of 'Each diagonal used at most twice' (n ≤ 15).",
+   "refs": "agents/overflow/RECTANGLES.md",
+   "route": "onehole",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "mingap",
+   "area": "peeling",
+   "title": "The fewest skipped lines at a cut is given by one test",
+   "status": "empirical",
+   "intuition": "Cut a solution after its first m stones. If they do not fill the first m rows and columns exactly, some lines are skipped. A simple count says how many skips are forced. Claim: that many are enough.",
+   "statement": "Place m distinct sums, valid from below, in distinct rows and columns 0, 1, 2, … with no upper bound. Let p be the number of sums left over after keeping the longest initial part in which every last q sums total at most q(2m − q − 1). Then the fewest row and column positions ≥ m that a placement can use is exactly p.",
+   "evidence": "The lower bound p is proved. Attained for every list through m = 8 with sums up to 2m + 2, and for all lists with m ≤ 15 through 'Each diagonal used at most twice'.",
+   "refs": "agents/overflow/REPORT.md, RECTANGLES.md",
+   "route": "onehole",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "rectfactor",
+   "area": "peeling",
+   "title": "On rectangles the test splits a list into an ordinary part and one block per spare line",
+   "status": "proved",
+   "intuition": "Tilt the slack curve by 0, 1, 2, …, h and cut at the last lowest point each time. The first piece is an ordinary list and every other piece is a board with exactly one spare line. So rectangles need nothing beyond one-hole boards. Claim: the split always exists, and it is unique, which gives the count.",
+   "statement": "Take k distinct sums on an R × C rectangle with R, C ≥ k and unused lines not prescribed, and let h = R + C − 2k. The number of lists passing the two-sided Landau test is the coefficient of z^k in T(z)·C(z)^h, where T counts valid ordinary lists and C is the Catalan series. If G1 holds for all sizes, every such list has a placement.",
+   "example": "Sums 1 5 6 (counted from 0) on a 5 × 5 square: slack curve 0 1 4 6 gives an empty ordinary part and the blocks 1; empty; 1 2; empty.",
+   "proof": "Hand proof by Devin, agents/overflow/RECTANGLES.md (PR #60) and agents/slide/CATALAN.md (PR #58), checked for up to 8 sums and 4 spare lines. Not yet read by a second reader.",
+   "refs": "agents/overflow/RECTANGLES.md, agents/slide/CATALAN.md",
+   "route": "onehole",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
+  },
+  {
+   "id": "eraselimit",
+   "area": "peeling",
+   "title": "One-hole boards split into smaller ordered blocks after setting aside less than a fifth of the stones",
+   "status": "disproved",
+   "intuition": "The rectangle split does not repeat on one-hole boards. The family has solutions of another kind.",
+   "statement": "Every unsplit one-hole board has a solution built as follows: set aside fewer than a fifth of its m stones, solve the rest as square or one-line-longer blocks on disjoint consecutive intervals in the same order on both axes, and use the leftover lines for the stones set aside.",
+   "example": "m = 16b with b ≥ 15 odd, hole at m/2: at least m/5 stones must be set aside.",
+   "refs": "agents/slide/ERASE.md, erase_limit.py",
+   "route": "onehole",
+   "added": "2026-12-24T13:35Z",
+   "since": "2026-12-24T13:35Z"
   },
   {
    "id": "wrap4any",
@@ -7950,6 +8423,279 @@
    "kind": "related",
    "status": "unchecked",
    "why": "Same push-out, solve, trade-back shape; Slide is the uniform one-unit version."
+  },
+  {
+   "from": [
+    "boundarycycle",
+    "unittransfer",
+    "lift3"
+   ],
+   "to": "conj",
+   "kind": "implies",
+   "status": "unchecked",
+   "why": "Induction on size, then on total inner slack: move the extreme targets one unit apart, solve, join 0 and n − 1 in one cycle, trade the unit back. If the easier word splits, use one-unit gluing."
+  },
+  {
+   "from": "consecmargins",
+   "to": "conj",
+   "kind": "implies",
+   "status": "proved",
+   "why": "The case where no row or column number is repeated."
+  },
+  {
+   "from": "consecmargins",
+   "to": "boundarycycle",
+   "kind": "implies",
+   "status": "unchecked",
+   "why": "The case where row 0 and column n − 1 are used twice: its two paths from 0 to n − 1 form one cycle."
+  },
+  {
+   "from": "radiustwo",
+   "to": "conj",
+   "kind": "implies",
+   "status": "proved",
+   "why": "Induction on total inner slack: move the extreme targets one unit apart, solve, and trade the unit back. Radius two says the trade always succeeds."
+  },
+  {
+   "from": "radiusone",
+   "to": "radiustwo",
+   "kind": "related",
+   "status": "proved",
+   "why": "The stronger bound that fails."
+  },
+  {
+   "from": "farmotion",
+   "to": "radiustwo",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "The steps can stay small, but their number grows with the board."
+  },
+  {
+   "from": "tokenreach",
+   "to": "unittransfer",
+   "kind": "implies",
+   "status": "unchecked",
+   "why": "The +1 region contains the cycle of n − 1 and the −1 region the cycle of 0; if these are one cycle the regions meet."
+  },
+  {
+   "from": "tokenreach",
+   "to": "tokenswaps",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "The traps are pairs of disjoint regions."
+  },
+  {
+   "from": "tokenswaps",
+   "to": "radiustwo",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Local rules that would have carried out the trade."
+  },
+  {
+   "from": "slackdegree",
+   "to": "tokenreach",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Counts the path moves; the other card says where unit errors can go."
+  },
+  {
+   "from": "endcycle",
+   "to": "boundarycycle",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Same induction; this version asks about two vertices, not two stones."
+  },
+  {
+   "from": "excess",
+   "to": "lift3",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Covers every word that card covers: a steep climb contains a letter ≥ 3 and a steep descent one ≤ −3. Its proof uses the gluing at slack 1 and 2 from there."
+  },
+  {
+   "from": "lift3",
+   "to": "bigends",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Supplies the repair at cuts of slack 1 and 2."
+  },
+  {
+   "from": "band44",
+   "to": "bigends",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "That band allows no letter of size 5 at all; here only the ends are restricted."
+  },
+  {
+   "from": "excess",
+   "to": "bigends",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Same substitution method."
+  },
+  {
+   "from": "densereplace",
+   "to": "gapcuts",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Turns the problem inside each block into a comparison of averages."
+  },
+  {
+   "from": "densereplace",
+   "to": "densesub",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Spreads the free lines out to the wanted sums."
+  },
+  {
+   "from": "densethree",
+   "to": "densereplace",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Gap 2 cannot be raised to 3 when repeats are allowed."
+  },
+  {
+   "from": "densesub",
+   "to": "stairpair",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Excludes the same runs of sums for every p, by letting the cells change."
+  },
+  {
+   "from": "framecount",
+   "to": "frame3",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Another family of matched frames; here the frame must end in 0 or 1, there it ends in b + 1."
+  },
+  {
+   "from": "distmax",
+   "to": "conj",
+   "kind": "implies",
+   "status": "proved",
+   "why": "If the maximum is attained, a solution exists."
+  },
+  {
+   "from": "distmax",
+   "to": "distfrac",
+   "kind": "implies",
+   "status": "proved",
+   "why": "Whole solutions are fractional ones, and the upper bound holds for both."
+  },
+  {
+   "from": "distmax",
+   "to": "distcut8",
+   "kind": "implies",
+   "status": "proved",
+   "why": "Special case."
+  },
+  {
+   "from": "distmax",
+   "to": "disttwo",
+   "kind": "implies",
+   "status": "proved",
+   "why": "Special case."
+  },
+  {
+   "from": "distmax",
+   "to": "diststrip",
+   "kind": "implies",
+   "status": "proved",
+   "why": "Special case."
+  },
+  {
+   "from": "distlocal",
+   "to": "distmax",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "A letter-by-letter update that keeps the maximum has to keep alternatives open."
+  },
+  {
+   "from": "distfrac",
+   "to": "ly",
+   "kind": "implies",
+   "status": "unchecked",
+   "why": "A valid list of distinct sums has a fractional solution."
+  },
+  {
+   "from": "slidestep",
+   "to": "slide",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Removes the cases of small slack between the holes."
+  },
+  {
+   "from": "slideonepath",
+   "to": "slide",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "A specific way to slide that fails."
+  },
+  {
+   "from": [
+    "g1expose",
+    "g1flow"
+   ],
+   "to": "g1",
+   "kind": "implies",
+   "status": "unchecked",
+   "why": "Walk the hole in from the edge, one column at a time, raising the largest sum and lowering it back."
+  },
+  {
+   "from": "g1mean",
+   "to": "g1",
+   "kind": "implies",
+   "status": "unchecked",
+   "why": "A positive average puts the largest stone on the path in some solution, which is all the walk needs."
+  },
+  {
+   "from": "looppin",
+   "to": "g1",
+   "kind": "equiv",
+   "status": "unchecked",
+   "why": "⇒: pinning the stone creates a tight cut, and the piece beyond it is the given one-hole board. ⇐: pinning leaves a one-hole board that passes the test."
+  },
+  {
+   "from": "twice",
+   "to": "onerepeat",
+   "kind": "implies",
+   "status": "proved",
+   "why": "Special case."
+  },
+  {
+   "from": "onerepeat",
+   "to": "conj",
+   "kind": "implies",
+   "status": "proved",
+   "why": "The case with no repeated sum."
+  },
+  {
+   "from": "g1",
+   "to": "onerepeat",
+   "kind": "implies",
+   "status": "unchecked",
+   "why": "Delete one copy of the repeated sum and split into one-hole boards."
+  },
+  {
+   "from": "onerepeat",
+   "to": "mingap",
+   "kind": "equiv",
+   "status": "unchecked",
+   "why": "⇒: pad to a square with one repeat per pair of blocks. ⇐: replace the repeat by one large sum and look at the single gap."
+  },
+  {
+   "from": "rectfactor",
+   "to": "onerepeat",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "Supplies the split into one-hole boards."
+  },
+  {
+   "from": "eraselimit",
+   "to": "g1",
+   "kind": "related",
+   "status": "unchecked",
+   "why": "An induction on blocks that fails."
   },
   {
    "from": "frame3",
