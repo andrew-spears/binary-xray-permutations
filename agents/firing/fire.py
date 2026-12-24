@@ -139,35 +139,56 @@ def spread(g, ids, t):
     return check(h, s)
 
 
-def seed(k, m, s):
-    n = k+m
-    assert 0 < k <= m and 0 <= 2*s <= k*m
-    d, q = divmod(s, k)
-    low = list(range(k)) + [i+2*d+2*(i >= 2*k-q) for i in range(k, 2*k)]
-    high = sorted(set(range(2*n))-set(low))
-
-    def pair(a):
-        return sorted(((x//2, y//2) for x, y in zip(a[:len(a)//2], reversed(a))), key=sum)
-
-    g = orient(pair(low)+pair(high))
-    t = list(map(sum, g))
-    assert t[:k] == [k-1+d]*(k-q) + [k+d]*q
-    loss = [2*k+m-1-x for x in t[k:]]
-    assert sum(loss) == s
-    for p, partial in enumerate(accumulate(loss), 1):
-        assert 2*(m*partial-p*s) <= m*p*(m-p)
-    return check(g, t)
-
-
-def two(t, k):
-    m = len(t)-k
+def exchange(k, m, s):
+    """Return gain and loss, from the cut outwards, on the two half-blocks."""
+    assert 0 < k and 0 < m and 0 <= 2*s <= k*m
     if k > m:
-        v = 2*(len(t)-1)
-        g = two([v-x for x in reversed(t)], m)
-        return check([(v//2-x, v//2-y) for x, y in reversed(g)], t)
-    g = seed(k, m, sum(t[:k])-k*(k-1))
-    g = spread(g, range(k), t[:k])
-    return spread(g, range(k, k+m), t[k:])
+        return exchange(m, k, s)[::-1]
+    d, q = divmod(s, k)
+    step = 1 if 2*d == m-1 else 2
+    low = [i+2*d+step*(k-i <= 2*q//step) for i in range(k)]
+    high = sorted(set(range(k+m))-set(low))
+    assert len(high) == m and len(set(low)) == k
+    gain = [(x-k)//2-(i-k)//2 for i, x in reversed(list(enumerate(low)))]
+    loss = [i//2-(x-k)//2 for i, x in enumerate(high)]
+    for v in (gain, loss):
+        assert sum(v) == s
+        centers = []
+        for i in range(0, len(v), 2):
+            x, y = v[i], v[min(i+1, len(v)-1)]
+            assert 0 <= x-y <= 1
+            centers.append(x+y)
+        assert centers == sorted(centers, reverse=True)
+        assert centers[0]-centers[-1] <= len(v)
+    return gain, loss
+
+
+def many(t):
+    """Return a witness or None if the local slack test does not apply."""
+    n = len(t)
+    cuts = [0] + [i for i in range(1, n) if t[i]-t[i-1] > 2] + [n]
+    slots = [i//2 for i in range(2*n)]
+    for a, b, c in zip(cuts, cuts[1:], cuts[2:]):
+        s = sum(t[:b])-b*(b-1)
+        if 2*s > (b-a)*(c-b):
+            return None
+        gain, loss = exchange(b-a, c-b, s)
+        for i, x in enumerate(gain):
+            slots[2*b-1-i] += x
+        for i, x in enumerate(loss):
+            slots[2*b+i] -= x
+    edges = []
+    for a, b in zip(cuts, cuts[1:]):
+        block = [(slots[2*a+i], slots[2*b-1-i]) for i in range(b-a)]
+        edges.extend(sorted(block, key=sum))
+        v = list(map(sum, edges[a:b]))
+        assert sum(v) == sum(t[a:b])
+        for p, partial in enumerate(accumulate(v), 1):
+            assert 2*(p*sum(v)-len(v)*partial) <= len(v)*p*(len(v)-p)
+    g = orient(edges)
+    for a, b in zip(cuts, cuts[1:]):
+        g = spread(g, range(a, b), t[a:b])
+    return check(g, t)
 
 
 def dense(n, t=(), left=0):
@@ -227,17 +248,15 @@ def blocks():
                     spread(g, ids, t)
 
 
-def binary(n, t=(), h=0, cut=None):
+def binary(n, t=(), h=0, gaps=0):
     k = len(t)
     if k == n:
-        if not h and cut is not None:
-            yield t, cut
+        if not h and gaps:
+            yield t, gaps
         return
     for x in range(max(t[-1]+1 if k else 0, 2*k-h), n+k-h//(n-k)):
         gap = k and x > t[-1]+2
-        if gap and cut is not None:
-            break
-        yield from binary(n, t+(x,), h+x-2*k, k if gap else cut)
+        yield from binary(n, t+(x,), h+x-2*k, gaps+gap)
 
 
 if __name__ == '__main__':
@@ -248,13 +267,16 @@ if __name__ == '__main__':
     for m in range(1, 31):
         for k in range(1, m+1):
             for s in range(k*m//2+1):
-                seed(k, m, s)
+                exchange(k, m, s)
     for n in range(2, 14):
-        count = 0
-        for t, k in binary(n):
-            check(two(t, k), t)
-            count += 1
-        print(n, 'one large gap', count, flush=True)
+        count = [0]*n
+        for t, gaps in binary(n):
+            g = many(t)
+            if g is not None:
+                count[gaps] += 1
+            else:
+                assert gaps > 1
+        print(n, 'by large gap count', count, flush=True)
     for n in range(2, 8):
         count = 0
         for p in permutations(range(n)):

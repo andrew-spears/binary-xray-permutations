@@ -1,4 +1,4 @@
-# HIT — spread dense blocks; allow one arbitrary jump
+# HIT — spread dense blocks; exchange at many cuts simultaneously
 
 Zero-based permutation sums `row + column`, labelled even in ties. Call a
 sorted block **dense** if consecutive differences are at most 2 (allow 0).
@@ -12,9 +12,11 @@ sorted block **dense** if consecutive differences are at most 2 (allow 0).
   instance has a witness. The other labels keep their sums, not their cells.
   In particular every dense list of length n and total `n(n−1)` works,
   with arbitrary multiplicities (start with n copies of `n−1`).
-* Every valid **binary** list with at most one gap greater than 2 works.
-  Equivalently, `e_i = t_i − 2i` has at most one strict rise, of any size.
-  Valid means prefix sums at least `k(k−1)` and equality at the end.
+* Split a valid **binary** list at every gap greater than 2. It works if
+  at each such cut, `2s ≤ km`, where k,m are the **adjacent block**
+  lengths and s is the prefix sum through position b minus `b(b−1)`
+  (b entries). Valid means all such slacks, even inside blocks, are
+  nonnegative, with equality at the end. One large gap always qualifies.
 
 ## 1. Two marks
 
@@ -81,50 +83,64 @@ The all-list version cannot allow gaps 3 in general. At size 9 take four
 steps are ±3 except one fixed point. Each of three residue classes of
 size three needs a fixed point.
 
-## 3. Two dense binary pieces
+## 3. Simultaneous binary exchanges
 
-Reflect both coordinates and reverse the targets if needed so the first
-piece has length `k ≤ m`, with `n=k+m`. Write s for the excess of its
-total over `k(k−1)`. Then `0 ≤ s ≤ km/2`: the two means differ by
-`n − s/k − s/m`, at least `n/2` by distinctness.
-
-We need only a seed with the right piece totals and **less** spread
-than requested within each. In fact it suffices that across any cut
-in a sorted seed piece of length m, the upper and lower means differ by
-at most `m/2`. The requested distinct integers have difference at least
-`m/2` (compare to consecutive integers); with fixed total this is exactly
-the prefix comparison of §2.
+For just two pieces `2s ≤ km` is automatic: the means differ by
+`n − s/k − s/m`, at least `n/2` by distinctness. With many pieces
+this is a genuine hypothesis. For example `1,3,4,7,10,11,12,13,14,15`
+fails the test after 4 (s=2, lengths 3 and 1).
 
 Use slots `0..2n−1`, slot i worth `floor(i/2)`, for the two copies of
-each vertex. Write `s = kd + q`, `0 ≤ q < k`. Give the first piece:
+each vertex. Initially each block of length r owns its corresponding
+2r slots. Each cut exchanges s units of value from right to left, using
+only the **nearer half** of each block. These windows are disjoint.
+The net change in each block is right slack minus left slack, exactly
+what its total needs.
 
-* slots `0..k−1`;
-* slots `k..2k−1` shifted by `2d`, with the last q shifted a further 2.
+**Exchange.** Reflect if necessary so the shorter half is on the left,
+`k ≤ m`. Number slots locally from `−k` to `m−1` with cut at 0;
+values are `floor(i/2)` plus a constant. Write `s = kd + q`, `0 ≤ q < k`.
+Give the left half its slots shifted by `2d` and shift the last q a
+further 2. Exception: when `2d=m−1`, instead shift the last **2q**
+a further **1** (`2q ≤ k`). Everything fits. Give the right half
+the complement. Keep each half in sorted order.
 
-These fit since `2d ≤ m` and if q is positive `2d < m`. Give all other
-slots to the second piece. In each piece pair smallest with largest,
-second smallest with second largest, etc. Orient the resulting graph.
-The first sums are `k−1+d` and `k+d`, the latter q times, so their
-total is right and they are as flat as possible.
+Read each side's changes from the cut outwards, gains on the left,
+losses on the right. Write `P(x) = (ceil(x/2), floor(x/2))`.
 
-For the second piece measure **losses** from `2k+m−1`, its constant
-sum before any shifts. Compared to the original high slots `2k+i`
-(`0 ≤ i < 2m`), the first `2d` slots now have index `k+i`, the next
-two have index `2k+i−q` if q is positive, the rest are unchanged.
-Thus the first `2d` losses are d pairs
-`(ceil(k/2), floor(k/2))`. The next two are
-`(ceil(q/2), floor(q/2))` if present, and the rest zero. The only
-overlap in pairing is if `2d=m−1` and `q>0`: those two middle losses
-combine to q, at most `k/2` by the bound on s.
+* Left: constant d plus q initial ones. In the exception add q copies
+  of `(1,0)` instead, since the last original slot was odd.
+* Right: d copies of `P(k)` (first `2d` slots pulled back k places),
+  then `P(q)` if q is positive (two slots pulled back q places),
+  then zeros. In the exception the final singleton loses q, since it
+  moves back `2q` places.
 
-The range is at most `ceil(k/2)`, enough unless `m=k=2h+1` is odd.
-In that case only the d full pairs contribute entries `h+1`, each
-accompanied by an h. For the p largest losses (`0<p<m`), let u be the
-number of `h+1` entries among them. Their average is at most `h+u/p`.
-If `2u>p`, at least `2u−p` companions remain, so the other average
-is at least `(2u−p)h/(m−p) ≥ (2u−p)/(2p)` since `p≥1`. Either way
-the difference is at most `h+1/2`. This finishes the seed proof.
-Apply §2 separately to both pieces.
+Both changes total s. Group each list in consecutive pairs and a final
+singleton if odd. In each pair first minus second is 0 or 1. The
+group means **decrease weakly** with range at most half the list
+length: on the left the range is at most 1 (zero for length 1), on
+the right all means are in `[0,k/2]`.
+
+**Combination.** Pair each block's outermost slots, then the next
+outermost, etc. The sums are a constant plus right gains minus left
+losses, aligned from the outside in. Within each group they differ by
+at most 1. The group means have range at most `r/2`: subtract two
+decreasing sequences each of range at most `r/2` (use zeros at a
+board end).
+
+Split these r sums arbitrarily into parts of sizes p and u, both
+positive. If c pairs split, replacing each group by its mean costs at
+most `c(1/p + 1/u)/2` in the difference of part averages. But after
+replacement, the two averages have common weight at least
+`c/max(p,u)` from those split pairs. Their difference is thus at most
+`(1−c/max(p,u))r/2`. The sum of the bounds is at most `r/2` since
+`pu ≥ max(p,u)`.
+
+In particular across any sorted cut the upper and lower averages differ
+by at most `r/2`. The requested distinct integers have difference at
+least `r/2` (compare to consecutive integers). With fixed total this
+is exactly the prefix comparison of §2. Orient the degree-two graph
+and apply §2 separately to every block.
 
 **Open reduction.** Partition at all gaps greater than 2. It suffices
 to allocate twice each piece's size in slots with correct total and
@@ -149,6 +165,6 @@ This rules out that local method, not the conjecture.
 Recheck from root: `python3 agents/firing/fire.py`. Checks labelled
 permutations, both traps, all pairs on every permutation through n=7,
 proper sublists omitting the last row through n=6, every dense total-correct
-list through n=11, every valid binary list with exactly one large gap
-through n=13 and all seed parameters through `m=30`. No enumeration
+list through n=11, every qualifying valid binary list with at least one
+large gap through n=13 and all exchange parameters through `m=30`. No enumeration
 needed for the theorems.
