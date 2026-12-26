@@ -180,3 +180,11 @@ g++ -O3 -std=c++17 agents/surplus-b/block.cpp -o /tmp/block
 /tmp/block rand 13 60 1000000 7; /tmp/block rand 13 20 1000000 8
 /tmp/block hard 13 24 8000 9;    /tmp/block hard 25 45 1500 10
 ```
+
+## Checked by Claude (main session), 2026-12-27
+
+- Read the proof of the theorem and the trail facts: no gap found.
+- `independent.py`, written from the definitions with full radius-one components instead of closed trails,
+  reproduces the state counts of `block.cpp` exactly for n ≤ 9 and finds no one-sided component
+  (`python3 agents/surplus-b/independent.py 9`, 5 s).
+- Reran `replay.py`, and `block all` for n = 2–14: same table as above.
