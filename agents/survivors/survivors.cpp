@@ -3,7 +3,7 @@
 using namespace std;
 int n;
 // enumerate valid strict lists
-long long DP,EX,O2,Y,O,Z,tot,distbad,dense_ok,ex1,ex2,exany,unsplit,cov,densel;
+long long SH,DP,EX,O2,Y,O,Z,tot,distbad,dense_ok,ex1,ex2,exany,unsplit,cov,densel;
 vector<int> t;
 map<vector<int>,int> best; // list -> max distance
 int main(int c,char**v){
@@ -22,7 +22,7 @@ int main(int c,char**v){
      int lo=k?s.back():0,hi=k?s.back()+2:2*n-2;for(int x=lo;x<=hi;x++){s.push_back(x);g(k+1,sum+x);s.pop_back();}};
    g(0,0);printf("n=%d dense lists %lld unsolved %lld | ",n,D,bad);
   }
-  DP=EX=O2=Y=O=Z=tot=distbad=ex1=ex2=exany=unsplit=cov=0;long long unsolved=0;
+  SH=DP=EX=O2=Y=O=Z=tot=distbad=ex1=ex2=exany=unsplit=cov=0;long long unsolved=0;
   function<void(int,int)> f=[&](int k,int sum){
    if(sum<k*(k-1))return; int r=n-k; 
    if(k==n){ if(sum!=n*(n-1))return; tot++;
@@ -44,11 +44,19 @@ int main(int c,char**v){
       // excess: earliest end of steep-up interval, then a steep-down interval after
       int cur=0,endu=-1;for(int i=0;i<n;i++){cur=max(cur,0)+t[i]-2*i-2;if(cur>=5){endu=i;break;}}
       bool exc=true;if(endu>=0){cur=0;for(int i=endu+1;i<n;i++){cur=max(cur,0)-(t[i]-2*i)-2;if(cur>=5){exc=false;break;}}}
-      DP+=dep;EX+=exc; bool o2=old||dep||exc; O2+=o2; if(!o2&&!e1&&!e2&&!ok){Y++; if(Y<=2){printf("SURV ");for(int i=0;i<n;i++)printf("%d ",t[i]-2*i);printf("| slack");for(int i=1;i<n;i++)printf(" %d",S[i]);puts("");}} O+=old; if(!old&&!e1&&!e2&&!ok){Z++; if(0){for(int x:t)printf("%d ",x);printf("slack");for(int i=1;i<n;i++)printf(" %d",S[i]);puts("");}}}
+      DP+=dep;EX+=exc; bool o2=old||dep||exc; O2+=o2; bool sh=(cut.size()<=4); // at most two large gaps
+      for(int o=0;o<2&&!sh;o++){ // shortening lemma, both orientations
+        vector<int>u=t;if(o){for(int&x:u)x=2*n-2-x;reverse(u.begin(),u.end());}
+        vector<int>H(n+1,0);for(int i=0;i<n;i++)H[i+1]=H[i]+u[i]-2*i;
+        vector<int>c={0};for(int i=1;i<n;i++)if(u[i]-u[i-1]>2)c.push_back(i);c.push_back(n);
+        for(size_t b=0;b+1<c.size()&&!sh;b++)for(int d=1;d<=2;d++){int l=c[b],w=c[b+1],P=d==2?w-l-1:n-1;
+          if(u[l]>P||u[w-1]<P)continue;bool g=true;for(int j:c){if(j<=l&&H[j]<d*j)g=false;if(j>=w&&H[j]<(2-d)*(n-j))g=false;}
+          if(g){sh=true;break;}}}
+      SH+=sh; if(!o2&&!e1&&!e2&&!ok&&!sh){Y++; if(Y<=2){printf("SURV ");for(int i=0;i<n;i++)printf("%d ",t[i]-2*i);printf("| slack");for(int i=1;i<n;i++)printf(" %d",S[i]);puts("");}} O+=old; if(!old&&!e1&&!e2&&!ok){Z++; if(0){for(int x:t)printf("%d ",x);printf("slack");for(int i=1;i<n;i++)printf(" %d",S[i]);puts("");}}}
      return;}
    int lo=k?t.back()+1:0; for(int x=lo;x<=2*n-2-(r-1);x++){ if(sum+ (long)r*x+r*(r-1)/2>n*(n-1))break; t.push_back(x);f(k+1,sum+x);t.pop_back();}
   };
   f(0,0);
-  printf("n=%d valid %lld unsolved %lld distance-formula mismatches %lld | unsplit %lld: gap-thm %lld absorb1 %lld absorb2 %lld any %lld | old results %lld; left w/o depth %lld | depth %lld excess %lld allold %lld LEFT %lld\n",n,tot,unsolved,distbad,unsplit,cov,ex1,ex2,exany,O,Z,DP,EX,O2,Y);fflush(stdout);
+  printf("n=%d valid %lld unsolved %lld distance-formula mismatches %lld | unsplit %lld: gap-thm %lld absorb1 %lld absorb2 %lld any %lld | old results %lld; left w/o depth %lld | depth %lld excess %lld allold %lld shorten %lld LEFT %lld\n",n,tot,unsolved,distbad,unsplit,cov,ex1,ex2,exany,O,Z,DP,EX,O2,SH,Y);fflush(stdout);
  }
 }

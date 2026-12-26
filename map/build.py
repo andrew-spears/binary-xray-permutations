@@ -745,20 +745,59 @@ nodes = [
       "Builds on 'Some solution joins the first and last vertex in one cycle'. A row number may now be used several times, as long as no number is skipped. The ordinary board is the case with no repeats, and the case with row 0 and column n − 1 used twice is the question about the shared cycle. Claim: the prefix test is still exact.",
       evidence="All margins and all sums at sizes 2–10 (391,462 cases at size 10). The fractional version is proved (agents/distance/REPORT.md).",
       refs="agents/margins/REPORT.md, consecutive.py"),
-    N("radiustwo", "moves", "From any solution, trading one unit between the extremes moves no coordinate by more than two", "empirical",
-      "Take any solution of a valid list of distinct sums. Raise the smallest sum by one and lower the largest by one, and suppose the result is again valid with distinct sums. Then it has a solution in which every stone, read as an unordered pair {row, column}, has both coordinates within 2 of where they were.",
-      "Induction on slack needs one trade: solve the word with its two extreme targets one unit further apart, then bring them back. How much of the board must change? Many stones may have to move, but perhaps none of them far. Claim: moving each coordinate by at most two is always enough, from every starting solution. For all sizes this gives the conjecture.",
-      example="n = 7, counted from 0: {1,1} {0,4} {2,3} {0,6} {3,4} {2,6} {5,5} has sums 2 4 5 6 7 8 10. The target 3 4 5 6 7 8 9 cannot be reached by moving coordinates by at most 1, and can by at most 2.",
-      evidence="Every starting solution at every size up to 13 (5,394,435 at size 13, not counting the direction of cycles); radius one is enough for all but 27,282 of those. The question is Devin's, the test Claude's. Does not depend on the conjecture. Recheck: g++ -O3 agents/survivors/radius.cpp -o /tmp/r && /tmp/r 12.",
-      refs="agents/survivors/REPORT.md §2; agents/radius/REPORT.md"),
+    N("radiustwo", "moves", "From any solution, trading one unit between the extremes moves no coordinate by more than a fixed amount", "disproved",
+      "There is a fixed r such that the following holds. Take any solution of a valid list of distinct sums, raise the smallest sum by one and lower the largest by one, and suppose the result is again valid with distinct sums. Then it has a solution in which every stone, read as an unordered pair {row, column}, has both coordinates within r of where they were.",
+      "It held with r = 2 for every solution through size 13, which was misleading. On larger boards one can give every coordinate a price so that small moves never lower the total price, while the trade needs a total they cannot reach. The barrier can be made as wide as we like. Only the starting solution is to blame: another solution of the same sums may still allow a small repair.",
+      example="r = 2 fails at n = 343, where some coordinate must move by at least 3. For every r there is such a board with 48r² + 65r + 21 rows.",
+      proof="Devin's hand proof, agents/walls/REPORT.md (PR #77). The boards for r = 1 and 2 were rebuilt and tested by a separate program (agents/survivors/wall.py).",
+      refs="agents/walls/REPORT.md, replay.py; agents/survivors/REPORT.md §2"),
     N("radiusone", "moves", "Moving each coordinate by at most one is enough", "disproved",
       "The same statement with 1 in place of 2.",
       "The unit steps must sometimes be two.",
       example="n = 7, counted from 0: {1,1} {0,4} {2,3} {0,6} {3,4} {2,6} {5,5}, target 3 4 5 6 7 8 9.",
       refs="agents/survivors/REPORT.md §2; agents/radius/REPORT.md"),
+    N("twogaps", "goal", "Solvable if at most two gaps are larger than 2", "proved",
+      "Every valid list of distinct sums with at most two neighbours differing by more than 2 has a solution. Equivalently, every valid word whose letters go up at most twice is solvable, with no bound on the letters, the size of the rises, or the slack.",
+      "Builds on 'Any dense part of a solution can be spread out'. Between two rises the sums are closely spaced, so they form a dense block. Remove one stone from a well-chosen block, together with a row and a column at the edge of the board. That leaves a smaller list with no new large gap. Solve it, put the row and column back, and spread the block out again. Claim: with at most three blocks one of them can always be shortened like this.",
+      example="1 4 5 6 8 9 10 13 (counted from 0) shortens to 0 4 5 6 7 8 12. With three large gaps the method can stop: 1 4 5 6 7 11 12 13 14 17.",
+      proof="Hand proof by Devin, agents/twogaps/REPORT.md (PR #79). Not yet read line by line by a second reader.",
+      evidence="Solutions built by the proof's recursion for every such list through n = 13.",
+      refs="agents/twogaps/REPORT.md, shorten.py"),
+    N("shorten", "goal", "A smallest counterexample has no block that can be shortened", "proved",
+      "Take a valid list of n distinct sums (counted from 0), cut at every gap larger than 2, with slack σ_j after j sums. Choose one whole block at positions l to u, and either d = 2 with P one less than its length, or d = 1 with P = n − 1. If P lies between the block's smallest and largest sum, σ_j ≥ d·j at every cut j ≤ l, and σ_j ≥ (2 − d)(n − j) at every cut j ≥ u, then the list is solvable whenever all valid lists of n − 1 distinct sums are. The same holds after reflecting the board.",
+      "Builds on 'Solvable if at most two gaps are larger than 2'. The step used there works for any number of blocks as long as the slack at the cuts is large enough. Claim: a list with such a block reduces to a smaller one.",
+      proof="Hand proof by Devin, agents/twogaps/REPORT.md, 'Shortening lemma' (PR #79). Not yet read line by line by a second reader.",
+      evidence="Every qualifying block on every valid list through n = 12.",
+      refs="agents/twogaps/REPORT.md, shorten.py"),
+    N("surplusred", "moves", "The conjecture follows from moving one extra pair to the edge", "proved",
+      "Take rows 0…m−1 plus one extra copy of x and columns 0…m−1 plus one extra copy of y, with −1 ≤ x < y ≤ m, and distinct sums that pass Landau for these margins, the smallest at least x and the largest at most m−1+y. Call the pair terminal if x = −1 or y = m. If every such list that has a good solution with 0 ≤ x < y ≤ m−1 also has a solution at the terminal pair with the same x + y, then the conjecture holds. A solution is good if it uses the cell {0, x} or {y, m−1}, or if some inner slack is 0.",
+      "Builds on 'If the first and last vertex share a cycle, every one-unit trade works'. The pair (−1, m) is the ordinary board. Move the extra pair inward one step at a time; the slack drops, until either an extreme stone is forced into place or a tight cut appears. Both give smaller problems of the same kind. Solve those, then only one step is left: get the extra pair back out to the edge. Claim: that one step, from these good starts, is all that is missing.",
+      proof="Hand proof by Devin, agents/surplus/REPORT.md (PR #80). Not yet read by a second reader.",
+      refs="agents/surplus/REPORT.md, replay.py"),
+    N("surplusstep", "moves", "Unit moves carry every good start to the edge", "empirical",
+      "In the setting of 'The conjecture follows from moving one extra pair to the edge', every good solution can be turned into a solution at the terminal pair by steps that keep each stone's sum and change each coordinate of each stone, read as a sorted pair, by at most one. After each step the extra pair may be at any allowed place with the same x + y.",
+      "Builds on 'The conjecture follows from moving one extra pair to the edge'. Many stones may move at once, but each only by one, and levels may be skipped. Claim: from a good start this never gets stuck. For all sizes this gives the conjecture.",
+      evidence="Every good start for all boards with up to 15 stones (m ≤ 14), by exhaustive search. A failure would refute this rule, not the conjecture.",
+      refs="agents/surplus/REPORT.md, filter.cpp"),
+    N("surplusany", "moves", "Unit moves carry every start to the edge", "disproved",
+      "The same statement for every solution with sums inside the two guards, good or not.",
+      "Six states with 15 stones, and their mirror images, form a closed trap. None of them is a good start.",
+      example="m = 14, x = 2, y = 10: {1,2} {1,4} {2,5} {0,8} {3,6} {0,10} {4,7} {6,7} {2,12} {3,13} {8,9} {5,13} {9,10} {10,11} {11,12}. One step of radius two gets out.",
+      refs="agents/surplus/REPORT.md, replay.py"),
+    N("twoholes", "moves", "The sum of the two free rows decides which two stones can be added", "proved",
+      "Place n − 2 stones with given sums, repeats allowed, on an n × n board with rows and columns counted from 0, leaving two rows and two columns free. Two further stones with sums x and k − x (k is what is missing from n(n − 1)) can be completed to a solution exactly when some placement of the n − 2 stones has free rows summing to x − 1, x or x + 1. This also holds inside each class of placements joined by path and cycle reversals with shifts −1, 0 and 1.",
+      "Take the smallest and largest stones off. The free rows and columns look like four numbers to keep track of, but one number is enough: the sum of the two free rows. Claim: the sums one can add are the possible free-row sums, widened by one on each side.",
+      proof="Hand proof by Devin with two exact counts, agents/twomarks/REPORT.md (PR #78). Not yet read by a second reader.",
+      evidence="All labelled placements through n = 6.",
+      refs="agents/twomarks/REPORT.md, replay.py"),
+    N("twoholestrade", "moves", "Unit reversals of the inner stones always allow the trade", "disproved",
+      "Remove the two extreme stones from any solution with distinct sums. By reversing paths and cycles with shifts −1, 0 and 1 among the other stones one can always reach a placement that takes the two stones with their sums one unit closer together, if that list is valid and the two stay extreme.",
+      "True through size 12, false from 13. Again the starting solution matters: one reversal with shift −2 escapes.",
+      example="n = 13, columns − 4 − 3 9 7 5 1 8 10 0 6 2 for rows 0…12: the added sums 3 and 22 work, 4 and 21 do not. The same happens at every size 13 + 12t.",
+      refs="agents/twomarks/REPORT.md"),
     N("farmotion", "moves", "Some one-unit trades must disturb the whole board", "proved",
       "For every N = 6m with m ≥ 40 there is a solution on 0…N with distinct sums such that, after raising the smallest sum by one and lowering the largest by one, every solution differs from it by a total coordinate movement of at least 2N − 76, and some solution moves no coordinate by more than 2.",
-      "Builds on 'From any solution, trading one unit between the extremes moves no coordinate by more than two'. So a repair can need small steps by a number of stones that grows with the board. A repair rule that looks only near the two ends cannot work from every solution. Claim: such boards exist at arbitrarily large sizes.",
+      "Here a repair needs only small steps, but by a number of stones that grows with the board. A repair rule that looks only near the two ends cannot work from every solution. Claim: such boards exist at arbitrarily large sizes.",
       proof="Hand proof with constant-size tables by Devin, agents/radius/REPORT.md (PR #76). Not yet read by a second reader.",
       refs="agents/radius/REPORT.md, replay.py"),
     N("tokenreach", "moves", "A one-unit error can visit whole cycles, and two errors cancel exactly when their regions meet", "proved",
@@ -1441,9 +1480,15 @@ e("band44", "slide", "related", "Same push-out, solve, trade-back shape; Slide i
 e(["boundarycycle", "unittransfer", "lift3"], "conj", "implies", "Induction on size, then on total inner slack: move the extreme targets one unit apart, solve, join 0 and n − 1 in one cycle, trade the unit back. If the easier word splits, use one-unit gluing.", "unchecked")
 e("consecmargins", "conj", "implies", "The case where no row or column number is repeated.")
 e("consecmargins", "boundarycycle", "implies", "The case where row 0 and column n − 1 are used twice: its two paths from 0 to n − 1 form one cycle.", "unchecked")
-e("radiustwo", "conj", "implies", "Induction on total inner slack: move the extreme targets one unit apart, solve, and trade the unit back. Radius two says the trade always succeeds.")
-e("radiusone", "radiustwo", "related", "The stronger bound that fails.")
-e("farmotion", "radiustwo", "related", "The steps can stay small, but their number grows with the board.", "unchecked")
+e("radiustwo", "conj", "related", "Would have given the conjecture by induction on total inner slack.")
+e("radiusone", "radiustwo", "related", "The first bound to fail, already at size 7.")
+e("densereplace", "twogaps", "related", "Restores the shortened block after the row and column are put back.", "unchecked")
+e("shorten", "twogaps", "related", "With at most three blocks a block that can be shortened always exists.", "unchecked")
+e(["surplusred", "surplusstep"], "conj", "implies", "Unit moves reach the terminal pair from every good start, which is the missing step.", "unchecked")
+e("surplusany", "surplusstep", "related", "Shows that the condition on the start is needed.", "unchecked")
+e("twoholes", "unittransfer", "related", "Another exact criterion for the same trade.", "unchecked")
+e("twoholestrade", "twoholes", "related", "The criterion is exact, but one class of placements may miss a value.", "unchecked")
+e("farmotion", "radiustwo", "related", "Two different ways a repair can be large: many stones, or one long move.", "unchecked")
 e("tokenreach", "unittransfer", "implies", "The +1 region contains the cycle of n − 1 and the −1 region the cycle of 0; if these are one cycle the regions meet.", "unchecked")
 e("tokenreach", "tokenswaps", "related", "The traps are pairs of disjoint regions.", "unchecked")
 e("tokenswaps", "radiustwo", "related", "Local rules that would have carried out the trade.", "unchecked")

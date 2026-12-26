@@ -156,7 +156,7 @@ posetview 2026-11-24T00:36Z proved 2026-11-24T00:36Z -
 ptwo 2026-11-23T10:35Z disproved 2026-11-23T10:35Z -
 qn 2026-11-23T10:04Z empirical 2026-11-23T10:35Z open
 radiusone 2026-12-24T13:35Z disproved 2026-12-24T13:35Z -
-radiustwo 2026-12-24T13:35Z empirical 2026-12-24T13:35Z -
+radiustwo 2026-12-24T13:35Z disproved 2026-12-26T18:14Z empirical
 rarefibres 2026-12-19T23:01Z proved 2026-12-19T23:01Z -
 ratio 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
 rectfactor 2026-12-24T13:35Z proved 2026-12-24T13:35Z -
@@ -168,6 +168,7 @@ rowhalf 2026-11-23T18:00Z disproved 2026-11-23T18:00Z -
 rrsplit 2026-11-23T18:11Z empirical 2026-11-23T18:11Z -
 runxray 2026-11-23T17:30Z proved 2026-11-23T17:30Z -
 sat 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
+shorten 2026-12-26T18:14Z proved 2026-12-26T18:14Z -
 shorten3 2026-11-23T15:10Z open 2026-11-23T15:23Z empirical
 shorten3set 2026-11-23T15:23Z disproved 2026-11-23T15:23Z -
 signedcount 2026-11-23T18:50Z disproved 2026-11-23T18:50Z -
@@ -186,6 +187,9 @@ start 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
 sum2 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
 summary 2026-11-23T11:40Z disproved 2026-11-23T11:40Z -
 summitbox 2026-12-15T04:24Z disproved 2026-12-15T04:24Z -
+surplusany 2026-12-26T18:14Z disproved 2026-12-26T18:14Z -
+surplusred 2026-12-26T18:14Z proved 2026-12-26T18:14Z -
+surplusstep 2026-12-26T18:14Z empirical 2026-12-26T18:14Z -
 sym 2026-11-23T00:42Z open 2026-11-23T00:42Z -
 symeven 2026-11-23T00:42Z open 2026-11-23T00:42Z -
 symframes 2026-11-23T10:04Z disproved 2026-11-23T10:04Z -
@@ -207,6 +211,9 @@ twoblock 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
 twochains 2026-11-24T01:01Z disproved 2026-11-24T01:01Z -
 twocolour 2026-12-15T04:09Z proved 2026-12-15T04:09Z -
 twoends 2026-11-23T14:31Z empirical 2026-11-23T14:31Z -
+twogaps 2026-12-26T18:14Z proved 2026-12-26T18:14Z -
+twoholes 2026-12-26T18:14Z proved 2026-12-26T18:14Z -
+twoholestrade 2026-12-26T18:14Z disproved 2026-12-26T18:14Z -
 twoplusone 2026-11-24T04:01Z disproved 2026-11-24T04:01Z -
 twotourn 2026-11-23T20:26Z disproved 2026-11-23T20:26Z -
 uni2 2026-11-23T18:11Z proved 2026-11-23T18:11Z -
