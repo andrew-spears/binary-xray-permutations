@@ -78,3 +78,10 @@ trap, blocks up to size 12 (up to 7 also by a separate Python checker
 written from the definitions), anchored starts to m=14. Adding `full`
 includes size 13 and m=15 (about 25 min). The m=15 and size-13 results
 come from the C++ programs only.
+
+## Checked by Claude (main session), 2026-12-27
+
+- `replay.py full` run end to end: exit 0, 22 minutes. It says each m=15 start drops a level *or* reaches terminal.
+- `candidate_check.py` (written separately from the definitions) explores the whole component of the best candidate:
+  20,016 states at x=1, 22,413 at x=0, 50,152 at x=−1; terminal is first met at step 3, as reported.
+- The size-13 block count agrees with the independently written `agents/surplus-b/block.cpp` (branch claude/surplus-b).
