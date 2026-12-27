@@ -10,6 +10,9 @@ on the two sorted margins. All results below are for arbitrary lengths.
   `(0,x)`, getting to **any** outer pair can require radius
   Θ(√m) from the given solution. Five changed labels suffice to
   jump to the ordinary permutation in this family.
+* **Exact finite distances.** For odd r from 3 to 15 the shortest
+  unit route to first descent takes `r+2` steps; the deleted block
+  needs exactly `r+1` preparation steps for the missing side.
 * **Finite proofs** ([details](CHECK.md)). At peak slack ≤7 **every**
   guarded solution can move out one level at radius two. Hence for
   ordinary targets of peak slack ≤9 every guarded start can reach
@@ -22,10 +25,11 @@ on the two sorted margins. All results below are for arbitrary lengths.
   that improves over many steps, or choose the smaller solution rather
   than promising to repair every one.
 
-Recheck with assertions: `python3 agents/twosides/wall.py` and
-`python3 agents/twosides/check.py`. The former checks prices and
-orients the starting, deleted-anchor and terminal witnesses for odd
-r from 3 to 11, including actual permutations after the row shift.
+Recheck with assertions: `python3 agents/twosides/escape.py` and
+`python3 agents/twosides/check.py`. The former runs `wall.py`'s
+price and jump checks and orients the starting, deleted-anchor,
+intermediate and terminal witnesses, including actual permutations
+after the row shift.
 
 ## The obstruction
 
@@ -83,10 +87,10 @@ exactly the smaller terminal solution of the surplus induction.
 
 **Prices.** On `−1..N+1` let F start at zero, with slope one on
 each `[A_i,R_i]` and `[B,N+1]`, zero elsewhere. For a layer edge
-any allowed change of radius ≤r replaces d by t with `|t|≤2r`.
+any allowed change of radius ≤r+1 replaces d by t with `|t|≤2r+1`.
 The new endpoints have prices `F(R_i)−max(t,0)` and
 `F(A_j)+max(t,0)`. This works also at the clipped ends. Triangle
-edges stay on slopes one. Loops see no concave corner within radius r.
+edges stay on slopes one. Loops see no concave corner strictly within radius r+1.
 The hook has y in a flat neighborhood and B at a convex corner.
 On the anchor `(0,x)` the inward shift costs zero, and the only
 possible outward shift to `(−1,x+1)` costs one. Thus no label can
@@ -94,12 +98,12 @@ get cheaper. Yet at `(x−h,y+h)`, `1≤h≤4r+1`, the required change is
 
     −min(h,4r) + max(0,h−3r) < 0.
 
-This excludes all such landings within radius r. By the triangle
-inequality a sequence of unit steps needs more than r steps even
+This excludes all such landings within radius r+1. By the triangle
+inequality a sequence of unit steps needs at least r+2 steps even
 for first descent.
 In the deleted block, a trail from 0 to y (shifted coordinates)
 would extend via the anchor to an outward move. Thus reaching that
-side alone needs at least r same-block unit steps, **if reachable**.
+side alone needs at least r+1 same-block unit steps, **if reachable**.
 
 **Escape.** Write `z=D+4r+1`; it lies in the gap after R₁ and has a
 loop. Change just these five labels (the middle two layer edges
@@ -115,3 +119,28 @@ Each sum is preserved, radius is `4r+1`, and x,y are replaced by
 −1,N+1. Orient from −1 to N+1 then around cycles, and increment
 all rows: the result is a permutation with sums T+1. Since
 `m=(4r+4)100r+r+1`, the two bounds match in order.
+
+## How the shortest unit escapes work in the seven checked cases
+
+Use arcs `a→b+1` from `{a,b}` in either orientation; flip each
+traversed pair to `{a−1,b+1}`. Internal incidence changes cancel.
+Set aside the anchor and the **run** of 2r loop labels originally
+at `y..B−r−1`. Keep this split of labels even as endpoints move.
+
+* At j=0,…,r, find a trail **outside** the run and anchor from
+  `B−r+j` to `y−j`, and one **inside** the run going back. Flip
+  both. These are r+1 closed moves in the deleted block. The run
+  pays for the changes by extending its two ends by one each time.
+* Now `y−r−1=R_last`. Use the anchor `x→1`, an outside trail
+  `1→R_last`, then an inside trail `R_last→y+1`. The last two
+  pieces expose the required side before flipping. The whole flip
+  lands at `x−1,y+1`, attaining the lower bound.
+
+`escape.py` replays this in order, checking every edge ID, radius,
+sum and margin. It tries shortest outside paths, deleting a repeated
+ID and retrying if needed (heuristic), and a depth-first inside trail.
+This says nothing about subsequent unit descents. **Next question:**
+can one choose both schedules at all r? They are independent. The
+inside question alone starts with loops on `0..2r−1`, asks successively
+for `−j→2r+j` with a flip after each trail, then `−r−1→1`.
+Not every choice must work; the task is to find one schedule.

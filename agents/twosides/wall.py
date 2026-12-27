@@ -78,7 +78,7 @@ def wall(r):
         return price[max(0, a)] + price[b]
 
     for a, b in g:
-        for d in range(max(-r, -1-a, b-N-1), min(r, (b-a)//2)+1):
+        for d in range(max(-r-1, -1-a, b-N-1), min(r+1, (b-a)//2)+1):
             assert cost(a+d, b-d) >= cost(a, b)
     for h in range(1, x+2):
         assert cost(x-h, y+h) < cost(x, y)
@@ -91,6 +91,7 @@ def wall(r):
     assert max(abs(a-c) for (a, b), (c, d) in zip(g, out)) == 4*r+1
     check(t, -1, N+1, out)
     print("price and jump", r, len(t))
+    return g, x, y, B
 
 
 def small():
@@ -106,5 +107,5 @@ def small():
 
 if __name__ == "__main__":
     small()
-    for r in (3, 5, 7, 9, 11):
+    for r in range(3, 16, 2):
         wall(r)
