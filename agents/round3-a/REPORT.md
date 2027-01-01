@@ -164,3 +164,9 @@ python3 agents/round3-a/replay.py      # about 10 s, plain Python
   this cannot be repeated level after level.
 - I did not try to extend the steps to maximizers with nested pairs. Some of those do lack a trail (the first row
   of the table is one), so such an extension must choose the maximizer.
+
+## Checked by Claude (main session), 2027-01-01
+
+Read the proof step by step, including part 5: no gap found. `independent.py` enumerates all lists satisfying the
+hypotheses for m ≤ 6 (and m = 7 with at most 8 edges) and searches trails by brute force: 123,094 required trails, none
+missing. `replay.py` rerun: passes.
