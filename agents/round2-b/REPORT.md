@@ -14,8 +14,8 @@ x ≤ min T and max T ≤ m−1+y. A fibre is all solutions with the same T.
 **(M) would imply the whole conjecture** (proved in [PROOFS.md](PROOFS.md) §4,
 given the reduction in `agents/surplus`). Flip the trail, choose a new member
 of the next fibre, and repeat until terminal. Anchors and splits are not
-needed for these steps. **(M) is open.** In all 9,268,880 fibres with
-m ≤ 16, up to reflection, a *maximizer* has the trail.
+needed for these steps. **(M) is open.** In all 32,809,190 fibres with
+m ≤ 17, up to reflection, a *maximizer* has the trail.
 
 ## Proved (all sizes; full proofs in PROOFS.md)
 
@@ -71,6 +71,7 @@ Up to reflection (x+y ≤ m−1), tight cuts included:
 | 14 | 537,142 | 0 |
 | 15 | 1,880,750 | 0 |
 | 16 | 6,632,619 | 0 |
+| 17 | 23,540,310 | 0 |
 
 - For m ≤ 12 *every* maximizer has the trail. This stronger form is **false**
   later. At m=13 the four exceptions are two bad blocks glued at a cut.
@@ -89,8 +90,8 @@ length" gives an upper bound. In every fibre where I solved it exactly, a
 solution attains it, so a SAT solver on the tight edges finds true
 maximizers quickly. I do not know why the bound is attained. (The C++ sweeps
 use an approximate bound and search downward until a solution appears, so they
-do not assume this. At n=17 two fibres needed a second round; I did not check
-whether the exact bound is attained there.)
+do not assume this. At size 17 two block fibres and 124 levels needed a second
+round; I did not check whether the exact bound is attained there.)
 
 - Blocks, 20 ≤ n ≤ 60: about 4,800 random or structured fibres (runs of sums,
   near-tight, periodic). All good at the first maximizer.
@@ -132,7 +133,7 @@ Longer runs (`g++ -O3 -std=c++17 X.cpp -o X` first):
 
 ```
 fibres 12 14            # 4 min     sweep 15 | 16 | 17   # 42 s | 3 min | 13 min
-levels 14 16            # 10 min    levels 10 13 all     # 12 s
+levels 14 16 | 17       # 10 min | 25 min    levels 10 13 all     # 12 s
 nonnest all 19 23       # 5 min     nonnest_levels 5 20  # 30 s
 tie-breaks: ties 14     distance to a good maximizer: local 13
     hunts: hunt2 12 20 480 5; hunt_levels 10 16 90 1

@@ -38,6 +38,7 @@ n=17 y=0..15: uncut T 8326828, no block 0, undecided 0, no good maximizer 0; mos
 m=14 fibres 537142 (with tight cut 252054) no solution 0 undecided 0 | no maximizer with the trail 0, no member at all 0 | LP bound missed 0 (24s)
 m=15 fibres 1880750 (with tight cut 865185) no solution 0 undecided 0 | no maximizer with the trail 0, no member at all 0 | LP bound missed 0 (110s)
 m=16 fibres 6632619 (with tight cut 2996562) no solution 0 undecided 0 | no maximizer with the trail 0, no member at all 0 | LP bound missed 0 (435s)
+m=17 fibres 23540310 (with tight cut 10461277) no solution 0 undecided 0 | no maximizer with the trail 0, no member at all 0 | LP bound missed 124 (1508s)
 == nonnest all 19 23
 n=19 nonnesting blocks 1276203 missing a side 0 undecided 0
 n=20 nonnesting blocks 3118597 missing a side 0 undecided 0
