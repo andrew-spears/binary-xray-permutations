@@ -142,3 +142,8 @@ outside trails are still found by search.
   inside half proved, they are what is missing for the claim that the
   first unit descent takes r+2 moves in this family.
 * Nothing here covers unit descents after the first one.
+
+## Checked by Claude (main session), 2027-01-02
+
+Read the proof line by line: no gap found. `independent.py` rebuilds the schedule from the prose with its own
+edge-level checker and passes for r = 3..129, 251 and 400 (1 s). `schedule.py` and `--wall` rerun: pass.
