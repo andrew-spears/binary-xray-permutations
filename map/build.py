@@ -772,13 +772,80 @@ nodes = [
     N("surplusred", "moves", "The conjecture follows from moving one extra pair to the edge", "proved",
       "Take rows 0…m−1 plus one extra copy of x and columns 0…m−1 plus one extra copy of y, with −1 ≤ x < y ≤ m, and distinct sums that pass Landau for these margins, the smallest at least x and the largest at most m−1+y. Call the pair terminal if x = −1 or y = m. If every such list that has a good solution with 0 ≤ x < y ≤ m−1 also has a solution at the terminal pair with the same x + y, then the conjecture holds. A solution is good if it uses the cell {0, x} or {y, m−1}, or if some inner slack is 0.",
       "Builds on 'If the first and last vertex share a cycle, every one-unit trade works'. The pair (−1, m) is the ordinary board. Move the extra pair inward one step at a time; the slack drops, until either an extreme stone is forced into place or a tight cut appears. Both give smaller problems of the same kind. Solve those, then only one step is left: get the extra pair back out to the edge. Claim: that one step, from these good starts, is all that is missing.",
-      proof="Hand proof by Devin, agents/surplus/REPORT.md (PR #80). Not yet read by a second reader.",
+      proof="Hand proof by Devin, agents/surplus/REPORT.md (PR #80). Read step by step by Claude: no gap found. (When the smallest sum is −1, the new lower guard also needs the prefix condition at length 2, which holds.)",
       refs="agents/surplus/REPORT.md, replay.py"),
     N("surplusstep", "moves", "Unit moves carry every good start to the edge", "empirical",
       "In the setting of 'The conjecture follows from moving one extra pair to the edge', every good solution can be turned into a solution at the terminal pair by steps that keep each stone's sum and change each coordinate of each stone, read as a sorted pair, by at most one. After each step the extra pair may be at any allowed place with the same x + y.",
-      "Builds on 'The conjecture follows from moving one extra pair to the edge'. Many stones may move at once, but each only by one, and levels may be skipped. Claim: from a good start this never gets stuck. For all sizes this gives the conjecture.",
+      "Builds on 'The conjecture follows from moving one extra pair to the edge'. Many stones may move at once, but each only by one, and levels may be skipped. The number of steps cannot be bounded: even the first outward level can need about √m of them. Claim: from a good start this never gets stuck. For all sizes this gives the conjecture.",
       evidence="Every good start for all boards with up to 15 stones (m ≤ 14), by exhaustive search. A failure would refute this rule, not the conjecture.",
       refs="agents/surplus/REPORT.md, filter.cpp"),
+    N("freshstep", "moves", "Some solution at every level can take the next step outward", "empirical",
+      "A level (m, x, y), with 1 ≤ x < y ≤ m − 2, has rows 0…m−1 plus one extra copy of x and columns 0…m−1 plus one extra copy of y. Its boards are the lists of distinct sums that pass Landau for these margins, the smallest at least x and the largest at most m − 1 + y. Solutions are read as unordered pairs. Give each pair {a, b} the arcs a → b+1 and b → a+1. Every board with a solution has one with a path from x to y+1 that uses each pair at most once.",
+      "Builds on 'The conjecture follows from moving one extra pair to the edge'. Reversing such a path moves the extra pair from (x, y) out to (x−1, y+1) and keeps every sum. A given solution can be stuck, but we may pick a fresh one at each level. The solutions whose stones lie farthest from the diagonal seem to be the right ones to pick. Claim: there is always a solution that can go out one level. Repeating this reaches the edge of the board, so it gives the conjecture.",
+      example="m = 14, x = 2, y = 10, in the board where six solutions are trapped: none of the six is a farthest solution, and all 15 farthest ones have the path.",
+      evidence="Every board through m = 18 up to reflection (29,290,394; 21,226,862 at m = 18): some farthest solution has the path. Also four large boards built to be hard, up to m = 36,010, and 3,457 random ones up to m = 100. Small sizes recounted by a separate program.",
+      refs="agents/round2-b/REPORT.md, levels.cpp, recheck/"),
+    N("freshsix", "moves", "The next step outward exists when the slack is at most 6", "proved",
+      "In the setting of 'Some solution at every level can take the next step outward', if every prefix slack at (x, y) is at most 6, then the board has a solution, and some solution of largest total distance has the path from x to y+1. There is no bound on the size.",
+      "Builds on 'Some solution at every level can take the next step outward'. With bounded slack only finitely many situations can occur while reading the sums from small to large. Claim: none of them gets stuck.",
+      proof="Devin's computer-assisted proof, agents/prices/REPORT.md §2 (PR #82): 41,290 states, rerun in 28 seconds. Not yet read by a second reader.",
+      refs="agents/prices/REPORT.md, closure.py"),
+    N("freshall", "moves", "Every farthest solution can take the next step outward", "disproved",
+      "In the setting of 'Some solution at every level can take the next step outward', every solution of largest total distance has the path from x to y+1.",
+      "True through m = 12, false from m = 13. So the solution must be chosen among the farthest ones, and no simple tie-break is known.",
+      example="m = 15, x = 1, y = 13: {0,1} {0,3} {1,3} {2,4} {1,7} {2,10} {4,9} {5,9} {7,8} {5,11} {6,11} {6,12} {8,14} {10,14} {12,13} {13,13}, the only one of 214 farthest solutions without the path.",
+      refs="agents/round2-b/REPORT.md"),
+    N("keepfar", "moves", "One step can lead from a farthest solution to a farthest solution", "disproved",
+      "In the setting of 'Some solution at every level can take the next step outward', some solution of largest total distance at (x, y) has a path whose reversal gives a solution of largest total distance at (x−1, y+1).",
+      "The distance lost can grow in proportion to the size, even at slack 4. So a proof has to pick a new solution at each level.",
+      example="m = 17, x = 1, y = 15, sums 1 2 4 6 7 9 12 13 14 18 19 20 23 25 26 28 30 31: the best landing has distance 58, the largest is 60.",
+      refs="agents/prices/REPORT.md §3, loss.py"),
+    N("levelfrac", "algebra", "Neighbouring levels share one exact distance formula", "proved",
+      "In the setting of 'Some solution at every level can take the next step outward', let P(k) be the sum of the k smallest row and column numbers taken together, and U(j) the sum of the j smallest sums. For fractional solutions the largest total distance is the minimum, over all ways to cut the ranks into parts [i, j), of U(m+1) − 2 Σ [P(i+j) − U(i)]. Some partition is best both at (x, y) and at (x−1, y+1).",
+      "Builds on 'The distance formula is exact for fractional solutions', which is the case of the ordinary board. The formula survives an extra row and column, and moving outward by one level does not change which cut is best. Claim: both levels can be described by the same partition.",
+      proof="Hand proof by Devin, agents/prices/REPORT.md §1 (PR #82). Not yet read by a second reader.",
+      refs="agents/prices/REPORT.md"),
+    N("levelwhole", "algebra", "At every level some whole solution reaches the fractional maximum", "empirical",
+      "In the setting of 'Some solution at every level can take the next step outward', the largest total distance over solutions equals the largest over fractional solutions.",
+      "Builds on 'Neighbouring levels share one exact distance formula'. This is the question of 'The largest total distance from the diagonal is a partition minimum' with an extra row and column. Claim: rounding to whole stones loses nothing.",
+      evidence="Every board through m = 17 up to reflection (8,063,532).",
+      refs="agents/round2-b/REPORT.md, recheck/levmiss.cpp, recheck/lp.py"),
+    N("uniquefar", "algebra", "A solution with no nested pairs is the only farthest one", "proved",
+      "Take a set of unordered pairs {a, b} of whole numbers with distinct sums, using every number in an interval at least once. Suppose no pair {c, d} lies strictly inside another, a < c ≤ d < b. Then every other set of pairs with the same sums that uses each number equally often has a strictly smaller Σ |a − b|.",
+      "If no pair is nested, sorting by the lower end also sorts by the upper end. That order allows a price on each number for which every pair is the unique best buy for its sum. Claim: such a solution has no rival. These are the cases with no freedom to choose.",
+      proof="Hand proof, agents/round2-b/PROOFS.md §2. Read step by step by a second AI session: no gap found.",
+      refs="agents/round2-b/PROOFS.md"),
+    N("nestwalk", "moves", "Without nested pairs both exits can be reached if a pair may be used twice", "proved",
+      "A block has numbers −1…n−1, with −1 used once, some y ≤ n − 2 used three times and the others twice, in n + 1 pairs with distinct sums at most n − 1 + y. Give each pair {a, b} the arcs a → b+1 and b → a+1. If no pair lies strictly inside another, y + 1 can be reached along arcs both from −1 and from 0.",
+      "Builds on 'A solution with no nested pairs is the only farthest one'. Blocks are the pieces left after removing an extreme stone or cutting at a tight cut. To move outward one needs a path that uses each pair once; here a pair may be used in both directions. Claim: with that freedom both exits are always reachable. Whether pairs must be reused is open; through n = 23 they need not be.",
+      example="n = 12, y = 9: {−1,1} {0,2} {0,4} {1,5} {2,6} {3,8} {3,9} {4,9} {5,9} {6,10} {7,10} {7,11} {8,11}. Every shortest walk from −1 uses a pair twice, but a longer path does not.",
+      proof="Hand proof, agents/round2-b/PROOFS.md §3. Read step by step by a second AI session: no gap found.",
+      refs="agents/round2-b/PROOFS.md"),
+    N("blockexits", "moves", "Unit moves open both exits of every block", "empirical",
+      "A block has numbers −1…n−1, with −1 used once, some y ≤ n − 2 used three times and the others twice, in n + 1 pairs with distinct sums at most n − 1 + y. By steps that keep each sum and change each end of each sorted pair by at most one, every block can be turned into one with a path from −1 to y+1, and into one with a path from 0 to y+1, along arcs a → b+1 and b → a+1, each pair used at most once.",
+      "Builds on 'Unit moves carry every good start to the edge'. Every block has one of the two exits. If some steps always open the other, then every good start can go out one level. Claim: both exits can always be opened.",
+      evidence="All blocks through n = 14 (1,409,597,346 at n = 14), never more than two steps; the counts through n = 13 agree between two programs. About two million random larger blocks, one of them undecided.",
+      refs="agents/surplus-b/REPORT.md, block.cpp; agents/surplus-a/REPORT.md"),
+    N("firstlevel", "moves", "Good starts cut near an end can go out one level", "proved",
+      "In the setting of 'The conjecture follows from moving one extra pair to the edge', take a solution at (x, y) with 1 ≤ x and y ≤ m − 2 and distinct sums inside the guards. If it has a tight cut after k stones with k ≤ 15 or m − k ≤ 14, or if it uses the cell {0, x} or {y, m−1} and m ≤ 15, then unit moves lead to a solution at (x−1, y+1).",
+      "Builds on 'Unit moves open both exits of every block'. Cut the board at the tight cut. A path in each piece meets at the cut, and the two join when they arrive at different exits; one piece with both exits is enough. Claim: this works whenever one piece is small enough to have been checked.",
+      proof="Hand proof with an exhaustive check of blocks through n = 14, agents/surplus-b/REPORT.md. Read by a second AI session, and the check was repeated.",
+      refs="agents/surplus-b/REPORT.md, replay.py"),
+    N("fewsteps", "moves", "A fixed number of unit moves takes every good start out one level", "disproved",
+      "There is a constant c such that, in the setting of 'The conjecture follows from moving one extra pair to the edge', every good solution reaches some pair further out by at most c unit moves.",
+      "For a family of good starts any way out moves some stone by about √m. For the seven smallest cases checked, unit moves do get out, in exactly r + 2 steps.",
+      example="For odd r ≥ 3, a board with about 400r² stones needs a move of at least r + 2.",
+      refs="agents/twosides/REPORT.md, escape.py"),
+    N("outseven", "moves", "With slack at most 7, moves of two always take a solution out one level", "proved",
+      "In the setting of 'The conjecture follows from moving one extra pair to the edge', take any solution at a pair (x, y) that is not terminal, with sums inside the guards and every prefix slack at most 7. Then a solution at (x−1, y+1) exists in which each end of each sorted pair has moved by at most two.",
+      "Builds on 'The conjecture follows from moving one extra pair to the edge'. Here the solution need not be chosen: with low slack even a badly chosen one can be repaired nearby. Claim: slack 7 is low enough for this at every size.",
+      proof="Devin's computer-assisted proof, agents/twosides/CHECK.md (PR #81): 286,487 states, rerun in 2 minutes. Not yet read by a second reader.",
+      refs="agents/twosides/CHECK.md, check.py"),
+    N("halving", "moves", "A halving schedule solves the inside of the hard family", "proved",
+      "Start with the pairs {v, v} for v = 0…2r−1, r ≥ 3, and the arcs a → b+1, b → a+1 of each pair {a, b}. For j = 0, 1, …, r in turn there is a path from −j to 2r+j that uses each pair at most once, reversed before the next one is chosen. After these there is a path from −r−1 to 1.",
+      "Builds on 'A fixed number of unit moves takes every good start out one level'. This is the inside half of the long way out in that family. The middle pair widens by one each round, and on each side of it a half-size copy of the same routine runs; when a half is full it undoes its steps. Claim: this works for every r. The outside half is still found by search.",
+      proof="Hand proof, agents/round2-a/REPORT.md, read line by line by a second AI session and replayed for r up to 501.",
+      refs="agents/round2-a/REPORT.md, schedule.py"),
     N("surplusany", "moves", "Unit moves carry every start to the edge", "disproved",
       "The same statement for every solution with sums inside the two guards, good or not.",
       "Six states with 15 stones, and their mirror images, form a closed trap. None of them is a good start.",
@@ -1485,6 +1552,21 @@ e("radiusone", "radiustwo", "related", "The first bound to fail, already at size
 e("densereplace", "twogaps", "related", "Restores the shortened block after the row and column are put back.", "unchecked")
 e("shorten", "twogaps", "related", "With at most three blocks a block that can be shortened always exists.", "unchecked")
 e(["surplusred", "surplusstep"], "conj", "implies", "Unit moves reach the terminal pair from every good start, which is the missing step.", "unchecked")
+e(["surplusred", "freshstep"], "conj", "implies", "Take a solution with the path, reverse it, and choose a fresh solution at the next level, until the pair is at the edge. At x = 0 or y = m − 1 every solution has the path.")
+e("freshsix", "freshstep", "related", "Settles slack up to 6 at every size.", "unchecked")
+e("freshall", "freshstep", "related", "Shows that the farthest solution must still be chosen.", "unchecked")
+e("keepfar", "freshstep", "related", "Shows that a new choice is needed at each level.", "unchecked")
+e("levelfrac", "levelwhole", "related", "Gives the exact upper bound that whole solutions should reach.", "unchecked")
+e("levelwhole", "freshstep", "related", "Would describe the farthest solutions by prices, which may show that one of them has the path.", "unchecked")
+e("distfrac", "levelfrac", "related", "The same formula without the extra row and column.", "unchecked")
+e("uniquefar", "nestwalk", "related", "The two facts concern the same solutions.", "unchecked")
+e("nestwalk", "freshstep", "related", "Treats the solutions that leave no choice, one step short of a path.", "unchecked")
+e("blockexits", "firstlevel", "related", "The checked sizes are what the proof uses.", "unchecked")
+e("blockexits", "surplusstep", "related", "Would give the first outward level from every good start.", "unchecked")
+e("firstlevel", "surplusstep", "related", "Settles the first level for starts cut near an end.", "unchecked")
+e("fewsteps", "surplusstep", "related", "The number of steps cannot be bounded.", "unchecked")
+e("outseven", "surplusstep", "related", "Settles low slack, with moves of two.", "unchecked")
+e("halving", "fewsteps", "related", "Explains half of the long way out.", "unchecked")
 e("surplusany", "surplusstep", "related", "Shows that the condition on the start is needed.", "unchecked")
 e("twoholes", "unittransfer", "related", "Another exact criterion for the same trade.", "unchecked")
 e("twoholestrade", "twoholes", "related", "The criterion is exact, but one class of placements may miss a value.", "unchecked")

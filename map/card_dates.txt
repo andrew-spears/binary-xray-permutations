@@ -12,6 +12,7 @@ band33 2026-12-19T23:18Z proved 2026-12-19T23:18Z -
 band44 2026-12-20T00:08Z proved 2026-12-20T00:08Z -
 bandmin 2026-12-15T04:09Z disproved 2026-12-15T04:09Z -
 bigends 2026-12-24T13:35Z proved 2026-12-24T13:35Z -
+blockexits 2027-01-01T23:47Z empirical 2027-01-01T23:47Z -
 blockinv 2026-11-23T15:35Z disproved 2026-11-23T15:35Z -
 blocktypes 2026-11-23T17:46Z empirical 2026-11-23T17:46Z -
 boundarycycle 2026-12-24T13:35Z empirical 2026-12-24T13:35Z -
@@ -59,13 +60,18 @@ f3 2026-11-23T00:42Z proved 2026-11-23T00:42Z -
 f4phase 2026-11-23T20:11Z proved 2026-11-23T20:11Z -
 fallrepair 2026-12-02T21:30Z disproved 2026-12-02T21:30Z -
 farmotion 2026-12-24T13:35Z proved 2026-12-24T13:35Z -
+fewsteps 2027-01-01T23:47Z disproved 2027-01-01T23:47Z -
 fibre 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
+firstlevel 2027-01-01T23:47Z proved 2027-01-01T23:47Z -
 fixedpoint 2026-11-23T00:42Z proved 2026-11-23T00:42Z -
 flip 2026-11-23T13:53Z disproved 2026-11-23T14:11Z empirical
 forcing 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
 frame3 2026-12-19T23:18Z proved 2026-12-19T23:18Z -
 framecount 2026-12-24T13:35Z proved 2026-12-24T13:35Z -
 freeend 2026-11-23T19:17Z proved 2026-11-23T19:17Z -
+freshall 2027-01-01T23:47Z disproved 2027-01-01T23:47Z -
+freshsix 2027-01-01T23:47Z proved 2027-01-01T23:47Z -
+freshstep 2027-01-01T23:47Z empirical 2027-01-01T23:47Z -
 g1 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
 g1expose 2026-12-24T13:35Z empirical 2026-12-24T13:35Z -
 g1flow 2026-12-24T13:35Z proved 2026-12-24T13:35Z -
@@ -82,6 +88,7 @@ hallevery 2026-11-24T04:01Z disproved 2026-11-24T04:01Z -
 hallnear 2026-11-24T04:01Z empirical 2026-11-24T04:01Z -
 halltree 2026-11-24T04:01Z empirical 2026-11-24T04:01Z -
 hallwalk 2026-11-24T04:01Z proved 2026-11-24T04:01Z -
+halving 2027-01-01T23:47Z proved 2027-01-01T23:47Z -
 hill2 2026-11-23T19:27Z proved 2026-11-23T19:27Z -
 hooksout 2026-11-23T20:11Z proved 2026-11-23T20:11Z -
 hybridplain 2026-11-23T19:27Z disproved 2026-11-23T19:27Z -
@@ -91,12 +98,15 @@ intervalorder 2026-11-24T00:36Z empirical 2026-11-24T00:36Z -
 ir 2026-11-23T00:42Z disproved 2026-11-23T00:42Z -
 jones22 2026-12-16T22:21Z proved 2026-12-16T22:21Z -
 jonesmin 2026-12-16T22:21Z proved 2026-12-16T22:21Z -
+keepfar 2027-01-01T23:47Z disproved 2027-01-01T23:47Z -
 l1 2026-11-23T13:35Z proved 2026-11-23T18:00Z empirical
 l1red 2026-11-23T14:54Z empirical 2026-11-23T14:54Z -
 l22sigma 2026-12-07T18:56Z disproved 2026-12-07T18:56Z -
 landauexact 2026-11-23T21:05Z disproved 2026-11-24T00:17Z empirical
 landauholes 2026-11-23T21:05Z proved 2026-11-23T21:05Z -
 leapfrog 2026-11-23T13:35Z proved 2026-11-23T13:35Z -
+levelfrac 2027-01-01T23:47Z proved 2027-01-01T23:47Z -
+levelwhole 2027-01-01T23:47Z empirical 2027-01-01T23:47Z -
 lieall 2026-11-23T16:31Z disproved 2026-11-23T16:31Z -
 lietypes 2026-11-23T16:31Z empirical 2026-11-23T16:31Z -
 lieview 2026-11-23T16:31Z proved 2026-11-23T16:31Z -
@@ -119,6 +129,7 @@ mm 2026-11-23T00:42Z proved 2026-11-23T00:42Z -
 move 2026-11-23T00:42Z open 2026-11-23T00:42Z -
 movecount 2026-11-23T10:51Z proved 2026-11-23T10:51Z -
 neardiag 2026-11-23T15:05Z disproved 2026-11-23T15:05Z -
+nestwalk 2027-01-01T23:47Z proved 2027-01-01T23:47Z -
 nocross 2026-11-23T18:50Z proved 2026-11-23T18:50Z -
 nocycle 2026-11-23T13:35Z disproved 2026-11-23T13:35Z -
 nonneg 2026-11-23T16:13Z disproved 2026-11-23T16:13Z -
@@ -138,6 +149,7 @@ onehill 2026-12-06T23:38Z disproved 2026-12-06T23:38Z -
 onerepeat 2026-12-24T13:35Z empirical 2026-12-24T13:35Z -
 ones 2026-11-23T17:03Z proved 2026-11-23T17:03Z -
 online 2026-11-23T11:40Z disproved 2026-11-23T11:40Z -
+outseven 2027-01-01T23:47Z proved 2027-01-01T23:47Z -
 padextreme 2026-11-23T19:27Z disproved 2026-11-23T19:27Z -
 pairsum 2026-11-23T11:40Z disproved 2026-11-23T11:40Z -
 parity 2026-11-23T00:42Z empirical 2026-11-23T00:42Z -
@@ -218,6 +230,7 @@ twoplusone 2026-11-24T04:01Z disproved 2026-11-24T04:01Z -
 twotourn 2026-11-23T20:26Z disproved 2026-11-23T20:26Z -
 uni2 2026-11-23T18:11Z proved 2026-11-23T18:11Z -
 uni4 2026-11-23T18:50Z proved 2026-11-23T18:50Z -
+uniquefar 2027-01-01T23:47Z proved 2027-01-01T23:47Z -
 unittransfer 2026-12-24T13:35Z proved 2026-12-24T13:35Z -
 upone 2026-11-23T18:19Z proved 2026-11-23T18:50Z empirical
 ustatenbr 2026-12-06T23:38Z disproved 2026-12-06T23:38Z -
