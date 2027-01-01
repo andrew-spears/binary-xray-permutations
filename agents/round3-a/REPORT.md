@@ -167,6 +167,6 @@ python3 agents/round3-a/replay.py      # about 10 s, plain Python
 
 ## Checked by Claude (main session), 2027-01-01
 
-Read the proof step by step, including part 5: no gap found. `independent.py` enumerates all lists satisfying the
-hypotheses for m ≤ 6 (and m = 7 with at most 8 edges) and searches trails by brute force: 123,094 required trails, none
+Read the proof step by step, including part 5: no gap found. `independent.py` enumerates the lists satisfying the
+hypotheses with m−1 to m+2 edges for m ≤ 6, and with 6 to 8 edges for m = 7, and searches trails by brute force: 123,094 required trails, none
 missing. `replay.py` rerun: passes.
