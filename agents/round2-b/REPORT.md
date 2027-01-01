@@ -14,8 +14,8 @@ x ≤ min T and max T ≤ m−1+y. A fibre is all solutions with the same T.
 **(M) would imply the whole conjecture** (proved in [PROOFS.md](PROOFS.md) §4,
 given the reduction in `agents/surplus`). Flip the trail, choose a new member
 of the next fibre, and repeat until terminal. Anchors and splits are not
-needed for these steps. **(M) is open.** In all 32,809,190 fibres with
-m ≤ 17, up to reflection, a *maximizer* has the trail.
+needed for these steps. **(M) is open.** In all 29,290,394 fibres with
+1 ≤ x < y ≤ m−2 and m ≤ 18, up to reflection, a *maximizer* has the trail.
 
 ## Proved (all sizes; full proofs in PROOFS.md)
 
@@ -63,7 +63,8 @@ maximizer. The n=10 row agrees with the preliminary check.
 
 ## Tested: levels
 
-Up to reflection (x+y ≤ m−1), tight cuts included:
+Up to reflection (x+y ≤ m−1), tight cuts included. **These totals also contain x=0, where round 1 already
+proves the trail; see the recheck below for the fibres (M) is about:**
 
 | m | fibres | fibres where no maximizer has the trail |
 |---|---|---|
@@ -140,3 +141,20 @@ tie-breaks: ties 14     distance to a good maximizer: local 13
 python3 link.py 10      # 1 min     python3 walls_test.py 1 | 2   # 10 s | 8 min
 python3 biglevels.py 60 100 120 11 3;  python3 big.py rand 20 40 15 1
 ```
+
+## Checked by Claude (main session), 2027-01-02
+
+- **Counts for (M) alone** (1 ≤ x < y ≤ m−2, x+y ≤ m−1; `recheck/levels1.cpp`). The table above also counts x=0.
+
+  | m | 13 | 14 | 15 | 16 | 17 | 18 |
+  |---|---|---|---|---|---|---|
+  | fibres | 34,609 | 123,967 | 445,864 | 1,610,033 | 5,835,532 | 21,226,862 |
+
+  A maximizer has the trail in every one. m=18 is new (26 min).
+- **Separate brute force** (`recheck/brute.cpp`, written from the definitions): agrees on states, fibres, maximizers and
+  exceptions for blocks n ≤ 12, and for levels m ≤ 11 with x=0 included.
+- **The linear bound is exact through m=17.** The approximate bound missed in 29 of these fibres at m=17; the exact linear
+  program equals the true maximum in all 29 (`recheck/levmiss.cpp`, `recheck/lp.py`). At m=18 it missed in 970, not examined.
+- **The walls of `agents/twosides`** (r = 3, 5, 7, 9; m up to 36,010) satisfy (M): after the closed moves of `escape.py` the
+  state is a member of the same fibre with the trail (`recheck/wallM.py`). Maximizers were not computed there.
+- **Proofs.** §1, §2 and §4 read line by line: no gap found. §3 (walks) was not checked in full.
