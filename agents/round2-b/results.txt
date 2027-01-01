@@ -1,0 +1,49 @@
+== fibres 12 14
+n=12 blocks 14704272 fibres 23945 no-two-sided 0 | maximizers 281903 missing 203 unique-max fibres 1965
+   max length: fibres with no good optimum 0 (optimal states missing a side 203)
+   min length: fibres with no good optimum 5679 (optimal states missing a side 25508)
+   max cubes: fibres with no good optimum 10976 (optimal states missing a side 14356)
+   min cubes: fibres with no good optimum 23 (optimal states missing a side 26)
+   tie-break lexmax by sum up: bad 0 
+   tie-break lexmin by sum up: bad 13 n=12 y=7: -1,1 1,2 0,4 0,5 3,7 3,8 4,8 2,11 5,9 6,9 6,10 7,10 7,11
+   tie-break lexmax by sum down: bad 0 
+   tie-break lexmin by sum down: bad 2 n=12 y=10: -1,3 0,3 0,4 1,5 1,7 2,8 4,7 2,10 5,8 6,9 6,11 9,10 10,11
+   worst n=12 y=10: -1,0 0,1 1,2 2,3 3,4 4,5 5,8 6,8 6,9 7,9 7,11 10,10 10,11  (1 of 4 maximizers miss, fibre 6)
+n=13 blocks 139248237 fibres 82736 no-two-sided 0 | maximizers 1402125 missing 732 unique-max fibres 5346
+   max length: fibres with no good optimum 0 (optimal states missing a side 732)
+   min length: fibres with no good optimum 21227 (optimal states missing a side 98036)
+   max cubes: fibres with no good optimum 36552 (optimal states missing a side 48680)
+   min cubes: fibres with no good optimum 50 (optimal states missing a side 76)
+   tie-break lexmax by sum up: bad 1 n=13 y=11: -1,3 0,5 0,6 2,5 1,7 1,8 2,8 4,9 3,11 4,12 6,11 7,11 9,10 10,12
+   tie-break lexmin by sum up: bad 25 n=13 y=8: -1,2 1,2 1,3 0,5 0,6 4,8 4,9 5,9 3,12 6,10 7,10 7,11 8,11 8,12
+   tie-break lexmax by sum down: bad 5 n=13 y=9: 1,2 0,4 0,5 -1,7 1,9 2,9 3,9 3,10 4,10 7,8 5,11 6,11 6,12 8,12
+   tie-break lexmin by sum down: bad 6 n=13 y=11: -1,0 0,4 1,4 1,5 2,6 2,8 3,9 5,8 3,11 6,9 7,10 7,12 10,11 11,12
+   worst n=13 y=11: -1,0 0,1 1,2 2,3 3,5 4,5 4,6 6,8 7,9 7,11 8,11 10,10 9,12 11,12  (1 of 4 maximizers miss, fibre 12)
+n=14 blocks 1409597346 fibres 288325 no-two-sided 0 | maximizers 8000446 missing 2649 unique-max fibres 12250
+   max length: fibres with no good optimum 0 (optimal states missing a side 2649)
+   min length: fibres with no good optimum 62541 (optimal states missing a side 339940)
+   max cubes: fibres with no good optimum 124030 (optimal states missing a side 167954)
+   min cubes: fibres with no good optimum 112 (optimal states missing a side 176)
+   tie-break lexmax by sum up: bad 4 n=14 y=12: -1,4 0,6 0,7 1,7 4,5 1,9 3,8 2,10 2,11 3,11 5,13 6,13 8,12 9,12 10,12
+   tie-break lexmin by sum up: bad 54 n=14 y=8: -1,2 2,3 1,5 1,6 0,8 0,9 4,9 4,10 5,10 3,13 6,11 7,11 7,12 8,12 8,13
+   tie-break lexmax by sum down: bad 11 n=14 y=10: 1,2 1,3 0,5 0,6 -1,8 2,10 3,10 4,10 4,11 5,11 8,9 6,12 7,12 7,13 9,13
+   tie-break lexmin by sum down: bad 14 n=14 y=10: -1,1 0,2 0,4 1,6 2,6 3,7 3,9 5,10 5,11 4,13 8,10 8,11 7,13 9,12 10,12
+   worst n=14 y=12: -1,0 0,2 1,2 1,3 3,5 4,5 4,7 6,6 7,10 8,10 8,11 9,11 9,13 12,12 12,13  (2 of 8 maximizers miss, fibre 24)
+== sweep 14..17
+n=14 y=0..12: uncut T 186967, no block 0, undecided 0, no good maximizer 0; most maximizers looked at <= 8; rounds below the bound: 0:186967  (11s)
+n=15 y=0..13: uncut T 658677, no block 0, undecided 0, no good maximizer 0; most maximizers looked at <= 200; rounds below the bound: 0:658677  (42s)
+n=16 y=0..14: uncut T 2335189, no block 0, undecided 0, no good maximizer 0; most maximizers looked at <= 200; rounds below the bound: 0:2335189  (177s)
+n=17 y=0..15: uncut T 8326828, no block 0, undecided 0, no good maximizer 0; most maximizers looked at <= 200; rounds below the bound: 0:8326826 1:2  (745s)
+== levels 14..16
+m=14 fibres 537142 (with tight cut 252054) no solution 0 undecided 0 | no maximizer with the trail 0, no member at all 0 | LP bound missed 0 (24s)
+m=15 fibres 1880750 (with tight cut 865185) no solution 0 undecided 0 | no maximizer with the trail 0, no member at all 0 | LP bound missed 0 (110s)
+m=16 fibres 6632619 (with tight cut 2996562) no solution 0 undecided 0 | no maximizer with the trail 0, no member at all 0 | LP bound missed 0 (435s)
+m=17 fibres 23540310 (with tight cut 10461277) no solution 0 undecided 0 | no maximizer with the trail 0, no member at all 0 | LP bound missed 124 (1508s)
+== nonnest all 19 23
+n=19 nonnesting blocks 1276203 missing a side 0 undecided 0
+n=20 nonnesting blocks 3118597 missing a side 0 undecided 0
+n=21 nonnesting blocks 8119782 missing a side 0 undecided 0
+n=22 nonnesting blocks 20078062 missing a side 0 undecided 0
+n=23 nonnesting blocks 52144423 missing a side 0 undecided 0
+== walls_test 2
+wall r=2 + edge {-1,y} n 343 y 340 given length 12075 maximum 25729 ok maximizers looked at 1 bad 0 (479s)
