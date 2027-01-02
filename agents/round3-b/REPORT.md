@@ -106,3 +106,12 @@ randbig 20 20000 5; randbig 30 3000 5; randbig 40 800 5; randbig 60 120 5
 annp 20 280 7; annl 20 180 3     # annealing: seconds, seed
 python3 descent_probe.py 7 10    # 1 min
 ```
+
+## Checked by Claude (main session), 2027-01-01
+
+- `PROOF.md` read step by step, including §4.2: no gap found. It rests on the suffix inequality and the partition
+  structure from `agents/prices` and `agents/distance`, which were not re-proved.
+- `replay.sh` rerun (45 s): passes.
+- `independent.py`, written from the definitions (both maxima from their own LPs, not from the formula): exact-margin
+  linkage is feasible in all 1,083 fibres with m ≤ 10 and in 3,727 random ones with m = 14–45 (floating point).
+  Run: `python3 agents/round3-b/independent.py 200` (about 4 min).
