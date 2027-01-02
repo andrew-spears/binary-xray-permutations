@@ -1,4 +1,4 @@
-# A linked optimal pair, exact up to shifts inside the blocks
+# A linked optimal pair whose cumulative margins are right on average over each block
 
 Setting and facts used from `agents/prices` §1 and `agents/distance`.
 `1 ≤ x < y ≤ m−2`, T valid, common minimizing **flow** partition of the sites
@@ -31,7 +31,7 @@ of endpoints ≤ i, at each of the two levels:
 * the expected total length is exactly the maximum of that level.
 
 If every block is a single site the margins are exact, and this is the full
-fractional linkage. In general the margins may be wrong inside blocks.
+fractional linkage. In general C(i) may be wrong at single sites.
 
 The second item follows from the first: each free arc crosses exactly one
 block boundary, so the block totals fix the expected number of free arcs, and

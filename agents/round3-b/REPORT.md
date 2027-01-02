@@ -1,4 +1,4 @@
-# B3 — A linked fractional pair of maximum length always exists if the margins may be wrong inside the blocks of the common partition
+# B3 — A linked fractional pair of maximum lengths always exists if the cumulative margins need only be right on average over each block of the common partition
 
 **Status.** That sentence is proved for all sizes ([PROOF.md](PROOF.md)).
 The question as asked (margins exactly right) is **open**: no failure in
@@ -12,13 +12,13 @@ both levels, and maximum expected length at both levels.
 
 ## Proved
 
-1. **Linkage up to shifts inside blocks.** Take a common optimal flow partition
+1. **Linkage with block-averaged margins.** Take a common optimal flow partition
    of the sites 0..m−2 into blocks. There is a distribution on linked pairs with
-   exactly the maximum expected length at both levels. Its margins are right at
-   every block boundary. Inside a block `[l,r)`, with C(i) the expected number of
-   endpoints ≤ i, one has `sum_{i=l}^{h} (#slots≤i − C(i)) ≥ 0`, with equality at
-   the end. So only the distribution inside blocks can be wrong, and only in one
-   direction (too concentrated). With one-site blocks it is full linkage.
+   exactly the maximum expected length at both levels. Its margins need not be
+   exact. Let C(i) be the expected number of endpoints ≤ i. Exact margins mean
+   C(i) = #slots≤i for every i. We get this on average over each block `[l,r)`,
+   with a sign: `sum_{i=l}^{h} (#slots≤i − C(i)) ≥ 0`, with equality at h=r−1.
+   With one-site blocks this is full linkage.
 
    *Outline.* By duality this is an inequality J(α,β) ≥ 0 for prices that are
    nondecreasing on blocks. (i) Replacing (α,β) by (min, max), after a shift,
@@ -56,7 +56,7 @@ definitions (`crosscheck.py`, every fibre with m ≤ 10 and samples to m=13).
   x=1, T = 1 3 4 6 7 9 10 13 14 15, where p ≤ 2/3. In all 404,950 caps with
   h ≤ 15 the allowed interval contains [1/3, 2/3].
 * For every piece with at most 13 labels whose outer maximum is the same for all
-  four bit pairs (30,876 pieces), one can enter with p=1/2 and leave with q ≥ 1/2.
+  four bit pairs (30,875 pieces), one can enter with p=1/2 and leave with q ≥ 1/2.
   The bound 1/2 is attained. Annealing at 14, 18, 20 and 24 labels never went below it.
 
 So p=1/2 looks always possible, and a failure must come from elsewhere. By
